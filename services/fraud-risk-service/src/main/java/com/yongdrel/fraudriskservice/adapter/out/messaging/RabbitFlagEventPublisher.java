@@ -17,12 +17,12 @@ public class RabbitFlagEventPublisher implements FlagEventPublisherPort {
 
     @Override
     public void flagRaised(RiskFlag flag) {
-        publish("RAISED", "fraud.flag.raised", flag);
+        publish("FLAG_RAISED", "fraud.flag.raised", flag);
     }
 
     @Override
     public void flagReviewed(RiskFlag flag) {
-        publish("REVIEWED", "fraud.flag.reviewed", flag);
+        publish("FLAG_REVIEWED", "fraud.flag.reviewed", flag);
     }
 
     private void publish(String eventType, String routingKey, RiskFlag flag) {

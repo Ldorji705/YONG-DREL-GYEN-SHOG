@@ -10,6 +10,7 @@ import com.yongdrel.payment_service.dto.PaymentConfirmationEvent;
 import com.yongdrel.payment_service.dto.PaymentResponse;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -18,6 +19,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @Service
@@ -45,6 +47,7 @@ public class ManualPaymentVerificationService {
                 ownershipPort, bankVerificationPort, objectMapper, null);
     }
 
+    @Autowired
     public ManualPaymentVerificationService(
             PaymentRepository paymentRepository,
             PaymentOutboxRepository outboxRepository,
@@ -234,7 +237,7 @@ public class ManualPaymentVerificationService {
                 payment.getLotteryEventId(),
                 payment.getUserId(),
                 payment.getQuantity(),
-                LocalDateTime.now()
+                Instant.now()
         );
 
         try {

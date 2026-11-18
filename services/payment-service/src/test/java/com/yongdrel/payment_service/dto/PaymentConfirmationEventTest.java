@@ -3,7 +3,7 @@ package com.yongdrel.payment_service.dto;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.ObjectMapper;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -28,7 +28,7 @@ class PaymentConfirmationEventTest {
                 lotteryEventId,
                 userId,
                 2,
-                LocalDateTime.of(2026, 11, 14, 1, 25)
+                Instant.parse("2026-11-14T01:25:00Z")
         );
 
         String payload = objectMapper.writeValueAsString(event);
@@ -55,7 +55,7 @@ class PaymentConfirmationEventTest {
                   "lotteryEventId": "%s",
                   "userId": "%s",
                   "quantity": 1,
-                  "confirmedAt": "2026-11-14T01:25:00"
+                  "confirmedAt": "2026-11-14T01:25:00Z"
                 }
                 """.formatted(
                 UUID.randomUUID(),

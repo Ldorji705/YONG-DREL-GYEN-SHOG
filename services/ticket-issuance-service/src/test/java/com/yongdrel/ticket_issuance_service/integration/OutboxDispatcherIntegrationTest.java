@@ -97,23 +97,30 @@ class OutboxDispatcherIntegrationTest {
                     dispatcher.dispatch()
             );
 
-            // Verify the JSON message reached the test queue
-            Message received = rabbitTemplate.receive(
-                    queueName,
-                    5000
-            );
+            // Find this test's message without assuming queue ordering.
+            Message received = null;
+
+            for (int attempt = 0; attempt < 20; attempt++) {
+                Message candidate = rabbitTemplate.receive(queueName, 500);
+
+                if (candidate == null) {
+                    break;
+                }
+
+                String body = new String(
+                        candidate.getBody(),
+                        StandardCharsets.UTF_8
+                );
+
+                if (payload.equals(body)) {
+                    received = candidate;
+                    break;
+                }
+            }
 
             assertNotNull(
                     received,
-                    "RabbitMQ should receive the event"
-            );
-
-            assertEquals(
-                    payload,
-                    new String(
-                            received.getBody(),
-                            StandardCharsets.UTF_8
-                    )
+                    "RabbitMQ should receive this test's event"
             );
 
             assertEquals(

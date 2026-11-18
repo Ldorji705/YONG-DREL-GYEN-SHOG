@@ -113,6 +113,32 @@ class PaymentConfirmedListenerTest {
         verifyNoInteractions(ticketService);
     }
 
+
+    @Test
+    void shouldPropagateTicketIssuanceFailure() {
+
+        PaymentConfirmedEvent event = createEvent(2);
+
+        doThrow(new IllegalStateException("Simulated issuance failure"))
+                .when(ticketService)
+                .issueTickets(any(IssueTicketRequest.class));
+
+        IllegalStateException exception = assertThrows(
+                IllegalStateException.class,
+                () -> listener.handlePaymentConfirmed(event)
+        );
+
+        assertEquals(
+                "Simulated issuance failure",
+                exception.getMessage()
+        );
+
+        verify(ticketService, times(1))
+                .issueTickets(
+                        new IssueTicketRequest(orderId, eventId, userId, 2)
+                );
+    }
+
     private PaymentConfirmedEvent createEvent(int quantity) {
 
         return new PaymentConfirmedEvent(
