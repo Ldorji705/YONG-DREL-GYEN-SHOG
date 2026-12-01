@@ -23,7 +23,7 @@ public class EventOwnershipServiceAdapter
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException("Event trust key is required");
         }
-        client = builder.baseUrl(url).build();
+        client = builder.clone().baseUrl(url).build();
         this.apiKey = apiKey;
     }
 
@@ -33,19 +33,18 @@ public class EventOwnershipServiceAdapter
             return false;
         }
         try {
-            OwnershipResponse response = client.get()
-                    .uri(uri -> uri.path("/internal/events/{id}/organizer-ownership")
+            Boolean response = client.get()
+                    .uri(uri -> uri.path("/internal/events/{id}/ownership")
                             .queryParam("organizerId", request.organizerId())
                             .queryParam("tenantId", request.tenantId())
                             .build(request.eventId()))
                     .header("X-Internal-API-Key", apiKey)
                     .retrieve()
-                    .body(OwnershipResponse.class);
-            return response != null && response.owned();
+                    .body(Boolean.class);
+            return Boolean.TRUE.equals(response);
         } catch (RestClientException exception) {
             return false;
         }
     }
 
-    private record OwnershipResponse(boolean owned) {}
 }

@@ -39,7 +39,8 @@ public class SecurityConfig {
 
                 .requestMatchers(
                 HttpMethod.GET,
-                "/internal/tickets/eligible"
+                "/internal/tickets/eligible",
+                "/internal/tickets/draw-candidates"
         ).permitAll()
 
 .anyRequest().denyAll()

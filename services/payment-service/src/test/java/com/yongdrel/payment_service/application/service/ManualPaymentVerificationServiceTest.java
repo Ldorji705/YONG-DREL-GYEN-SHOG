@@ -51,6 +51,7 @@ class ManualPaymentVerificationServiceTest {
                 UUID.randomUUID(),
                 UUID.randomUUID(),
                 UUID.randomUUID(),
+                UUID.randomUUID(),
                 2,
                 new BigDecimal("200.00"),
                 "BTN"
@@ -70,6 +71,18 @@ class ManualPaymentVerificationServiceTest {
         when(bankPort.verify(any())).thenReturn(true);
         when(paymentRepository.save(any(PaymentEntity.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
+    }
+
+    @Test
+    void organizerReviewReadChecksOwnershipWithoutVerifyingOrChangingPayment() {
+        when(paymentRepository.findByOrderId(payment.getOrderId())).thenReturn(Optional.of(payment));
+        assertEquals(proofId, service.readForOrganizer(payment.getOrderId(), organizerId).paymentProofId());
+
+        when(ownershipPort.ownsEvent(any())).thenReturn(false);
+        assertEquals(HttpStatus.FORBIDDEN, assertThrows(ResponseStatusException.class,
+                () -> service.readForOrganizer(payment.getOrderId(), UUID.randomUUID())).getStatusCode());
+        verifyNoInteractions(proofPort, bankPort, outboxRepository);
+        verify(paymentRepository, never()).save(any());
     }
 
     @Test
@@ -140,6 +153,7 @@ class ManualPaymentVerificationServiceTest {
                 payment.getOrderId(),
                 payment.getLotteryEventId(),
                 payment.getUserId(),
+                payment.getTenantId(),
                 2,
                 payment.getAmount(),
                 payment.getCurrency()
@@ -154,6 +168,7 @@ class ManualPaymentVerificationServiceTest {
                 .thenReturn(PaymentStatus.PENDING_VERIFICATION);
         when(recordWithoutProof.getPaymentProofId()).thenReturn(null);
         when(recordWithoutProof.getId()).thenReturn(payment.getId());
+        when(recordWithoutProof.getTenantId()).thenReturn(payment.getTenantId());
         when(paymentRepository.findByIdForUpdate(payment.getId()))
                 .thenReturn(Optional.of(recordWithoutProof));
 

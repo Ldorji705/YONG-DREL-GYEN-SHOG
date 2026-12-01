@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.LocalDateTime;
@@ -38,7 +39,11 @@ public class InternalEventController {
     public record EventInfo(
             UUID id,
             String status,
-            LocalDateTime endDate
+            LocalDateTime endDate,
+            UUID tenantId,
+            LocalDateTime startDate,
+            BigDecimal ticketPrice,
+            String currency
     ) {}
 
     @GetMapping("/{id}")
@@ -65,7 +70,11 @@ public class InternalEventController {
         return new EventInfo(
                 event.id,
                 event.status.name(),
-                event.endDate
+                event.endDate,
+                event.tenantId,
+                event.startDate,
+                event.ticketPrice,
+                event.currency
         );
     }
 

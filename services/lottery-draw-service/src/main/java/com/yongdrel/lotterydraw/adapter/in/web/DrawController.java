@@ -6,6 +6,7 @@ import com.yongdrel.lotterydraw.adapter.out.persistence.DrawEntity;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -15,7 +16,6 @@ import org.springframework.web.bind.annotation.*;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/draws")
@@ -29,12 +29,14 @@ public class DrawController {
 
     public record DrawRequest(
             @NotNull UUID eventId,
-            @Min(1) int winnerCount
+            @Min(1) int winnerCount,
+            @NotEmpty List<@NotNull UUID> prizeIds
     ) {}
 
     public record WinnerResponse(
             UUID ticketId,
-            int selectionOrder
+            int selectionOrder,
+            UUID prizeId
     ) {}
 
     public record DrawResponse(
@@ -61,6 +63,7 @@ public class DrawController {
         DrawEntity draw = service.executeDraw(
                 request.eventId(),
                 request.winnerCount(),
+                request.prizeIds(),
                 jwt.getSubject(),
                 jwt.getTokenValue()
         );
@@ -70,9 +73,9 @@ public class DrawController {
 
     @GetMapping("/{drawId}")
     public DrawResponse getDraw(
-            @PathVariable UUID drawId) {
+            @PathVariable UUID drawId, @AuthenticationPrincipal Jwt jwt) {
 
-        return toResponse(service.getDraw(drawId));
+        return toResponse(service.getOrganizerDraw(drawId, jwt.getSubject()));
     }
 
     @GetMapping("/{drawId}/verification-evidence")
@@ -100,7 +103,8 @@ public class DrawController {
                 .stream()
                 .map(winner -> new WinnerResponse(
                         winner.getTicketId(),
-                        winner.getSelectionOrder()
+                        winner.getSelectionOrder(),
+                        winner.getPrizeId()
                 ))
                 .toList();
 

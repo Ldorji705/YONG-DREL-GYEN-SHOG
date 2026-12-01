@@ -39,6 +39,7 @@ public class SecurityConfig {
                                         "/api/payments",
                                         "/api/payments/*/proof",
                                         "/api/payments/*/approve",
+                                        "/api/payments/*/manual-approve",
                                         "/api/payments/*/reject"
                         ).authenticated()
 

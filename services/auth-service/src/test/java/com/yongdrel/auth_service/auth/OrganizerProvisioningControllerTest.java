@@ -12,9 +12,9 @@ class OrganizerProvisioningControllerTest {
 
     @Test
     void provisioning_shouldRejectInvalidSecret() {
-        AuthService authService = mock(AuthService.class);
+        OrganizerApplications applications = mock(OrganizerApplications.class);
         OrganizerProvisioningController controller =
-                new OrganizerProvisioningController(authService, "managed-secret");
+                new OrganizerProvisioningController(applications, "managed-secret");
 
         ResponseStatusException exception = assertThrows(
                 ResponseStatusException.class,
@@ -28,21 +28,21 @@ class OrganizerProvisioningControllerTest {
                 HttpStatus.UNAUTHORIZED,
                 exception.getStatusCode()
         );
-        verifyNoInteractions(authService);
+        verifyNoInteractions(applications);
     }
 
     @Test
     void provisioning_shouldPromoteOnlyWithValidSecret() {
-        AuthService authService = mock(AuthService.class);
+        OrganizerApplications applications = mock(OrganizerApplications.class);
         OrganizerProvisioningController controller =
-                new OrganizerProvisioningController(authService, "managed-secret");
+                new OrganizerProvisioningController(applications, "managed-secret");
 
         controller.provisionOrganizer(
                 "managed-secret",
                 new OrganizerProvisioningRequest("User@Example.com")
         );
 
-        verify(authService).provisionOrganizer("User@Example.com");
+        verify(applications).provisionLegacy("User@Example.com");
     }
 
     @Test
@@ -50,7 +50,7 @@ class OrganizerProvisioningControllerTest {
         assertThrows(
                 IllegalStateException.class,
                 () -> new OrganizerProvisioningController(
-                        mock(AuthService.class),
+                        mock(OrganizerApplications.class),
                         " "
                 )
         );

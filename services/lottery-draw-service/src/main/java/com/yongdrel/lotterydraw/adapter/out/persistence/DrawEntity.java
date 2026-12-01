@@ -82,19 +82,16 @@ public class DrawEntity {
         this.algorithmVersion = algorithmVersion;
     }
 
-    public void complete(String revealedSeed, List<UUID> selectedTicketIds) {
+    public void complete(String revealedSeed, List<Result> results) {
         this.revealedSeed = revealedSeed;
         this.status = "COMPLETED";
-        for (int i = 0; i < selectedTicketIds.size(); i++) {
-            addWinner(selectedTicketIds.get(i), i + 1);
+        for (int i = 0; i < results.size(); i++) {
+            Result result = results.get(i);
+            winners.add(new DrawWinnerEntity(this, result.ticketId(), i + 1, result.userId(), result.prizeId()));
         }
     }
 
-    public void addWinner(UUID ticketId, int selectionOrder) {
-        DrawWinnerEntity winner =
-                new DrawWinnerEntity(this, ticketId, selectionOrder);
-        winners.add(winner);
-    }
+    public record Result(UUID ticketId, UUID userId, UUID prizeId) {}
 
     public UUID getId() { return id; }
     public UUID getEventId() { return eventId; }

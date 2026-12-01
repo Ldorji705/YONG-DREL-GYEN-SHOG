@@ -68,6 +68,10 @@ public class AuthService {
     }
 
     public TokenResponse login(LoginRequest request) {
+        return issueToken(authenticate(request));
+    }
+
+    AuthUser authenticate(LoginRequest request) {
 
         String email = request.email()
                 .trim()
@@ -83,6 +87,10 @@ public class AuthService {
             throw invalidCredentials();
         }
 
+        return user;
+    }
+
+    TokenResponse issueToken(AuthUser user) {
         Instant now = Instant.now();
         long seconds = Duration
                 .ofMinutes(expirationMinutes)

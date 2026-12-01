@@ -19,11 +19,11 @@ import java.security.MessageDigest;
 )
 public class OrganizerProvisioningController {
 
-    private final AuthService authService;
+    private final OrganizerApplications applications;
     private final byte[] expectedKey;
 
     public OrganizerProvisioningController(
-            AuthService authService,
+            OrganizerApplications applications,
             @Value("${app.organizer.provisioning.key}") String provisioningKey
     ) {
         if (provisioningKey == null || provisioningKey.isBlank()) {
@@ -32,7 +32,7 @@ public class OrganizerProvisioningController {
             );
         }
 
-        this.authService = authService;
+        this.applications = applications;
         this.expectedKey = provisioningKey.getBytes(StandardCharsets.UTF_8);
     }
 
@@ -45,6 +45,26 @@ public class OrganizerProvisioningController {
             ) String providedKey,
             @Valid @RequestBody OrganizerProvisioningRequest request
     ) {
+        requireKey(providedKey);
+        applications.provisionLegacy(request.email());
+    }
+
+    @GetMapping("/applications")
+    public java.util.List<OrganizerApplications.ReviewItem> pending(
+            @RequestHeader(value = "X-Admin-Provisioning-Key", required = false) String providedKey) {
+        requireKey(providedKey);
+        return applications.pending();
+    }
+
+    @PostMapping("/applications/decision")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void decide(@RequestHeader(value = "X-Admin-Provisioning-Key", required = false) String providedKey,
+                       @Valid @RequestBody OrganizerApplications.Decision decision) {
+        requireKey(providedKey);
+        applications.decide(decision);
+    }
+
+    private void requireKey(String providedKey) {
         byte[] actualKey = providedKey == null
                 ? new byte[0]
                 : providedKey.getBytes(StandardCharsets.UTF_8);
@@ -56,6 +76,6 @@ public class OrganizerProvisioningController {
             );
         }
 
-        authService.provisionOrganizer(request.email());
+
     }
 }

@@ -40,6 +40,18 @@ public class InternalTicketController {
                     required = false
             ) String suppliedKey) {
 
+        authorize(suppliedKey);
+        return service.getEligibleTicketIds(eventId);
+    }
+
+    @GetMapping("/draw-candidates")
+    public List<TicketIssuanceService.DrawCandidate> drawCandidates(@RequestParam UUID eventId,
+            @RequestHeader(value = "X-Internal-API-Key", required = false) String suppliedKey) {
+        authorize(suppliedKey);
+        return service.getDrawCandidates(eventId);
+    }
+
+    private void authorize(String suppliedKey) {
         if (suppliedKey == null ||
                 !MessageDigest.isEqual(
                         expectedKey,
@@ -51,6 +63,5 @@ public class InternalTicketController {
             );
         }
 
-        return service.getEligibleTicketIds(eventId);
     }
 }

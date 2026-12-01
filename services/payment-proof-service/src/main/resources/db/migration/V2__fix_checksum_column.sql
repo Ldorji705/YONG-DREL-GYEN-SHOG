@@ -1,0 +1,2 @@
+ALTER TABLE payment_proofs
+MODIFY COLUMN checksum VARCHAR(64) NOT NULL;

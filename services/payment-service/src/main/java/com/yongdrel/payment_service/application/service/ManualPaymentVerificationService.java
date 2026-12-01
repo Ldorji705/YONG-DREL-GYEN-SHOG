@@ -1,9 +1,11 @@
 package com.yongdrel.payment_service.application.service;
 
 import com.yongdrel.payment_service.adapter.out.persistence.PaymentEntity;
+import com.yongdrel.payment_service.adapter.out.persistence.ManualPaymentApprovalRepository;
 import com.yongdrel.payment_service.adapter.out.persistence.PaymentOutboxEntity;
 import com.yongdrel.payment_service.adapter.out.persistence.PaymentOutboxRepository;
 import com.yongdrel.payment_service.adapter.out.persistence.PaymentRepository;
+import com.yongdrel.payment_service.adapter.out.persistence.PaymentReviewHandoffRepository;
 import com.yongdrel.payment_service.application.port.*;
 import com.yongdrel.payment_service.domain.model.PaymentStatus;
 import com.yongdrel.payment_service.dto.PaymentConfirmationEvent;
@@ -34,6 +36,8 @@ public class ManualPaymentVerificationService {
     private final BankTransactionVerificationPort bankVerificationPort;
     private final OrderPaymentStatePort orderStatePort;
     private final ObjectMapper objectMapper;
+    private final PaymentReviewHandoffRepository reviewHandoffs;
+    private final ManualPaymentApprovalRepository manualApprovals;
 
     public ManualPaymentVerificationService(
             PaymentRepository paymentRepository,
@@ -44,7 +48,7 @@ public class ManualPaymentVerificationService {
             ObjectMapper objectMapper
     ) {
         this(paymentRepository, outboxRepository, proofValidationPort,
-                ownershipPort, bankVerificationPort, objectMapper, null);
+                ownershipPort, bankVerificationPort, objectMapper, null, null, null);
     }
 
     @Autowired
@@ -55,7 +59,9 @@ public class ManualPaymentVerificationService {
             EventOwnershipVerificationPort ownershipPort,
             BankTransactionVerificationPort bankVerificationPort,
             ObjectMapper objectMapper,
-            OrderPaymentStatePort orderStatePort
+            OrderPaymentStatePort orderStatePort,
+            PaymentReviewHandoffRepository reviewHandoffs,
+            ManualPaymentApprovalRepository manualApprovals
     ) {
         this.paymentRepository = paymentRepository;
         this.outboxRepository = outboxRepository;
@@ -64,6 +70,8 @@ public class ManualPaymentVerificationService {
         this.bankVerificationPort = bankVerificationPort;
         this.objectMapper = objectMapper;
         this.orderStatePort = orderStatePort;
+        this.reviewHandoffs = reviewHandoffs;
+        this.manualApprovals = manualApprovals;
     }
 
     @Transactional
@@ -79,6 +87,7 @@ public class ManualPaymentVerificationService {
     ) {
         PaymentEntity payment = lockedPayment(paymentId);
         authorizeOwnership(payment, organizerId, tenantId);
+        requireLegacyDecisionFlow(payment);
 
         if (payment.getStatus() == PaymentStatus.CONFIRMED) {
             if (organizerId.equals(payment.getVerifiedBy())) {
@@ -141,6 +150,10 @@ public class ManualPaymentVerificationService {
         }
 
         requirePendingVerification(payment);
+        requireReviewDeliveredForRejection(payment);
+        if (manualApprovals != null && manualApprovals.existsById(paymentId)) {
+            throw conflict("Payment already has a manual approval decision");
+        }
 
         if (reason == null || reason.isBlank()) {
             throw new ResponseStatusException(
@@ -155,16 +168,31 @@ public class ManualPaymentVerificationService {
         }
         if (orderStatePort != null) {
             orderStatePort.failed(payment.getOrderId(), paymentTenant(payment));
+        } else if (reviewHandoffs != null) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Trusted order transition unavailable");
         }
         payment.markRejected(organizerId, reason.trim());
         return PaymentResponse.from(paymentRepository.save(payment));
+    }
+
+    private void requireReviewDeliveredForRejection(PaymentEntity payment) {
+        if (reviewHandoffs != null && reviewHandoffs.findById(payment.getId())
+                .filter(handoff -> !handoff.isDelivered()).isPresent()) {
+            throw conflict("Order has not received the payment review");
+        }
+    }
+
+    private void requireLegacyDecisionFlow(PaymentEntity payment) {
+        if (reviewHandoffs != null && reviewHandoffs.existsById(payment.getId())) {
+            throw conflict("Payment decisions are unavailable for this review flow");
+        }
     }
 
     private UUID paymentTenant(PaymentEntity payment) {
         return payment.getTenantId();
     }
 
-    private PaymentEntity lockedPayment(UUID paymentId) {
+    PaymentEntity lockedPayment(UUID paymentId) {
         if (paymentId == null) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
@@ -179,17 +207,26 @@ public class ManualPaymentVerificationService {
                 ));
     }
 
-    private void authorizeOwnership(
+    public PaymentResponse readForOrganizer(UUID orderId, UUID organizerId) {
+        PaymentEntity payment = paymentRepository.findByOrderId(orderId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found"));
+        authorizeOwnership(payment, organizerId, null);
+        return PaymentResponse.from(payment);
+    }
+
+    void authorizeOwnership(
             PaymentEntity payment,
             UUID organizerId,
             UUID tenantId
     ) {
-        if (organizerId == null
+        UUID storedTenantId = payment.getTenantId();
+        if (organizerId == null || storedTenantId == null
+                || (tenantId != null && !storedTenantId.equals(tenantId))
                 || !ownershipPort.ownsEvent(
                         new EventOwnershipVerificationRequest(
                                 payment.getLotteryEventId(),
                                 organizerId,
-                                tenantId
+                                storedTenantId
                         ))) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
@@ -229,7 +266,7 @@ public class ManualPaymentVerificationService {
         }
     }
 
-    private void createConfirmationOutbox(PaymentEntity payment) {
+    void createConfirmationOutbox(PaymentEntity payment) {
         PaymentConfirmationEvent event = new PaymentConfirmationEvent(
                 UUID.randomUUID(),
                 payment.getId(),

@@ -37,8 +37,9 @@ public class SecurityConfig {
                .authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers("/error").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login").permitAll()
-                .requestMatchers(HttpMethod.POST, "/internal/admin/organizers").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/register", "/api/auth/login", "/api/auth/organizer-login", "/api/auth/organizer-applications").permitAll()
+                .requestMatchers(HttpMethod.POST, "/internal/admin/organizers", "/internal/admin/organizers/applications/decision").permitAll()
+                .requestMatchers(HttpMethod.GET, "/internal/admin/organizers/applications").permitAll()
                 .anyRequest().denyAll()
         )
                 .build();

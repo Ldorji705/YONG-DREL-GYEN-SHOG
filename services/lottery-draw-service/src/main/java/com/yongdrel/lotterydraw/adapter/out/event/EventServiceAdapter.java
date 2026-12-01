@@ -22,9 +22,9 @@ public class EventServiceAdapter implements EventEligibilityPort {
     public EventServiceAdapter(
             RestClient.Builder builder,
             @Value("${app.services.event-url}") String eventServiceUrl,
-            @Value("${app.services.event-zone:Asia/Thimphu}") String zone) {
+            @Value("${app.services.event-zone:UTC}") String zone) {
 
-        this.restClient = builder.baseUrl(eventServiceUrl).build();
+        this.restClient = builder.clone().baseUrl(eventServiceUrl).build();
         this.eventZone = ZoneId.of(zone);
     }
 
@@ -63,8 +63,8 @@ public class EventServiceAdapter implements EventEligibilityPort {
             if (exception.getStatusCode().value() == 401 ||
                     exception.getStatusCode().value() == 403) {
                 throw new ResponseStatusException(
-                        HttpStatus.BAD_GATEWAY,
-                        "Event Service rejected authentication"
+                        HttpStatus.FORBIDDEN,
+                        "Only the event owner can execute its draw"
                 );
             }
 
@@ -81,7 +81,7 @@ public class EventServiceAdapter implements EventEligibilityPort {
             );
         }
 
-        if (event == null ||
+        if (event == null || !eventId.toString().equals(event.path("id").asText()) ||
                 event.path("status").isMissingNode() ||
                 event.path("createdBy").isMissingNode() ||
                 event.path("endDate").isMissingNode()) {

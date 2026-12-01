@@ -35,11 +35,12 @@ public class GatewaySecurityConfig {
                         .pathMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/register",
-                                "/api/auth/login"
+                                "/api/auth/login", "/api/auth/organizer-login", "/api/auth/organizer-applications"
                         ).permitAll()
                         .pathMatchers(
                                 HttpMethod.GET,
-                                "/actuator/health"
+                                "/actuator/health", "/api/events/published", "/api/events/published/*",
+                                "/api/winners/published"
                         ).permitAll()
                         .anyExchange().authenticated()
                 )

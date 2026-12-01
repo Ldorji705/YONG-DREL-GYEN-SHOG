@@ -48,4 +48,8 @@ public interface EventRepository
             @Param("id") UUID id
     );
     List<EventEntity> findTop100ByStatusInAndEndDateBeforeOrderByEndDateAsc(Collection<EventStatus> statuses, LocalDateTime before);
+
+    List<EventEntity> findTop100ByStatusInOrderByEndDateAscIdAsc(Collection<EventStatus> statuses);
+
+    List<EventEntity> findByTenantId(UUID tenantId);
 }

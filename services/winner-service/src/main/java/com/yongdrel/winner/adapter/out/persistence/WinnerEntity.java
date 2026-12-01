@@ -41,6 +41,9 @@ public class WinnerEntity {
     @Column(name = "prize_id", nullable = false)
     private UUID prizeId;
 
+    @Column(name = "prize_tier")
+    private Integer prizeTier;
+
     @Column(name = "verified_at")
     private LocalDateTime verifiedAt;
 
@@ -54,6 +57,7 @@ public class WinnerEntity {
         this.ticketId = winner.ticketId();
         this.userId = winner.userId();
         this.prizeId = winner.prizeId();
+        this.prizeTier = winner.prizeTier();
         this.verifiedAt = winner.verifiedAt();
     }
 
@@ -65,7 +69,8 @@ public class WinnerEntity {
                 ticketId,
                 userId,
                 prizeId,
-                verifiedAt
+                verifiedAt,
+                prizeTier
         );
     }
 
@@ -92,6 +97,8 @@ public class WinnerEntity {
     public UUID getPrizeId() {
         return prizeId;
     }
+
+    public Integer getPrizeTier() { return prizeTier; }
 
     public LocalDateTime getVerifiedAt() {
         return verifiedAt;

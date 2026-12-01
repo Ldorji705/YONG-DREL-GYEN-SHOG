@@ -6,6 +6,13 @@ import com.yongdrel.payment_service.application.port.PaymentProofValidationResul
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.net.http.HttpClient;
+import java.time.Duration;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import java.util.UUID;
@@ -24,7 +31,10 @@ public class PaymentProofServiceAdapter
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException("Payment proof trust key is required");
         }
-        client = builder.baseUrl(url).build();
+        var factory = new JdkClientHttpRequestFactory(
+                HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(2)).build());
+        factory.setReadTimeout(Duration.ofSeconds(3));
+        client = builder.clone().baseUrl(url).requestFactory(factory).build();
         this.apiKey = apiKey;
     }
 
@@ -38,14 +48,22 @@ public class PaymentProofServiceAdapter
                     .header("X-Internal-API-Key", apiKey)
                     .retrieve()
                     .body(ProofMetadata.class);
-            return new PaymentProofValidationResult(
-                    proof != null,
+            boolean handoff = request.tenantId() != null;
+            boolean identity = proof != null && request.paymentProofId().equals(proof.id())
+                    && request.orderId().equals(proof.orderId())
+                    && (!handoff || request.tenantId().equals(proof.tenantId()));
+            boolean eligible = proof != null && (request.requireAccepted()
+                    ? "ACCEPTED".equals(proof.status())
+                    : "SUBMITTED".equals(proof.status()) || (handoff && "ACCEPTED".equals(proof.status())));
+            return new PaymentProofValidationResult(proof != null,
                     proof != null && request.studentId().equals(proof.userId()),
-                    proof != null && request.orderId().equals(proof.orderId()),
-                    proof != null && "SUBMITTED".equals(proof.status()),
-                    proof != null && request.paymentId() != null
-            );
-        } catch (RestClientException exception) {
+                    identity, eligible, identity && request.paymentId() != null);
+        } catch (HttpClientErrorException.NotFound ex) {
+            return new PaymentProofValidationResult(false, false, false, false, false);
+        } catch (RestClientException ex) {
+            if (request.tenantId() != null) {
+                throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Trusted payment proof unavailable");
+            }
             return new PaymentProofValidationResult(false, false, false, false, false);
         }
     }

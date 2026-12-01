@@ -32,6 +32,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .requestMatchers("/actuator/health").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/winners/published").permitAll()
+                .requestMatchers(HttpMethod.POST, "/internal/winners/draw-results").permitAll()
 
                 // Only administrators can create winner records.
                 .requestMatchers(HttpMethod.POST, "/api/winners")

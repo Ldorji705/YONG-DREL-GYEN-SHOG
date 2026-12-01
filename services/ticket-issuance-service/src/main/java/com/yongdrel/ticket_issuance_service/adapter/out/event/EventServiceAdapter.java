@@ -31,6 +31,7 @@ public class EventServiceAdapter {
                 .build();
     }
 
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
     public record EventInfo(
             UUID id,
             String status,

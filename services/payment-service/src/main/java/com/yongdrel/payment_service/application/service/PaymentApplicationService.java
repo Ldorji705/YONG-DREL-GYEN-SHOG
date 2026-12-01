@@ -2,6 +2,9 @@ package com.yongdrel.payment_service.application.service;
 
 import com.yongdrel.payment_service.adapter.out.persistence.PaymentEntity;
 import com.yongdrel.payment_service.adapter.out.persistence.PaymentRepository;
+import com.yongdrel.payment_service.adapter.out.persistence.PaymentReviewHandoff;
+import com.yongdrel.payment_service.adapter.out.persistence.PaymentReviewHandoff.Identifiers;
+import com.yongdrel.payment_service.adapter.out.persistence.PaymentReviewHandoffRepository;
 import com.yongdrel.payment_service.application.port.OrderServicePort;
 import com.yongdrel.payment_service.application.port.PaymentProofValidationPort;
 import com.yongdrel.payment_service.application.port.PaymentProofValidationRequest;
@@ -10,13 +13,20 @@ import com.yongdrel.payment_service.domain.model.PaymentStatus;
 import com.yongdrel.payment_service.application.port.TrustedOrder;
 import com.yongdrel.payment_service.dto.PaymentResponse;
 
+import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -26,18 +36,24 @@ public class PaymentApplicationService {
     private final PaymentRepository paymentRepository;
     private final OrderServicePort orderServicePort;
     private final PaymentProofValidationPort paymentProofValidationPort;
+    private final PaymentReviewHandoffRepository handoffs;
+    private final TransactionTemplate attachmentTransaction;
 
     public PaymentApplicationService(
             PaymentRepository paymentRepository,
             OrderServicePort orderServicePort,
-            PaymentProofValidationPort paymentProofValidationPort
+            PaymentProofValidationPort paymentProofValidationPort,
+            PaymentReviewHandoffRepository handoffs,
+            PlatformTransactionManager transactionManager
     ) {
         this.paymentRepository = paymentRepository;
         this.orderServicePort = orderServicePort;
         this.paymentProofValidationPort = paymentProofValidationPort;
+        this.handoffs = handoffs;
+        attachmentTransaction = new TransactionTemplate(transactionManager);
+        attachmentTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
-    @Transactional
     public PaymentResponse initiatePayment(
             UUID orderId,
             UUID authenticatedUserId
@@ -72,6 +88,7 @@ public class PaymentApplicationService {
                 || !orderId.equals(order.orderId())
                 || order.lotteryEventId() == null
                 || order.userId() == null
+                || order.tenantId() == null
                 || order.quantity() == null
                 || order.amount() == null
                 || order.currency() == null
@@ -119,9 +136,19 @@ public class PaymentApplicationService {
                 order.currency()
         );
 
-        PaymentEntity saved = paymentRepository.save(payment);
-
-        return PaymentResponse.from(saved);
+        try {
+            return PaymentResponse.from(paymentRepository.saveAndFlush(payment));
+        } catch (DataIntegrityViolationException ex) {
+            if (!violated(ex, "uk_payment_order")) {
+                throw ex;
+            }
+            PaymentEntity winner = paymentRepository.findByOrderId(orderId).orElseThrow(() -> ex);
+            requireBuyer(winner, authenticatedUserId);
+            if (!matchesOrder(winner, order)) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment order information conflicts");
+            }
+            return PaymentResponse.from(winner);
+        }
     }
 
     @Transactional(readOnly = true)
@@ -166,78 +193,100 @@ public class PaymentApplicationService {
         return PaymentResponse.from(payment);
     }
 
-    @Transactional
-    public PaymentResponse submitPaymentProof(
-            UUID paymentId,
-            UUID authenticatedUserId,
-            UUID paymentProofId
-    ) {
-        if (paymentId == null
-                || authenticatedUserId == null
-                || paymentProofId == null) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Invalid payment proof request"
-            );
+    public PaymentResponse submitPaymentProof(UUID paymentId, UUID authenticatedUserId, UUID paymentProofId) {
+        if (paymentId == null || authenticatedUserId == null || paymentProofId == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid payment proof request");
         }
 
-        PaymentEntity payment = paymentRepository
-                .findByIdForProofUpdate(paymentId)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Payment not found"
-                ));
-
-        if (!payment.getUserId().equals(authenticatedUserId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Payment not found"
-            );
+        PaymentEntity payment = requireBuyer(paymentRepository.findById(paymentId)
+                .orElseThrow(PaymentApplicationService::paymentNotFound), authenticatedUserId);
+        if (proofReplay(payment, paymentProofId)) {
+            return PaymentResponse.from(payment);
+        }
+        if (payment.getTenantId() == null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment has no trusted tenant");
         }
 
-        if (payment.getStatus() == PaymentStatus.PENDING_VERIFICATION
-                && !paymentProofId.equals(payment.getPaymentProofId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Payment already has a different proof"
-            );
+        PaymentProofValidationResult validation = paymentProofValidationPort.validate(
+                new PaymentProofValidationRequest(paymentId, payment.getOrderId(), authenticatedUserId,
+                        paymentProofId, payment.getTenantId()));
+        if (validation == null || !validation.exists() || !validation.belongsToStudent()
+                || !validation.belongsToPayment() || !validation.active() || !validation.eligibleForReview()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment proof is not valid for this payment");
         }
 
-        if (payment.getStatus() != PaymentStatus.PENDING
-                && payment.getStatus() != PaymentStatus.PENDING_VERIFICATION) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Payment cannot accept proof in its current state"
-            );
+        try {
+            return attachmentTransaction.execute(transaction -> {
+                PaymentEntity locked = requireBuyer(paymentRepository.findByIdForProofUpdate(paymentId)
+                        .orElseThrow(PaymentApplicationService::paymentNotFound), authenticatedUserId);
+                if (!proofReplay(locked, paymentProofId)) {
+                    if (!payment.getOrderId().equals(locked.getOrderId())
+                            || !payment.getTenantId().equals(locked.getTenantId())) {
+                        throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment identity changed");
+                    }
+                    locked.markPendingVerification(paymentProofId);
+                    handoffs.saveAndFlush(new PaymentReviewHandoff(locked, paymentProofId, Instant.now()));
+                }
+                return PaymentResponse.from(locked);
+            });
+        } catch (DataIntegrityViolationException ex) {
+            if (violated(ex, "uk_review_proof")) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Proof already bound to payment");
+            }
+            throw ex;
         }
+    }
 
-        PaymentProofValidationResult validation =
-                paymentProofValidationPort.validate(
-                        new PaymentProofValidationRequest(
-                                payment.getId(),
-                                payment.getOrderId(),
-                                authenticatedUserId,
-                                paymentProofId
-                        )
-                );
+    @Transactional(readOnly = true, propagation = Propagation.REQUIRES_NEW)
+    public Optional<Identifiers> committedReviewIntent(UUID paymentId) {
+        return handoffs.findById(paymentId)
+                .filter(PaymentReviewHandoff::readable)
+                .map(PaymentReviewHandoff::identifiers)
+                .filter(intent -> paymentRepository.findById(paymentId)
+                        .filter(payment -> payment.getStatus() == PaymentStatus.PENDING_VERIFICATION)
+                        .filter(payment -> intent.orderId().equals(payment.getOrderId())
+                                && intent.proofId().equals(payment.getPaymentProofId())
+                                && intent.buyerId().equals(payment.getUserId())
+                                && intent.tenantId().equals(payment.getTenantId()))
+                        .isPresent());
+    }
 
-        if (validation == null
-                || !validation.exists()
-                || !validation.belongsToStudent()
-                || !validation.belongsToPayment()
-                || !validation.active()
-                || !validation.eligibleForReview()) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Payment proof is not valid for this payment"
-            );
+    private static boolean proofReplay(PaymentEntity payment, UUID proofId) {
+        if (payment.getStatus() == PaymentStatus.PENDING_VERIFICATION) {
+            if (!proofId.equals(payment.getPaymentProofId())) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment already has a different proof");
+            }
+            // A legacy payment with no intent is never enrolled by a retry.
+            return true;
         }
-
-        if (payment.getStatus() == PaymentStatus.PENDING) {
-            payment.markPendingVerification(paymentProofId);
-            paymentRepository.save(payment);
+        if (payment.getStatus() != PaymentStatus.PENDING) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment cannot accept proof in its current state");
         }
+        return false;
+    }
 
-        return PaymentResponse.from(payment);
+    private static boolean matchesOrder(PaymentEntity payment, TrustedOrder order) {
+        return Objects.equals(payment.getTenantId(), order.tenantId())
+                && Objects.equals(payment.getLotteryEventId(), order.lotteryEventId())
+                && Objects.equals(payment.getQuantity(), order.quantity())
+                && payment.getAmount().compareTo(order.amount()) == 0
+                && Objects.equals(payment.getCurrency(), order.currency());
+    }
+
+    private static boolean violated(DataIntegrityViolationException ex, String name) {
+        return ex.getCause() instanceof ConstraintViolationException violation
+                && violation.getConstraintName() != null
+                && (violation.getConstraintName().equals(name) || violation.getConstraintName().endsWith("." + name));
+    }
+
+    private static PaymentEntity requireBuyer(PaymentEntity payment, UUID buyer) {
+        if (!buyer.equals(payment.getUserId())) {
+            throw paymentNotFound();
+        }
+        return payment;
+    }
+
+    private static ResponseStatusException paymentNotFound() {
+        return new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found");
     }
 }

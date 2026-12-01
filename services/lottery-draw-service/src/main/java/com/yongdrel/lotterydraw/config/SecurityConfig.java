@@ -41,7 +41,7 @@ public class SecurityConfig {
                 .requestMatchers(
                     org.springframework.http.HttpMethod.POST,
                     "/api/draws"
-                ).hasAnyRole("ADMIN", "ORGANIZER")
+                ).hasRole("ORGANIZER")
 
                 .requestMatchers(
                     org.springframework.http.HttpMethod.GET,
@@ -51,7 +51,7 @@ public class SecurityConfig {
                 .requestMatchers(
                     org.springframework.http.HttpMethod.GET,
                     "/api/draws/**"
-                ).hasAnyRole("ADMIN", "ORGANIZER")
+                ).hasRole("ORGANIZER")
 
                 .anyRequest().denyAll()
             )
