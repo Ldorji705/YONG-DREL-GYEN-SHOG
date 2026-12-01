@@ -1,75 +1,95 @@
 package com.yongdrel.lotterydraw.adapter.out.ticket;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.yongdrel.lotterydraw.application.port.EligibleTicketPort;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Component
 public class TicketServiceAdapter implements EligibleTicketPort {
+    private final RestClient tickets;
+    private final RestClient orders;
+    private final String ticketKey;
+    private final String orderKey;
 
-    private final RestClient client;
-    private final String apiKey;
-
-    public TicketServiceAdapter(
-            RestClient.Builder builder,
+    public TicketServiceAdapter(RestClient.Builder builder,
             @Value("${app.services.ticket-url}") String ticketUrl,
-            @Value("${app.internal.ticket-api-key}") String apiKey) {
-
-        if (apiKey == null || apiKey.isBlank()) {
-            throw new IllegalStateException(
-                    "Ticket API key must be configured"
-            );
-        }
-
-        this.client = builder.baseUrl(ticketUrl).build();
-        this.apiKey = apiKey;
+            @Value("${app.internal.ticket-api-key}") String ticketKey,
+            @Value("${app.services.order-url}") String orderUrl,
+            @Value("${app.internal.order-api-key}") String orderKey) {
+        tickets = builder.clone().baseUrl(ticketUrl).build();
+        orders = builder.clone().baseUrl(orderUrl).build();
+        this.ticketKey = ticketKey;
+        this.orderKey = orderKey;
     }
 
     @Override
-    public List<UUID> getEligibleTicketIds(UUID eventId) {
+    public List<EligibleTicket> getEligibleTickets(UUID eventId) {
+        if (ticketKey.isBlank() || orderKey.isBlank()) {
+            throw unavailable("Ticket or Order credential is unavailable");
+        }
         try {
-            UUID[] tickets = client.get()
-                    .uri(uriBuilder -> uriBuilder
-                            .path("/internal/tickets/eligible")
-                            .queryParam("eventId", eventId)
-                            .build())
-                    .header("X-Internal-API-Key", apiKey)
-                    .retrieve()
-                    .body(UUID[].class);
-
-            if (tickets == null) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_GATEWAY,
-                        "Ticket Service returned no response"
-                );
+            Candidate[] response = tickets.get().uri(uri -> uri.path("/internal/tickets/draw-candidates")
+                    .queryParam("eventId", eventId).build())
+                    .header("X-Internal-API-Key", ticketKey).retrieve().body(Candidate[].class);
+            if (response == null) {
+                throw unavailable("Ticket Service returned no candidate list");
             }
-
-            List<UUID> result = Arrays.asList(tickets);
-
-            if (result.stream().anyMatch(id -> id == null)
-                    || result.stream().distinct().count() != result.size()) {
-                throw new ResponseStatusException(
-                        HttpStatus.BAD_GATEWAY,
-                        "Ticket Service returned invalid ticket IDs"
-                );
+            Map<UUID, Optional<OrderDetails>> verifiedOrders = new HashMap<>();
+            Set<UUID> ticketIds = new HashSet<>();
+            Set<OrderTicketSlot> slots = new HashSet<>();
+            List<EligibleTicket> eligible = new ArrayList<>();
+            for (Candidate ticket : response) {
+                if (ticket == null || ticket.ticketId() == null || ticket.userId() == null
+                        || ticket.orderId() == null || !eventId.equals(ticket.eventId()) || ticket.ticketIndex() < 1
+                        || !ticketIds.add(ticket.ticketId())
+                        || !slots.add(new OrderTicketSlot(ticket.orderId(), ticket.ticketIndex()))) {
+                    throw unavailable("Ticket Service returned an invalid candidate");
+                }
+                var order = verifiedOrders.computeIfAbsent(ticket.orderId(), this::findOrder);
+                if (order.isEmpty() || !"CONFIRMED".equals(order.get().status())) {
+                    continue;
+                }
+                OrderDetails trusted = order.get();
+                if (!eventId.equals(trusted.eventId()) || !ticket.userId().equals(trusted.userId())
+                        || ticket.ticketIndex() > trusted.quantity()) {
+                    throw unavailable("Issued ticket conflicts with its confirmed order");
+                }
+                eligible.add(new EligibleTicket(ticket.ticketId(), ticket.userId()));
             }
-
-            return result;
-
-        } catch (RestClientException exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_GATEWAY,
-                    "Ticket Service request failed",
-                    exception
-            );
+            return List.copyOf(eligible);
+        } catch (RestClientException ex) {
+            throw unavailable("Ticket or Order Service request failed");
         }
     }
+
+    private Optional<OrderDetails> findOrder(UUID id) {
+        try {
+            OrderDetails result = orders.get().uri("/internal/orders/{id}/payment-details", id)
+                    .header("X-Internal-API-Key", orderKey).retrieve().body(OrderDetails.class);
+            if (result == null || !id.equals(result.orderId()) || result.status() == null) {
+                throw unavailable("Order Service returned invalid details");
+            }
+            return Optional.of(result);
+        } catch (HttpClientErrorException.NotFound ex) {
+            return Optional.empty();
+        }
+    }
+
+    private static ResponseStatusException unavailable(String message) {
+        return new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, message);
+    }
+
+    private record Candidate(UUID ticketId, UUID orderId, UUID eventId, UUID userId, int ticketIndex) {}
+    private record OrderTicketSlot(UUID orderId, int index) {}
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    private record OrderDetails(UUID orderId, UUID eventId, UUID userId, String status, int quantity) {}
 }

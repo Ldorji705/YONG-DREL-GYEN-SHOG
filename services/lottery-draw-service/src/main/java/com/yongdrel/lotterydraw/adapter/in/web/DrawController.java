@@ -6,6 +6,7 @@ import com.yongdrel.lotterydraw.adapter.out.persistence.DrawEntity;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -28,12 +29,14 @@ public class DrawController {
 
     public record DrawRequest(
             @NotNull UUID eventId,
-            @Min(1) int winnerCount
+            @Min(1) int winnerCount,
+            @NotEmpty List<@NotNull UUID> prizeIds
     ) {}
 
     public record WinnerResponse(
             UUID ticketId,
-            int selectionOrder
+            int selectionOrder,
+            UUID prizeId
     ) {}
 
     public record DrawResponse(
@@ -46,6 +49,10 @@ public class DrawController {
             int winnerCount,
             List<WinnerResponse> winners
     ) {}
+    public record VerificationEvidence(
+            UUID drawId, UUID eventId, String seedCommitment, String revealedSeed,
+            String randomnessEvidence, String ticketSnapshotHash, List<String> ticketIds,
+            String algorithmVersion, List<String> winnerIds) {}
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -56,6 +63,7 @@ public class DrawController {
         DrawEntity draw = service.executeDraw(
                 request.eventId(),
                 request.winnerCount(),
+                request.prizeIds(),
                 jwt.getSubject(),
                 jwt.getTokenValue()
         );
@@ -65,9 +73,28 @@ public class DrawController {
 
     @GetMapping("/{drawId}")
     public DrawResponse getDraw(
-            @PathVariable UUID drawId) {
+            @PathVariable UUID drawId, @AuthenticationPrincipal Jwt jwt) {
 
-        return toResponse(service.getDraw(drawId));
+        return toResponse(service.getOrganizerDraw(drawId, jwt.getSubject()));
+    }
+
+    @GetMapping("/{drawId}/verification-evidence")
+    public VerificationEvidence verificationEvidence(@PathVariable UUID drawId) {
+        DrawEntity draw = service.getDraw(drawId);
+        if (draw.getSeedCommitment() == null || draw.getRevealedSeed() == null
+                || draw.getTicketSnapshotHash() == null || draw.getTicketSnapshot() == null
+                || draw.getAlgorithmVersion() == null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.UNPROCESSABLE_ENTITY,
+                    "Historical draw has insufficient verification evidence");
+        }
+        return new VerificationEvidence(
+                draw.getId(), draw.getEventId(), draw.getSeedCommitment(),
+                draw.getRevealedSeed(), "SHA-256(seed || counter[8-byte big-endian])",
+                draw.getTicketSnapshotHash(),
+                List.of(draw.getTicketSnapshot().split("\\n")),
+                draw.getAlgorithmVersion(),
+                draw.getWinners().stream().map(w -> w.getTicketId().toString()).toList());
     }
 
     private DrawResponse toResponse(DrawEntity draw) {
@@ -76,7 +103,8 @@ public class DrawController {
                 .stream()
                 .map(winner -> new WinnerResponse(
                         winner.getTicketId(),
-                        winner.getSelectionOrder()
+                        winner.getSelectionOrder(),
+                        winner.getPrizeId()
                 ))
                 .toList();
 

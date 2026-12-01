@@ -36,6 +36,7 @@ class PaymentOutboxRabbitMQIntegrationTest {
         ConnectionFactory factory = new ConnectionFactory();
         factory.setHost("localhost");
         factory.setPort(5672);
+        factory.setVirtualHost("yongdrel_int07_test");
         factory.setUsername(
                 System.getenv().getOrDefault(
                         "RABBITMQ_USER", "yongdrel"
@@ -71,6 +72,7 @@ class PaymentOutboxRabbitMQIntegrationTest {
             springFactory.setPassword(
                     System.getenv("RABBITMQ_PASSWORD")
             );
+            springFactory.setVirtualHost("yongdrel_int07_test");
             springFactory.setPublisherConfirmType(
                     CachingConnectionFactory.ConfirmType.CORRELATED
             );
@@ -101,11 +103,31 @@ class PaymentOutboxRabbitMQIntegrationTest {
                                 PaymentOutboxRepository.class
                         );
 
+
+                String paymentConfirmationJson = """
+                        {
+                          "eventId": "%s",
+                          "paymentId": "%s",
+                          "orderId": "%s",
+                          "lotteryEventId": "%s",
+                          "userId": "%s",
+                          "quantity": 3,
+                          "confirmedAt": "%s"
+                        }
+                        """.formatted(
+                            UUID.randomUUID(),
+                            UUID.randomUUID(),
+                            UUID.randomUUID(),
+                            UUID.randomUUID(),
+                            UUID.randomUUID(),
+                            java.time.Instant.now()
+                        );
+
                 PaymentOutboxEntity event =
                         new PaymentOutboxEntity(
                                 UUID.randomUUID(),
                                 routingKey,
-                                "{\"test\":\"outbox\"}"
+                                paymentConfirmationJson
                         );
 
                 org.mockito.Mockito.when(
@@ -131,7 +153,7 @@ class PaymentOutboxRabbitMQIntegrationTest {
                 assertNotNull(delivery);
 
                 assertEquals(
-                        "{\"test\":\"outbox\"}",
+                        paymentConfirmationJson,
                         new String(
                                 delivery.getBody(),
                                 StandardCharsets.UTF_8

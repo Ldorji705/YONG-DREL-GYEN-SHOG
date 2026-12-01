@@ -17,14 +17,11 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.*;
 
 @Service
 public class TicketIssuanceService {
-
-    private static final ZoneId BHUTAN_ZONE =
-            ZoneId.of("Asia/Thimphu");
 
     private final SpringDataTicketRepository repository;
     private final OutboxEventRepository outboxRepository;
@@ -77,7 +74,7 @@ public class TicketIssuanceService {
             );
         }
 
-        LocalDateTime now = LocalDateTime.now(BHUTAN_ZONE);
+        LocalDateTime now = LocalDateTime.now(ZoneOffset.UTC);
 
         if (!now.isBefore(event.endDate())) {
             throw new ResponseStatusException(
@@ -159,6 +156,16 @@ public class TicketIssuanceService {
                 .map(TicketEntity::getId)
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public List<DrawCandidate> getDrawCandidates(UUID eventId) {
+        return repository.findByEventIdAndStatus(eventId, TicketStatus.ISSUED).stream()
+                .map(ticket -> new DrawCandidate(ticket.getId(), ticket.getOrderId(), ticket.getEventId(),
+                        ticket.getUserId(), ticket.getTicketIndex()))
+                .toList();
+    }
+
+    public record DrawCandidate(UUID ticketId, UUID orderId, UUID eventId, UUID userId, int ticketIndex) {}
 
     @Transactional(readOnly = true)
     public List<TicketResponse> getUserTickets(UUID userId) {

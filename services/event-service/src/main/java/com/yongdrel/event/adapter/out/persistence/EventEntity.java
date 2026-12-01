@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "lottery_events")
 public class EventEntity {
@@ -32,6 +34,9 @@ public class EventEntity {
     @Column(nullable = false, updatable = false)
     public String createdBy;
 
+    @Column
+    public UUID tenantId;
+
     @Column(nullable = false, updatable = false)
     public LocalDateTime createdAt;
 
@@ -40,6 +45,12 @@ public class EventEntity {
 
     @Column(nullable = false)
     public int maxTickets = 0;
+
+    @Column(precision = 15, scale = 2)
+    public BigDecimal ticketPrice;
+
+    @Column(length = 3)
+    public String currency;
 
     @Column(nullable = false)
     public int reservedTickets = 0;
@@ -53,5 +64,9 @@ public class EventEntity {
     @PreUpdate
     void onUpdate() {
         updatedAt = LocalDateTime.now();
+    }
+
+    public UUID getTenantId() {
+        return tenantId;
     }
 }

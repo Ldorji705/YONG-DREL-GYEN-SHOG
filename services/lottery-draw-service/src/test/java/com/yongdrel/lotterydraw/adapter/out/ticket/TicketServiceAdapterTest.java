@@ -1,153 +1,62 @@
 package com.yongdrel.lotterydraw.adapter.out.ticket;
 
-import com.sun.net.httpserver.HttpServer;
+import com.yongdrel.lotterydraw.application.port.EligibleTicketPort.EligibleTicket;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.net.InetSocketAddress;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.*;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.*;
 
 class TicketServiceAdapterTest {
+    private final UUID event = UUID.randomUUID(), order = UUID.randomUUID(),
+            buyer = UUID.randomUUID(), ticket = UUID.randomUUID();
+    private final RestClient.Builder builder = RestClient.builder();
+    private final MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+    private final TicketServiceAdapter client = new TicketServiceAdapter(
+            builder, "http://tickets.test", "ticket-key", "http://order.test", "order-key");
 
     @Test
-    void retrievesEligibleTicketsUsingInternalCredentials()
-            throws Exception {
-
-        UUID eventId = UUID.randomUUID();
-        UUID ticketId = UUID.randomUUID();
-
-        AtomicReference<String> receivedKey =
-                new AtomicReference<>();
-
-        AtomicReference<String> receivedQuery =
-                new AtomicReference<>();
-
-        HttpServer server = HttpServer.create(
-                new InetSocketAddress("127.0.0.1", 0), 0
-        );
-
-        server.createContext(
-                "/internal/tickets/eligible",
-                exchange -> {
-                    receivedKey.set(
-                            exchange.getRequestHeaders()
-                                    .getFirst("X-Internal-API-Key")
-                    );
-
-                    receivedQuery.set(
-                            exchange.getRequestURI().getRawQuery()
-                    );
-
-                    byte[] response = (
-                            "[\"" + ticketId + "\"]"
-                    ).getBytes(StandardCharsets.UTF_8);
-
-                    exchange.getResponseHeaders().set(
-                            "Content-Type", "application/json"
-                    );
-
-                    exchange.sendResponseHeaders(
-                            200, response.length
-                    );
-
-                    try (var output =
-                                 exchange.getResponseBody()) {
-                        output.write(response);
-                    }
-                }
-        );
-
-        server.start();
-
-        try {
-            String url = "http://127.0.0.1:"
-                    + server.getAddress().getPort();
-
-            TicketServiceAdapter adapter =
-                    new TicketServiceAdapter(
-                            RestClient.builder(),
-                            url,
-                            "test-internal-key"
-                    );
-
-            List<UUID> tickets =
-                    adapter.getEligibleTicketIds(eventId);
-
-            assertEquals(List.of(ticketId), tickets);
-            assertEquals(
-                    "test-internal-key",
-                    receivedKey.get()
-            );
-            assertEquals(
-                    "eventId=" + eventId,
-                    receivedQuery.get()
-            );
-
-        } finally {
-            server.stop(0);
-        }
+    void usesBothInternalKeysAndReturnsTheVerifiedOwner() {
+        candidates("[" + candidate() + "]");
+        confirmedOrder();
+        assertEquals(List.of(new EligibleTicket(ticket, buyer)), client.getEligibleTickets(event));
+        server.verify();
     }
 
     @Test
-    void rejectsDuplicateTicketIds() throws Exception {
+    void duplicateTicketIdsFailInsteadOfGivingTheTicketExtraWeight() {
+        candidates("[" + candidate() + "," + candidate() + "]");
+        confirmedOrder();
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
+                assertThrows(ResponseStatusException.class, () -> client.getEligibleTickets(event)).getStatusCode());
+        server.verify();
+    }
 
-        UUID ticketId = UUID.randomUUID();
+    private void candidates(String body) {
+        server.expect(requestTo("http://tickets.test/internal/tickets/draw-candidates?eventId=" + event))
+                .andExpect(header("X-Internal-API-Key", "ticket-key"))
+                .andRespond(withSuccess(body, MediaType.APPLICATION_JSON));
+    }
 
-        HttpServer server = HttpServer.create(
-                new InetSocketAddress("127.0.0.1", 0), 0
-        );
+    private void confirmedOrder() {
+        server.expect(requestTo("http://order.test/internal/orders/" + order + "/payment-details"))
+                .andExpect(header("X-Internal-API-Key", "order-key"))
+                .andRespond(withSuccess("""
+                        {"orderId":"%s","eventId":"%s","userId":"%s","status":"CONFIRMED","quantity":1}
+                        """.formatted(order, event, buyer), MediaType.APPLICATION_JSON));
+    }
 
-        server.createContext(
-                "/internal/tickets/eligible",
-                exchange -> {
-                    byte[] response = (
-                            "[\"" + ticketId + "\",\""
-                                    + ticketId + "\"]"
-                    ).getBytes(StandardCharsets.UTF_8);
-
-                    exchange.getResponseHeaders().set(
-                            "Content-Type", "application/json"
-                    );
-
-                    exchange.sendResponseHeaders(
-                            200, response.length
-                    );
-
-                    try (var output =
-                                 exchange.getResponseBody()) {
-                        output.write(response);
-                    }
-                }
-        );
-
-        server.start();
-
-        try {
-            String url = "http://127.0.0.1:"
-                    + server.getAddress().getPort();
-
-            TicketServiceAdapter adapter =
-                    new TicketServiceAdapter(
-                            RestClient.builder(),
-                            url,
-                            "test-internal-key"
-                    );
-
-            assertThrows(
-                    ResponseStatusException.class,
-                    () -> adapter.getEligibleTicketIds(
-                            UUID.randomUUID()
-                    )
-            );
-
-        } finally {
-            server.stop(0);
-        }
+    private String candidate() {
+        return """
+                {"ticketId":"%s","eventId":"%s","orderId":"%s","userId":"%s","ticketIndex":1}
+                """.formatted(ticket, event, order, buyer);
     }
 }

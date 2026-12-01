@@ -22,7 +22,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.UUID;
 
@@ -33,8 +33,6 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 class TicketIssuanceServiceTest {
 
-    private static final ZoneId BHUTAN_ZONE =
-            ZoneId.of("Asia/Thimphu");
 
     @Mock
     private SpringDataTicketRepository repository;
@@ -220,7 +218,7 @@ new IssueTicketRequest(
                 .thenReturn(new EventServiceAdapter.EventInfo(
                         eventId,
                         "DRAFT",
-                        LocalDateTime.now(BHUTAN_ZONE).plusDays(1)
+                        LocalDateTime.now(ZoneOffset.UTC).plusDays(1)
                 ));
 
         IssueTicketRequest request =
@@ -248,7 +246,7 @@ new IssueTicketRequest(
                 .thenReturn(new EventServiceAdapter.EventInfo(
                         eventId,
                         "ACTIVE",
-                        LocalDateTime.now(BHUTAN_ZONE).minusDays(1)
+                        LocalDateTime.now(ZoneOffset.UTC).minusDays(1)
                 ));
 
         IssueTicketRequest request =
@@ -276,7 +274,7 @@ new IssueTicketRequest(
                 .thenReturn(new EventServiceAdapter.EventInfo(
                         eventId,
                         "ACTIVE",
-                        LocalDateTime.now(BHUTAN_ZONE)
+                        LocalDateTime.now(ZoneOffset.UTC)
                 ));
 
         IssueTicketRequest request =
@@ -326,7 +324,7 @@ new IssueTicketRequest(
         return new EventServiceAdapter.EventInfo(
                 eventId,
                 "ACTIVE",
-                LocalDateTime.now(BHUTAN_ZONE).plusDays(1)
+                LocalDateTime.now(ZoneOffset.UTC).plusDays(1)
         );
     }
 
@@ -345,5 +343,20 @@ new IssueTicketRequest(
         ticket.setIssuedAt(Instant.now());
 
         return ticket;
+    }
+    @Test
+    void drawCandidatesComeOnlyFromIssuedTicketsAndIncludeOrderBinding() {
+        UUID ticketId = UUID.randomUUID();
+        TicketEntity ticket = new TicketEntity();
+        ticket.setId(ticketId);
+        ticket.setEventId(eventId);
+        ticket.setOrderId(orderId);
+        ticket.setUserId(userId);
+        ticket.setTicketIndex(1);
+        when(repository.findByEventIdAndStatus(eventId, TicketStatus.ISSUED)).thenReturn(List.of(ticket));
+
+        assertEquals(List.of(new TicketIssuanceService.DrawCandidate(
+                ticketId, orderId, eventId, userId, 1)), service.getDrawCandidates(eventId));
+        verify(repository).findByEventIdAndStatus(eventId, TicketStatus.ISSUED);
     }
 }

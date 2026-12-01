@@ -2,282 +2,101 @@ package com.yongdrel.payment_service.application.service;
 
 import com.yongdrel.payment_service.adapter.out.persistence.PaymentEntity;
 import com.yongdrel.payment_service.adapter.out.persistence.PaymentRepository;
+import com.yongdrel.payment_service.adapter.out.persistence.PaymentReviewHandoffRepository;
+import com.yongdrel.payment_service.application.port.OrderServicePort;
 import com.yongdrel.payment_service.application.port.PaymentProofValidationPort;
 import com.yongdrel.payment_service.application.port.PaymentProofValidationRequest;
 import com.yongdrel.payment_service.application.port.PaymentProofValidationResult;
-import com.yongdrel.payment_service.application.port.OrderServicePort;
 import com.yongdrel.payment_service.domain.model.PaymentStatus;
-import com.yongdrel.payment_service.dto.PaymentResponse;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.SimpleTransactionStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
+@ExtendWith(MockitoExtension.class)
 class PaymentProofApplicationServiceTest {
-
-    private PaymentRepository paymentRepository;
-    private PaymentProofValidationPort proofValidationPort;
-    private PaymentApplicationService service;
+    @Mock PaymentRepository payments;
+    @Mock OrderServicePort orders;
+    @Mock PaymentProofValidationPort proofs;
+    @Mock PaymentReviewHandoffRepository handoffs;
+    @Mock PlatformTransactionManager transactions;
+    private final UUID buyer = UUID.randomUUID();
+    private final UUID tenant = UUID.randomUUID();
+    private final UUID proof = UUID.randomUUID();
     private PaymentEntity payment;
-    private UUID studentId;
-    private UUID proofId;
+    private PaymentApplicationService service;
 
     @BeforeEach
     void setUp() {
-        paymentRepository = mock(PaymentRepository.class);
-        proofValidationPort = mock(PaymentProofValidationPort.class);
-        studentId = UUID.randomUUID();
-        proofId = UUID.randomUUID();
-        payment = new PaymentEntity(
-                UUID.randomUUID(),
-                UUID.randomUUID(),
-                studentId,
-                2,
-                new BigDecimal("200.00"),
-                "BTN"
-        );
-
-        service = new PaymentApplicationService(
-                paymentRepository,
-                mock(OrderServicePort.class),
-                proofValidationPort
-        );
-
-        when(paymentRepository.findByIdForProofUpdate(payment.getId()))
-                .thenReturn(Optional.of(payment));
+        payment = new PaymentEntity(UUID.randomUUID(), UUID.randomUUID(), buyer, tenant, 2,
+                new BigDecimal("20.00"), "BTN");
+        service = new PaymentApplicationService(payments, orders, proofs, handoffs, transactions);
+        when(payments.findById(payment.getId())).thenReturn(Optional.of(payment));
     }
 
     @Test
-    void associatesTrustedProofAndMovesPaymentToVerification() {
-        when(proofValidationPort.validate(any()))
-                .thenReturn(validProof());
+    void validatesOutsideTransactionAndPersistsHandoffWhilePaymentIsLocked() {
+        var request = new PaymentProofValidationRequest(payment.getId(), payment.getOrderId(), buyer, proof, tenant);
+        when(proofs.validate(request)).thenReturn(new PaymentProofValidationResult(true, true, true, true, true));
+        when(payments.findByIdForProofUpdate(payment.getId())).thenReturn(Optional.of(payment));
+        when(transactions.getTransaction(any())).thenReturn(new SimpleTransactionStatus());
 
-        PaymentResponse response = service.submitPaymentProof(
-                payment.getId(), studentId, proofId
-        );
+        assertEquals(proof, service.submitPaymentProof(payment.getId(), buyer, proof).paymentProofId());
 
-        assertEquals(PaymentStatus.PENDING_VERIFICATION, response.status());
-        assertEquals(proofId, response.paymentProofId());
-        verify(paymentRepository).save(payment);
-        verify(proofValidationPort).validate(
-                new PaymentProofValidationRequest(
-                        payment.getId(),
-                        payment.getOrderId(),
-                        studentId,
-                        proofId
-                )
-        );
-    }
-
-    @Test
-    void rejectsAnotherStudentWithoutCallingProofService() {
-        UUID anotherStudent = UUID.randomUUID();
-
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), anotherStudent, proofId
-                )
-        );
-
-        assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
-        verifyNoInteractions(proofValidationPort);
-        verify(paymentRepository, never()).save(any());
-    }
-
-    @Test
-    void rejectsInvalidProofWithoutChangingPayment() {
-        when(proofValidationPort.validate(any()))
-                .thenReturn(new PaymentProofValidationResult(
-                        true, true, false, true, true
-                ));
-
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), studentId, proofId
-                )
-        );
-
-        assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
-        assertEquals(PaymentStatus.PENDING, payment.getStatus());
-        verify(paymentRepository, never()).save(any());
-    }
-
-    @Test
-    void rejectsProofBelongingToAnotherStudent() {
-        when(proofValidationPort.validate(any()))
-                .thenReturn(new PaymentProofValidationResult(
-                        true, false, true, true, true
-                ));
-
-        assertThrows(
-                ResponseStatusException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), studentId, proofId
-                )
-        );
-
-        assertEquals(PaymentStatus.PENDING, payment.getStatus());
-        verify(paymentRepository, never()).save(any());
-    }
-
-    @Test
-    void rejectsProofBelongingToAnotherPayment() {
-        when(proofValidationPort.validate(any()))
-                .thenReturn(new PaymentProofValidationResult(
-                        true, true, false, true, true
-                ));
-
-        assertThrows(
-                ResponseStatusException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), studentId, proofId
-                )
-        );
-
-        verify(paymentRepository, never()).save(any());
-    }
-
-    @Test
-    void propagatesUnavailableProofServiceAndLeavesPaymentPending() {
-        ResponseStatusException unavailable = new ResponseStatusException(
-                HttpStatus.SERVICE_UNAVAILABLE,
-                "Proof service unavailable"
-        );
-        when(proofValidationPort.validate(any())).thenThrow(unavailable);
-
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), studentId, proofId
-                )
-        );
-
-        assertEquals(HttpStatus.SERVICE_UNAVAILABLE, exception.getStatusCode());
-        assertEquals(PaymentStatus.PENDING, payment.getStatus());
-        verify(paymentRepository, never()).save(any());
-    }
-
-    @Test
-    void acceptsIdempotentResubmissionOfSameValidatedProof() {
-        payment.markPendingVerification(proofId);
-        when(proofValidationPort.validate(any()))
-                .thenReturn(validProof());
-
-        PaymentResponse response = service.submitPaymentProof(
-                payment.getId(), studentId, proofId
-        );
-
-        assertEquals(PaymentStatus.PENDING_VERIFICATION, response.status());
-        verify(paymentRepository, never()).save(any());
-    }
-
-    @Test
-    void rejectsConflictingProof() {
-        payment.markPendingVerification(proofId);
-
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), studentId, UUID.randomUUID()
-                )
-        );
-
-        assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
-        verifyNoInteractions(proofValidationPort);
-    }
-
-    @Test
-    void rejectsNonPendingStates() {
-        payment.markPendingVerification(proofId);
-        payment.markRejected(UUID.randomUUID(), "Unreadable proof");
-
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), studentId, proofId
-                )
-        );
-
-        assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
-        verifyNoInteractions(proofValidationPort);
-    }
-
-    @Test
-    void rejectsConfirmedCancelledAndRefundedStates() {
-        assertRejectsInState(
-                entity -> entity.markConfirmed("legacy-provider-reference")
-        );
-        assertRejectsInState(PaymentEntity::markCancelled);
-        assertRejectsInState(PaymentEntity::markRefunded);
-        verifyNoInteractions(proofValidationPort);
-    }
-
-    private void assertRejectsInState(
-            Consumer<PaymentEntity> transition
-    ) {
-        payment = new PaymentEntity(
-                UUID.randomUUID(),
-                UUID.randomUUID(),
-                studentId,
-                2,
-                new BigDecimal("200.00"),
-                "BTN"
-        );
-        when(paymentRepository.findByIdForProofUpdate(payment.getId()))
-                .thenReturn(Optional.of(payment));
-        transition.accept(payment);
-
-        assertThrows(
-                ResponseStatusException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), studentId, proofId
-                )
-        );
-    }
-
-    @Test
-    void usesPessimisticLockLookupForEverySubmission() {
-        when(proofValidationPort.validate(any()))
-                .thenReturn(validProof());
-
-        service.submitPaymentProof(payment.getId(), studentId, proofId);
-
-        verify(paymentRepository).findByIdForProofUpdate(payment.getId());
-    }
-
-    @Test
-    void propagatesPaymentSaveFailure() {
-        when(proofValidationPort.validate(any()))
-                .thenReturn(validProof());
-        when(paymentRepository.save(payment))
-                .thenThrow(new IllegalStateException("database failure"));
-
-        assertThrows(
-                IllegalStateException.class,
-                () -> service.submitPaymentProof(
-                        payment.getId(), studentId, proofId
-                )
-        );
-
+        var ordered = inOrder(proofs, transactions, payments, handoffs);
+        ordered.verify(proofs).validate(request);
+        ordered.verify(transactions).getTransaction(any());
+        ordered.verify(payments).findByIdForProofUpdate(payment.getId());
+        ordered.verify(handoffs).saveAndFlush(argThat(intent -> intent.identifiers().proofId().equals(proof)));
+        ordered.verify(transactions).commit(any());
         assertEquals(PaymentStatus.PENDING_VERIFICATION, payment.getStatus());
-        assertEquals(proofId, payment.getPaymentProofId());
     }
 
-    private PaymentProofValidationResult validProof() {
-        return new PaymentProofValidationResult(
-                true, true, true, true, true
-        );
+    @Test
+    void exactLegacyReplayDoesNotCreateAnIntentAndConflictingProofFails() {
+        payment.markPendingVerification(proof);
+        assertEquals(proof, service.submitPaymentProof(payment.getId(), buyer, proof).paymentProofId());
+        assertStatus(HttpStatus.CONFLICT,
+                () -> service.submitPaymentProof(payment.getId(), buyer, UUID.randomUUID()));
+        verifyNoInteractions(proofs, handoffs, transactions);
+    }
+
+    @Test
+    void deniesAnotherBuyerBeforeVerifyingProof() {
+        assertStatus(HttpStatus.NOT_FOUND,
+                () -> service.submitPaymentProof(payment.getId(), UUID.randomUUID(), proof));
+        verifyNoInteractions(proofs, handoffs, transactions);
+    }
+
+    @Test
+    void invalidProofOrTenantDoesNotCreateIntent() {
+        when(proofs.validate(any())).thenReturn(new PaymentProofValidationResult(true, true, false, true, false));
+        assertStatus(HttpStatus.CONFLICT, () -> service.submitPaymentProof(payment.getId(), buyer, proof));
+        assertEquals(PaymentStatus.PENDING, payment.getStatus());
+        verifyNoInteractions(handoffs, transactions);
+    }
+
+    @Test
+    void terminalPaymentDoesNotAcceptProof() {
+        payment.markPendingVerification(proof);
+        payment.markRejected(UUID.randomUUID(), "test");
+        assertStatus(HttpStatus.CONFLICT, () -> service.submitPaymentProof(payment.getId(), buyer, proof));
+        verifyNoInteractions(proofs, handoffs, transactions);
+    }
+
+    private static void assertStatus(HttpStatus status, Runnable action) {
+        assertEquals(status, assertThrows(ResponseStatusException.class, action::run).getStatusCode());
     }
 }

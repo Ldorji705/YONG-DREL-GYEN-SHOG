@@ -34,6 +34,9 @@ class PaymentApplicationServiceTest {
     @Mock
     private OrderServicePort orderServicePort;
 
+    @Mock
+    private org.springframework.transaction.PlatformTransactionManager transactionManager;
+
     @InjectMocks
     private PaymentApplicationService paymentService;
 
@@ -55,7 +58,7 @@ class PaymentApplicationServiceTest {
                 2,
                 new BigDecimal("200.00"),
                 "BTN",
-                "PENDING_PAYMENT"
+                "PENDING_PAYMENT", UUID.randomUUID()
         );
     }
 
@@ -68,7 +71,7 @@ class PaymentApplicationServiceTest {
         when(orderServicePort.getOrder(orderId))
                 .thenReturn(validOrder);
 
-        when(paymentRepository.save(any(PaymentEntity.class)))
+        when(paymentRepository.saveAndFlush(any(PaymentEntity.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         PaymentResponse response =
@@ -81,7 +84,7 @@ class PaymentApplicationServiceTest {
         assertEquals("BTN", response.currency());
         assertEquals(PaymentStatus.PENDING, response.status());
 
-        verify(paymentRepository).save(any(PaymentEntity.class));
+        verify(paymentRepository).saveAndFlush(any(PaymentEntity.class));
     }
 
     @Test
@@ -101,7 +104,7 @@ class PaymentApplicationServiceTest {
         assertEquals(existing.getId(), response.id());
 
         verify(paymentRepository, never())
-                .save(any(PaymentEntity.class));
+                .saveAndFlush(any(PaymentEntity.class));
 
         verifyNoInteractions(orderServicePort);
     }
@@ -112,7 +115,7 @@ class PaymentApplicationServiceTest {
         TrustedOrder anotherUsersOrder = new TrustedOrder(
                 orderId, eventId, UUID.randomUUID(), 2,
                 new BigDecimal("200.00"), "BTN",
-                "PENDING_PAYMENT"
+                "PENDING_PAYMENT", UUID.randomUUID()
         );
 
         when(paymentRepository.findByOrderId(orderId))
@@ -130,7 +133,7 @@ class PaymentApplicationServiceTest {
         assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
 
         verify(paymentRepository, never())
-                .save(any(PaymentEntity.class));
+                .saveAndFlush(any(PaymentEntity.class));
     }
 
     @Test
@@ -139,7 +142,7 @@ class PaymentApplicationServiceTest {
         TrustedOrder completedOrder = new TrustedOrder(
                 orderId, eventId, userId, 2,
                 new BigDecimal("200.00"), "BTN",
-                "COMPLETED"
+                "COMPLETED", UUID.randomUUID()
         );
 
         when(paymentRepository.findByOrderId(orderId))
@@ -157,7 +160,7 @@ class PaymentApplicationServiceTest {
         assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
 
         verify(paymentRepository, never())
-                .save(any(PaymentEntity.class));
+                .saveAndFlush(any(PaymentEntity.class));
     }
 
     @Test
@@ -166,7 +169,7 @@ class PaymentApplicationServiceTest {
         TrustedOrder invalidOrder = new TrustedOrder(
                 orderId, eventId, userId, 2,
                 BigDecimal.ZERO, "BTN",
-                "PENDING_PAYMENT"
+                "PENDING_PAYMENT", UUID.randomUUID()
         );
 
         when(paymentRepository.findByOrderId(orderId))
@@ -184,7 +187,7 @@ class PaymentApplicationServiceTest {
         assertEquals(HttpStatus.BAD_GATEWAY, exception.getStatusCode());
 
         verify(paymentRepository, never())
-                .save(any(PaymentEntity.class));
+                .saveAndFlush(any(PaymentEntity.class));
     }
 
     @Test
@@ -193,7 +196,7 @@ class PaymentApplicationServiceTest {
         TrustedOrder invalidOrder = new TrustedOrder(
                 orderId, eventId, userId, 101,
                 new BigDecimal("200.00"), "BTN",
-                "PENDING_PAYMENT"
+                "PENDING_PAYMENT", UUID.randomUUID()
         );
 
         when(paymentRepository.findByOrderId(orderId))
@@ -211,7 +214,7 @@ class PaymentApplicationServiceTest {
         assertEquals(HttpStatus.BAD_GATEWAY, exception.getStatusCode());
 
         verify(paymentRepository, never())
-                .save(any(PaymentEntity.class));
+                .saveAndFlush(any(PaymentEntity.class));
     }
 
     @Test

@@ -52,7 +52,7 @@ public class JwtDecoderConfig {
                 JwtValidators.createDefaultWithIssuer(issuer);
 
         OAuth2TokenValidator<Jwt> audienceValidator = jwt -> {
-            if (jwt.getAudience().contains(audience)) {
+            if (jwt.getAudience() != null && jwt.getAudience().contains(audience)) {
                 return OAuth2TokenValidatorResult.success();
             }
 
@@ -67,24 +67,25 @@ public class JwtDecoderConfig {
 
         OAuth2TokenValidator<Jwt> subjectValidator = jwt -> {
             try {
-                UUID.fromString(jwt.getSubject());
-                return OAuth2TokenValidatorResult.success();
-            } catch (IllegalArgumentException | NullPointerException exception) {
-                return OAuth2TokenValidatorResult.failure(
-                        new OAuth2Error(
-                                "invalid_token",
-                                "Invalid JWT subject",
-                                null
-                        )
-                );
+                if (jwt.getSubject() != null && UUID.fromString(jwt.getSubject()).toString()
+                        .equalsIgnoreCase(jwt.getSubject())) {
+                    return OAuth2TokenValidatorResult.success();
+                }
+            } catch (IllegalArgumentException ignored) {
+                // Invalid UUID syntax.
             }
+            return OAuth2TokenValidatorResult.failure(new OAuth2Error("invalid_token", "Invalid JWT subject", null));
         };
+        OAuth2TokenValidator<Jwt> expiryValidator = jwt -> jwt.getExpiresAt() != null
+                ? OAuth2TokenValidatorResult.success()
+                : OAuth2TokenValidatorResult.failure(new OAuth2Error("invalid_token", "Missing JWT expiration", null));
 
         decoder.setJwtValidator(
                 new DelegatingOAuth2TokenValidator<>(
                         issuerValidator,
                         audienceValidator,
-                        subjectValidator
+                        subjectValidator,
+                        expiryValidator
                 )
         );
 

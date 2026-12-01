@@ -26,8 +26,11 @@ target/
 build/
 out/
 !services/audit-log-service/src/main/java/**/out/
+!services/event-service/src/main/java/**/adapter/out/
 !services/fraud-risk-service/src/main/java/**/out/
+!services/order-service/src/main/java/**/adapter/out/
 !services/reporting-service/src/main/java/**/out/
+!services/ticket-inventory-service/src/main/java/**/adapter/out/
 .gradle/
 
 # Runtime logs and generated reports

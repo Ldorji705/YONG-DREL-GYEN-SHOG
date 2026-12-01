@@ -12,7 +12,8 @@ public record WinnerResponse(
         String ticketId,
         String userId,
         UUID prizeId,
-        LocalDateTime verifiedAt
+        LocalDateTime verifiedAt,
+        Integer prizeTier
 ) {
     public static WinnerResponse from(Winner winner) {
         return new WinnerResponse(
@@ -22,7 +23,8 @@ public record WinnerResponse(
                 winner.ticketId(),
                 winner.userId(),
                 winner.prizeId(),
-                winner.verifiedAt()
+                winner.verifiedAt(),
+                winner.prizeTier()
         );
     }
 }

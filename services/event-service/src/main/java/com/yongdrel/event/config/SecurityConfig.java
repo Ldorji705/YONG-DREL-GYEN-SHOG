@@ -27,8 +27,11 @@ public class SecurityConfig {
                 .requestMatchers("/actuator/health").permitAll()
                 .requestMatchers(
                     org.springframework.http.HttpMethod.GET,
-                    "/internal/events/*"
+                    "/internal/events/**"
                 ).permitAll()
+                .requestMatchers("/internal/events/**").permitAll()
+                .requestMatchers(org.springframework.http.HttpMethod.GET,
+                        "/api/events/published", "/api/events/published/*").permitAll()
                 .requestMatchers("/api/events/**").authenticated()
                 .anyRequest().denyAll()
             )

@@ -1,6 +1,6 @@
 package com.yongdrel.payment_service.dto;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 public record PaymentConfirmationEvent(
@@ -10,5 +10,5 @@ public record PaymentConfirmationEvent(
         UUID lotteryEventId,
         UUID userId,
         int quantity,
-        LocalDateTime confirmedAt
+        Instant confirmedAt
 ) {}

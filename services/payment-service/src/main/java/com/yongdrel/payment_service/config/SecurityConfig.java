@@ -39,6 +39,7 @@ public class SecurityConfig {
                                         "/api/payments",
                                         "/api/payments/*/proof",
                                         "/api/payments/*/approve",
+                                        "/api/payments/*/manual-approve",
                                         "/api/payments/*/reject"
                         ).authenticated()
 
@@ -48,6 +49,7 @@ public class SecurityConfig {
                                 "/api/payments/order/*"
                         ).authenticated()
 
+                        .requestMatchers("/internal/payments/**").permitAll()
                         .anyRequest().denyAll()
                 )
                 .oauth2ResourceServer(oauth2 ->

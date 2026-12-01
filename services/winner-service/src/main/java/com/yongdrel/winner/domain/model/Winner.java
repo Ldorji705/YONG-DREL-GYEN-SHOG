@@ -10,6 +10,11 @@ public record Winner(
         String ticketId,
         String userId,
         UUID prizeId,
-        LocalDateTime verifiedAt
+        LocalDateTime verifiedAt,
+        Integer prizeTier
 ) {
+    public Winner(UUID id, String drawId, UUID eventId, String ticketId, String userId,
+            UUID prizeId, LocalDateTime verifiedAt) {
+        this(id, drawId, eventId, ticketId, userId, prizeId, verifiedAt, null);
+    }
 }

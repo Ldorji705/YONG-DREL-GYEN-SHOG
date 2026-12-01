@@ -49,6 +49,8 @@ class PaymentTransactionIntegrationTest {
 
         UUID paymentId = payment.getId();
 
+        long initialOutboxCount = outboxRepository.count();
+
         var exception = assertThrows(
                 org.springframework.web.server.ResponseStatusException.class,
                 () -> confirmationService.confirmVerifiedPayment(paymentId)
@@ -63,6 +65,6 @@ class PaymentTransactionIntegrationTest {
                 paymentRepository.findById(paymentId).orElseThrow();
 
         assertEquals(PaymentStatus.PENDING, reloaded.getStatus());
-        assertEquals(0, outboxRepository.count());
+        assertEquals(initialOutboxCount, outboxRepository.count());
     }
 }
