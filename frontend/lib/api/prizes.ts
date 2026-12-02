@@ -14,3 +14,11 @@ export async function prizeDetails(ids: string[]) {
   }))
   return new Map(records.flatMap(record => record ? [[record.id, record] as const] : []))
 }
+
+const ownedPrize = prize.extend({ quantity: z.number().int(), status: z.string() })
+export type OwnedPrize = z.infer<typeof ownedPrize>
+
+/** Prizes created by the signed-in organizer (the catalog scopes the list to the caller). */
+export async function organizerPrizes(): Promise<OwnedPrize[]> {
+  return z.array(ownedPrize).parse(await gateway('/api/prizes', {}, 'ORGANIZER'))
+}

@@ -3,10 +3,27 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 export const sessionCookie = 'yongdrel_session'
-export type Role = 'USER' | 'ORGANIZER'
+export type Role = 'USER' | 'ORGANIZER' | 'ADMIN'
 
 export function dashboard(role: Role) {
-  return role === 'ORGANIZER' ? '/organizer/dashboard' : '/student/dashboard'
+  return role === 'ORGANIZER' ? '/organizer/dashboard' : role === 'ADMIN' ? '/admin/organizers' : '/student/dashboard'
+}
+
+export function returnPathForRole(returnTo: string | null, role: Role) {
+  const fallback = dashboard(role)
+  if (!returnTo?.startsWith('/') || returnTo.startsWith('//')) return fallback
+  try {
+    const origin = appOrigin()
+    const destination = new URL(returnTo, origin)
+    const prefix = role === 'ORGANIZER' ? '/organizer' : role === 'ADMIN' ? '/admin' : '/student'
+    if (destination.origin !== origin ||
+        !(destination.pathname === prefix || destination.pathname.startsWith(`${prefix}/`)) ||
+        destination.pathname.endsWith('/login') ||
+        destination.pathname.endsWith('/register')) return fallback
+    return `${destination.pathname}${destination.search}`
+  } catch {
+    return fallback
+  }
 }
 
 export function cookieOptions() {
@@ -51,7 +68,7 @@ export function verifySession(token?: string): { role: Role; expiresAt: number }
         !Number.isSafeInteger(exp) || exp <= now ||
         (nbf !== undefined && (!Number.isSafeInteger(nbf) || nbf > now)) ||
         typeof sub !== 'string' || !/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(sub) ||
-        (role !== 'USER' && role !== 'ORGANIZER')) return null
+        (role !== 'USER' && role !== 'ORGANIZER' && role !== 'ADMIN')) return null
     return { role, expiresAt: exp }
   } catch {
     return null

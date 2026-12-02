@@ -63,12 +63,28 @@ public class AuthService {
                 passwordEncoder.encode(request.password())
         );
         user.setRole(UserRole.USER);
+        user.setFullName(request.fullName());
 
         repository.save(user);
     }
 
     public TokenResponse login(LoginRequest request) {
         return issueToken(authenticate(request));
+    }
+
+    /**
+     * Sliding session: a still-valid token is exchanged for a fresh one. The user is re-read so a
+     * removed account or changed role takes effect; an expired token never reaches this point.
+     */
+    public TokenResponse refresh(String subject) {
+        java.util.UUID id;
+        try {
+            id = java.util.UUID.fromString(subject);
+        } catch (RuntimeException exception) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid session");
+        }
+        return issueToken(repository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid session")));
     }
 
     AuthUser authenticate(LoginRequest request) {
@@ -114,29 +130,6 @@ public class AuthService {
                 .getTokenValue();
 
         return new TokenResponse(token, "Bearer", seconds);
-    }
-
-    public void provisionOrganizer(String email) {
-        String normalizedEmail = normalizeEmail(email);
-        AuthUser user = repository.findByEmail(normalizedEmail)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "User not found"
-                ));
-
-        user.setRole(UserRole.ORGANIZER);
-        repository.save(user);
-    }
-
-    private String normalizeEmail(String email) {
-        if (email == null || email.isBlank()) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "Email is required"
-            );
-        }
-
-        return email.trim().toLowerCase(Locale.ROOT);
     }
 
     private ResponseStatusException invalidCredentials() {

@@ -31,8 +31,8 @@ export function Checkout({ eventId, available, price, currency }: { eventId: str
     }
   }, [state.order, storageKey])
 
-  if (state.order) return <><p role="status">Order {state.order.status} · Hold expires {new Date(state.expiresAt!).toISOString()}</p>
-    <Link className="detail-cta" href={`/student/orders/${state.order.id}`}>View order <ArrowRight size={16}/></Link></>
+  if (state.order) return <><p role="status" data-cy="reservation-confirmation">Order {state.order.status} · Hold expires {new Date(state.expiresAt!).toISOString()}</p>
+    <Link className="detail-cta" data-cy="view-order-link" href={`/student/orders/${state.order.id}`}>View order <ArrowRight size={16}/></Link></>
 
   return <form action={action} onSubmit={() => {
     try { sessionStorage.setItem(storageKey, `${key}:${quantity}`) } catch {}
@@ -46,8 +46,8 @@ export function Checkout({ eventId, available, price, currency }: { eventId: str
       <button type="button" onClick={() => setQuantity(quantity + 1)} disabled={locked || pending || quantity >= available} aria-label="Add one ticket"><Plus size={16}/></button>
     </div>
     <div className="total-line"><span>Estimated total</span><strong>{currency} {(quantity * price).toFixed(2)}</strong></div>
-    <button className="detail-cta" disabled={pending || !key || (!locked && available < quantity)}>{pending ? 'Creating order…' : locked ? 'Retry reservation' : 'Reserve and create order'} <ArrowRight size={16}/></button>
-    {state.error && <p className="auth-notice" role="alert">{state.error}</p>}
+    <button className="detail-cta" data-cy="reserve-button" disabled={pending || !key || (!locked && available < quantity)}>{pending ? 'Creating order…' : locked ? 'Retry reservation' : 'Reserve and create order'} <ArrowRight size={16}/></button>
+    {state.error && <p className="auth-notice" role="alert" data-cy="reservation-error">{state.error}</p>}
     {state.expiresAt && <p>Hold expires {new Date(state.expiresAt).toISOString()}</p>}
   </form>
 }

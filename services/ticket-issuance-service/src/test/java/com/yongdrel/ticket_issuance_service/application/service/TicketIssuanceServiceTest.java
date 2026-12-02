@@ -4,6 +4,8 @@ package com.yongdrel.ticket_issuance_service.application.service;
 import com.yongdrel.ticket_issuance_service.adapter.out.event.EventServiceAdapter;
 import com.yongdrel.ticket_issuance_service.adapter.out.persistence.SpringDataTicketRepository;
 import com.yongdrel.ticket_issuance_service.adapter.out.persistence.TicketEntity;
+import com.yongdrel.ticket_issuance_service.adapter.out.persistence.EventDrawMetadataEntity;
+import com.yongdrel.ticket_issuance_service.adapter.out.persistence.EventDrawMetadataRepository;
 import com.yongdrel.ticket_issuance_service.domain.model.TicketStatus;
 import com.yongdrel.ticket_issuance_service.dto.IssueTicketRequest;
 import com.yongdrel.ticket_issuance_service.messaging.outbox.OutboxEventRepository;
@@ -24,6 +26,7 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -36,6 +39,9 @@ class TicketIssuanceServiceTest {
 
     @Mock
     private SpringDataTicketRepository repository;
+
+    @Mock
+    private EventDrawMetadataRepository drawMetadataRepository;
 
     @Mock
     private OutboxEventRepository outboxRepository;
@@ -54,11 +60,13 @@ class TicketIssuanceServiceTest {
 
         service = new TicketIssuanceService(
                 repository,
+                drawMetadataRepository,
                 outboxRepository,
                 JsonMapper.builder()
                         .findAndAddModules()
                         .build(),
-                eventServiceAdapter
+                eventServiceAdapter,
+                new TicketNumberAllocator(null, null, null) { @Override public java.util.List<String> allocate(java.util.UUID event, int quantity) { return java.util.stream.IntStream.rangeClosed(1, quantity).mapToObj(n -> "YG-" + n).toList(); } }
         );
 
         orderId = UUID.randomUUID();
@@ -235,9 +243,9 @@ new IssueTicketRequest(
         verify(outboxRepository, never()).save(any());
     }
 
-    // TEST 7: Reject expired events
+    // TEST 7: A paid order still gets tickets after sales close (the reservation was made inside the window)
     @Test
-    void shouldRejectExpiredEvent() {
+    void shouldIssueTicketsForPaidOrderAfterSalesClose() {
 
         when(repository.findByOrderId(orderId))
                 .thenReturn(List.of());
@@ -245,27 +253,23 @@ new IssueTicketRequest(
         when(eventServiceAdapter.getEvent(eventId))
                 .thenReturn(new EventServiceAdapter.EventInfo(
                         eventId,
-                        "ACTIVE",
+                        "COMPLETED",
                         LocalDateTime.now(ZoneOffset.UTC).minusDays(1)
                 ));
+
+        when(repository.saveAllAndFlush(any()))
+                .thenAnswer(call -> call.getArgument(0));
 
         IssueTicketRequest request =
                 new IssueTicketRequest(orderId, eventId, userId, 1);
 
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> service.issueTickets(request)
-        );
-
-        assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
-
-        verify(repository, never()).saveAllAndFlush(any());
-        verify(outboxRepository, never()).save(any());
+        assertEquals(1, service.issueTickets(request).size());
+        verify(repository).saveAllAndFlush(any());
     }
 
-    // TEST 8: Reject an event whose deadline is now
+    // TEST 8: Never issue tickets once the event's draw has run
     @Test
-    void shouldRejectEventAtDeadline() {
+    void shouldRejectTicketsAfterDrawHasRun() {
 
         when(repository.findByOrderId(orderId))
                 .thenReturn(List.of());
@@ -273,9 +277,12 @@ new IssueTicketRequest(
         when(eventServiceAdapter.getEvent(eventId))
                 .thenReturn(new EventServiceAdapter.EventInfo(
                         eventId,
-                        "ACTIVE",
+                        "COMPLETED",
                         LocalDateTime.now(ZoneOffset.UTC)
                 ));
+
+        when(drawMetadataRepository.findById(eventId))
+                .thenReturn(Optional.of(new EventDrawMetadataEntity(eventId, UUID.randomUUID(), Instant.now(), "COMPLETED")));
 
         IssueTicketRequest request =
                 new IssueTicketRequest(orderId, eventId, userId, 1);
@@ -358,5 +365,50 @@ new IssueTicketRequest(
         assertEquals(List.of(new TicketIssuanceService.DrawCandidate(
                 ticketId, orderId, eventId, userId, 1)), service.getDrawCandidates(eventId));
         verify(repository).findByEventIdAndStatus(eventId, TicketStatus.ISSUED);
+    }
+
+    @Test
+    void drawMetadataUpdatesAreIdempotentAndAdvanceFromScheduledToCompleted() {
+        TicketEntity ticket = createTicket();
+        UUID drawId = UUID.randomUUID();
+        Instant scheduledAt = Instant.parse("2030-01-01T00:00:00Z");
+        when(repository.findByEventId(eventId)).thenReturn(List.of(ticket));
+
+        service.updateDrawMetadata(eventId, drawId, scheduledAt, "SCHEDULED");
+        service.updateDrawMetadata(eventId, drawId, scheduledAt, "SCHEDULED");
+        service.updateDrawMetadata(eventId, drawId, scheduledAt.plusSeconds(5), "COMPLETED");
+
+        assertEquals(drawId, ticket.getDrawId());
+        assertEquals(scheduledAt.plusSeconds(5), ticket.getDrawDate());
+        assertEquals("COMPLETED", ticket.getDrawStatus());
+        verify(repository, times(2)).saveAll(any());
+    }
+
+    @Test
+    void drawMetadataCannotReassignATicketToAnotherDraw() {
+        TicketEntity ticket = createTicket();
+        ticket.setDrawId(UUID.randomUUID());
+        when(repository.findByEventId(eventId)).thenReturn(List.of(ticket));
+
+        assertThrows(ResponseStatusException.class, () -> service.updateDrawMetadata(
+                eventId, UUID.randomUUID(), Instant.now(), "SCHEDULED"));
+        verify(repository, never()).saveAll(any());
+    }
+
+    @Test
+    void newlyIssuedTicketsInScheduledEventInheritDrawMetadata() {
+        UUID drawId = UUID.randomUUID();
+        Instant drawDate = Instant.parse("2030-01-01T00:00:00Z");
+        when(repository.findByOrderId(orderId)).thenReturn(List.of());
+        when(eventServiceAdapter.getEvent(eventId)).thenReturn(activeEvent());
+        when(drawMetadataRepository.findById(eventId)).thenReturn(Optional.of(
+                new EventDrawMetadataEntity(eventId, drawId, drawDate, "SCHEDULED")));
+        when(repository.saveAllAndFlush(any())).thenAnswer(invocation -> invocation.getArgument(0));
+
+        var result = service.issueTickets(new IssueTicketRequest(orderId, eventId, userId, 1));
+
+        assertEquals(drawId, result.get(0).drawId());
+        assertEquals(drawDate, result.get(0).drawDate());
+        assertEquals("SCHEDULED", result.get(0).drawStatus());
     }
 }

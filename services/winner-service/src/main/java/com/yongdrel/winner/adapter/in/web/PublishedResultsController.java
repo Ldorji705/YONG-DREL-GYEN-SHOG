@@ -22,7 +22,7 @@ public class PublishedResultsController {
         return jdbc.query("""
                 SELECT draw_id, BIN_TO_UUID(event_id) AS event_id, ticket_id,
                        BIN_TO_UUID(prize_id) AS prize_id, prize_tier
-                FROM winners WHERE prize_tier IS NOT NULL
+                FROM winners WHERE prize_tier IS NOT NULL AND verified_at <= UTC_TIMESTAMP(6)
                 ORDER BY verified_at DESC, draw_id, prize_tier LIMIT 100
                 """, (row, index) -> new PublishedResult(
                 row.getString("draw_id"), row.getString("event_id"),

@@ -41,7 +41,7 @@ class PaymentRepositoryIntegrationTest {
         PaymentEntity saved = paymentRepository.saveAndFlush(payment);
 
         PaymentEntity found = paymentRepository
-                .findByOrderId(orderId)
+                .findFirstByOrderIdOrderByAttemptNumberDesc(orderId)
                 .orElseThrow();
 
         assertEquals(saved.getId(), found.getId());
@@ -52,14 +52,16 @@ class PaymentRepositoryIntegrationTest {
     }
 
     @Test
-    void shouldPreventDuplicateOrderPayments() {
+    void shouldAllowOrderedAttemptsButPreventDuplicateAttemptNumbers() {
 
         UUID orderId = UUID.randomUUID();
+        UUID eventId = UUID.randomUUID();
+        UUID userId = UUID.randomUUID();
 
         PaymentEntity first = new PaymentEntity(
                 orderId,
-                UUID.randomUUID(),
-                UUID.randomUUID(),
+                eventId,
+                userId,
                 1,
                 new BigDecimal("100.00"),
                 "BTN"
@@ -67,18 +69,28 @@ class PaymentRepositoryIntegrationTest {
 
         PaymentEntity second = new PaymentEntity(
                 orderId,
-                UUID.randomUUID(),
-                UUID.randomUUID(),
+                eventId,
+                userId,
+                null,
                 1,
                 new BigDecimal("100.00"),
-                "BTN"
+                "BTN",
+                2
         );
 
         paymentRepository.saveAndFlush(first);
+        paymentRepository.saveAndFlush(second);
+
+        assertEquals(second.getId(), paymentRepository
+                .findFirstByOrderIdOrderByAttemptNumberDesc(orderId).orElseThrow().getId());
+        assertEquals(java.util.List.of(first.getId(), second.getId()),
+                paymentRepository.findAllByOrderIdAndUserIdOrderByAttemptNumberAsc(orderId, userId)
+                        .stream().map(PaymentEntity::getId).toList());
 
         assertThrows(
                 DataIntegrityViolationException.class,
-                () -> paymentRepository.saveAndFlush(second)
+                () -> paymentRepository.saveAndFlush(new PaymentEntity(orderId, eventId, userId,
+                        null, 1, new BigDecimal("100.00"), "BTN", 2))
         );
     }
 
@@ -98,9 +110,9 @@ class PaymentRepositoryIntegrationTest {
 
         paymentRepository.saveAndFlush(payment);
 
-        assertTrue(paymentRepository.findByOrderId(orderId).isPresent());
+        assertTrue(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId).isPresent());
         assertTrue(
-                paymentRepository.findByOrderId(UUID.randomUUID()).isEmpty()
+                paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(UUID.randomUUID()).isEmpty()
         );
     }
 }

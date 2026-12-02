@@ -18,8 +18,25 @@ public record PaymentResponse(
         PaymentStatus status,
         UUID paymentProofId,
         LocalDateTime createdAt,
-        LocalDateTime confirmedAt
+        LocalDateTime confirmedAt,
+        String rejectionReason
 ) {
+    public PaymentResponse(
+            UUID id,
+            UUID orderId,
+            UUID lotteryEventId,
+            UUID userId,
+            Integer quantity,
+            BigDecimal amount,
+            String currency,
+            PaymentStatus status,
+            UUID paymentProofId,
+            LocalDateTime createdAt,
+            LocalDateTime confirmedAt
+    ) {
+        this(id, orderId, lotteryEventId, userId, quantity, amount, currency, status,
+                paymentProofId, createdAt, confirmedAt, null);
+    }
 
     public static PaymentResponse from(PaymentEntity payment) {
         return new PaymentResponse(
@@ -33,7 +50,8 @@ public record PaymentResponse(
                 payment.getStatus(),
                 payment.getPaymentProofId(),
                 payment.getCreatedAt(),
-                payment.getConfirmedAt()
+                payment.getConfirmedAt(),
+                payment.getRejectionReason()
         );
     }
 }

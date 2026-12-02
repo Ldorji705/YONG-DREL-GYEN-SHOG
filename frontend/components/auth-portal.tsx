@@ -25,7 +25,7 @@ const organizerRegisterSchema = registerSchema.safeExtend({
 type LoginValues = z.infer<typeof loginSchema>
 type RegisterValues = z.infer<typeof registerSchema> & Partial<Record<OrganizerField, string>>
 
-export function AuthPortal({ mode, registered = false, organizer = false }: { mode: 'login' | 'register'; registered?: boolean; organizer?: boolean }) {
+export function AuthPortal({ mode, registered = false, organizer = false, returnTo }: { mode: 'login' | 'register'; registered?: boolean; organizer?: boolean; returnTo?: string }) {
   const isRegister = mode === 'register'
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
@@ -38,10 +38,11 @@ export function AuthPortal({ mode, registered = false, organizer = false }: { mo
     const body = organizer && 'fullName' in values
       ? { email, password, fullName: values.fullName, terms: values.terms,
           ...Object.fromEntries(Object.keys(organizerFields).map(key => [key, values[key as OrganizerField]])) }
-      : { email, password }
+      : isRegister && 'fullName' in values ? { email, password, fullName: values.fullName } : { email, password }
     setNotice('')
     try {
-      const response = await fetch('/api/auth/' + action, {
+      const loginUrl = '/api/auth/' + action + (returnTo ? `?returnTo=${encodeURIComponent(returnTo)}` : '')
+      const response = await fetch(loginUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
@@ -51,7 +52,7 @@ export function AuthPortal({ mode, registered = false, organizer = false }: { mo
         setNotice(result.message ?? 'Authentication failed. Please try again.')
         return
       }
-      window.location.assign(result.redirectTo)
+      window.location.replace(result.redirectTo)
     } catch {
       setNotice('Authentication is temporarily unavailable. Please try again.')
     }
@@ -68,8 +69,8 @@ export function AuthPortal({ mode, registered = false, organizer = false }: { mo
       </nav>
       <form className="auth-form" onSubmit={isRegister ? submitRegister : submitLogin} noValidate>
       {isRegister && <div className="form-field"><label htmlFor="fullName">Full name</label><div className="input-with-icon"><UserRound size={17}/><input id="fullName" autoComplete="name" placeholder="Your full name" aria-invalid={Boolean(register.formState.errors.fullName)} {...register.register('fullName')}/></div>{register.formState.errors.fullName && <span className="field-error">{register.formState.errors.fullName.message}</span>}</div>}
-      <div className="form-field"><label htmlFor="email">Email address</label><div className="input-with-icon"><Mail size={17}/><input id="email" type="email" autoComplete="email" placeholder="name@example.com" aria-invalid={Boolean((isRegister ? register.formState.errors.email : login.formState.errors.email))} {...(isRegister ? register.register('email') : login.register('email'))}/></div>{(isRegister ? register.formState.errors.email : login.formState.errors.email) && <span className="field-error">{(isRegister ? register.formState.errors.email : login.formState.errors.email)?.message}</span>}</div>
-      <div className="form-field"><label htmlFor="password">Password</label><div className="input-with-icon"><LockKeyhole size={17}/><input id="password" type={showPassword ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} placeholder={isRegister ? 'At least 12 characters' : 'Enter your password'} aria-invalid={Boolean(isRegister ? register.formState.errors.password : login.formState.errors.password)} {...(isRegister ? register.register('password') : login.register('password'))}/><button className="password-toggle" type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div>{(isRegister ? register.formState.errors.password : login.formState.errors.password) && <span className="field-error">{(isRegister ? register.formState.errors.password : login.formState.errors.password)?.message}</span>}{isRegister && <span className="field-hint">Use at least 12 characters and at most 72 UTF-8 bytes.</span>}</div>
+      <div className="form-field"><label htmlFor="email">Email address</label><div className="input-with-icon"><Mail size={17}/><input data-cy="email-input" id="email" type="email" autoComplete="email" placeholder="name@example.com" aria-invalid={Boolean((isRegister ? register.formState.errors.email : login.formState.errors.email))} {...(isRegister ? register.register('email') : login.register('email'))}/></div>{(isRegister ? register.formState.errors.email : login.formState.errors.email) && <span className="field-error" data-cy="email-error">{(isRegister ? register.formState.errors.email : login.formState.errors.email)?.message}</span>}</div>
+      <div className="form-field"><label htmlFor="password">Password</label><div className="input-with-icon"><LockKeyhole size={17}/><input data-cy="password-input" id="password" type={showPassword ? 'text' : 'password'} autoComplete={isRegister ? 'new-password' : 'current-password'} placeholder={isRegister ? 'At least 12 characters' : 'Enter your password'} aria-invalid={Boolean(isRegister ? register.formState.errors.password : login.formState.errors.password)} {...(isRegister ? register.register('password') : login.register('password'))}/><button className="password-toggle" type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div>{(isRegister ? register.formState.errors.password : login.formState.errors.password) && <span className="field-error" data-cy="password-error">{(isRegister ? register.formState.errors.password : login.formState.errors.password)?.message}</span>}{isRegister && <span className="field-hint">Use at least 12 characters and at most 72 UTF-8 bytes.</span>}</div>
       {isRegister && <div className="form-field"><label htmlFor="confirmPassword">Confirm password</label><div className="input-with-icon"><LockKeyhole size={17}/><input id="confirmPassword" type={showConfirm ? 'text' : 'password'} autoComplete="new-password" placeholder="Enter your password again" aria-invalid={Boolean(register.formState.errors.confirmPassword)} {...register.register('confirmPassword')}/><button className="password-toggle" type="button" onClick={() => setShowConfirm(!showConfirm)} aria-label={showConfirm ? 'Hide confirmation password' : 'Show confirmation password'}>{showConfirm ? <EyeOff size={17}/> : <Eye size={17}/>}</button></div>{register.formState.errors.confirmPassword && <span className="field-error">{register.formState.errors.confirmPassword.message}</span>}</div>}
       {organizer && isRegister && (Object.keys(organizerFields) as OrganizerField[]).map(name => {
         const field = organizerFields[name]
@@ -83,7 +84,7 @@ export function AuthPortal({ mode, registered = false, organizer = false }: { mo
         </div>
       })}
       {isRegister && <label className="terms-row"><input type="checkbox" {...register.register('terms')}/> <span>I agree to the Terms of Service and Privacy Policy.</span></label>}{isRegister && register.formState.errors.terms && <span className="field-error terms-error">{register.formState.errors.terms.message}</span>}
-      {notice && <div className="auth-notice" role="status">{notice}</div>}
-      <button className="auth-submit" type="submit" disabled={loading} aria-busy={loading}>{loading ? (isRegister ? 'Creating account…' : 'Signing in…') : isRegister ? organizer ? 'Create Organizer Account' : 'Create account' : 'Sign in'} <ArrowRight size={17}/></button>
+      {notice && <div className="auth-notice" role="status" data-cy="auth-notice">{notice}</div>}
+      <button className="auth-submit" data-cy="auth-submit" type="submit" disabled={loading} aria-busy={loading}>{loading ? (isRegister ? 'Creating account…' : 'Signing in…') : isRegister ? organizer ? 'Create Organizer Account' : 'Create account' : 'Sign in'} <ArrowRight size={17}/></button>
     </form><p className="auth-switch">{isRegister ? 'Already have an account?' : "Don’t have an account?"} <Link href={(organizer ? '/organizer' : '') + (isRegister ? '/login' : '/register')}>{isRegister ? 'Sign in' : organizer ? 'Create Organizer Account' : 'Create account'}</Link></p><div className="auth-security"><ShieldCheck size={15}/> Your account details are handled securely.</div></section></div><div className="auth-bottom"><span>ROYAL UNIVERSITY OF BHUTAN</span><span>PHUENTSHOLING, BHUTAN</span></div></main>
 }

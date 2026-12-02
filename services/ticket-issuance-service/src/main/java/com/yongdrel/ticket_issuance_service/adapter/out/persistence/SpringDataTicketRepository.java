@@ -15,6 +15,8 @@ public interface SpringDataTicketRepository
 
     List<TicketEntity> findByEventId(UUID eventId);
 
+    long countByEventId(UUID eventId);
+
     List<TicketEntity> findByEventIdAndStatus(
             UUID eventId,
             TicketStatus status

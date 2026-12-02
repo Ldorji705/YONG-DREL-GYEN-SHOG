@@ -28,6 +28,14 @@ public class AuthController {
                 .body("User registered successfully");
     }
 
+    @PostMapping("/refresh")
+    public TokenResponse refresh(
+            @org.springframework.security.core.annotation.AuthenticationPrincipal
+            org.springframework.security.oauth2.jwt.Jwt jwt
+    ) {
+        return authService.refresh(jwt.getSubject());
+    }
+
     @PostMapping("/login")
     public TokenResponse login(
             @Valid @RequestBody LoginRequest request

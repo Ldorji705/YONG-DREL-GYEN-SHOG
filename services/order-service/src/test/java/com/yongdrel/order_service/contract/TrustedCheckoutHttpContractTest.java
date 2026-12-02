@@ -1,6 +1,7 @@
 package com.yongdrel.order_service.contract;
 
 import com.yongdrel.order_service.adapter.out.inventory.HttpTicketInventoryAdapter;
+import com.yongdrel.order_service.adapter.out.event.HttpEventCatalogAdapter;
 import com.yongdrel.order_service.adapter.out.tenant.TenantOwnershipClient;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
@@ -18,6 +19,27 @@ import static org.springframework.test.web.client.match.MockRestRequestMatchers.
 import static org.springframework.test.web.client.response.MockRestResponseCreators.*;
 
 class TrustedCheckoutHttpContractTest {
+    @Test
+    void eventTitleComesFromTheProtectedInternalEventContract() {
+        UUID eventId = UUID.randomUUID();
+        UUID tenantId = UUID.randomUUID();
+        RestClient.Builder builder = RestClient.builder();
+        var server = MockRestServiceServer.bindTo(builder).build();
+        var adapter = new HttpEventCatalogAdapter(builder, "http://event.test", "isolated-event-key");
+        server.expect(requestTo("http://event.test/internal/events/" + eventId))
+                .andExpect(header("X-Internal-API-Key", "isolated-event-key"))
+                .andRespond(withSuccess("""
+                        {"id":"%s","tenantId":"%s","title":"Trusted event title"}
+                        """.formatted(eventId, tenantId), MediaType.APPLICATION_JSON));
+
+        var event = adapter.event(eventId);
+
+        assertEquals(eventId, event.eventId());
+        assertEquals(tenantId, event.tenantId());
+        assertEquals("Trusted event title", event.title());
+        server.verify();
+    }
+
     @Test
     void inventoryBuyerLookupUsesTheProtectedContractAndReadsTrustedPricing() {
         UUID reservation = UUID.randomUUID();

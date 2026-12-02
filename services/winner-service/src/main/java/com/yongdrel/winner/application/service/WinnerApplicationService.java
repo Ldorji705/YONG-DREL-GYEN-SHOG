@@ -84,8 +84,12 @@ public class WinnerApplicationService {
 
     @Transactional(readOnly = true)
     public List<Winner> getMyWinners(String userId) {
+        // A draw winner (non-null tier) stays hidden until the draw's public reveal time.
+        LocalDateTime now = LocalDateTime.now(java.time.ZoneOffset.UTC);
         return winnerRepository.findByUserId(userId)
                 .stream()
+                .filter(winner -> winner.getPrizeTier() == null
+                        || (winner.getVerifiedAt() != null && !winner.getVerifiedAt().isAfter(now)))
                 .map(WinnerEntity::toDomain)
                 .toList();
     }

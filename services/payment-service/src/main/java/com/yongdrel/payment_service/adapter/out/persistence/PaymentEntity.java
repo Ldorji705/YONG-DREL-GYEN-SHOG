@@ -14,8 +14,8 @@ import java.util.UUID;
     name = "payments",
     uniqueConstraints = {
         @UniqueConstraint(
-            name = "uk_payment_order",
-            columnNames = "order_id"
+            name = "uk_payment_order_attempt",
+            columnNames = {"order_id", "attempt_number"}
         )
     }
 )
@@ -27,6 +27,9 @@ public class PaymentEntity {
 
     @Column(name = "order_id", nullable = false, updatable = false)
     private UUID orderId;
+
+    @Column(name = "attempt_number", nullable = false, updatable = false)
+    private Integer attemptNumber;
 
     @Column(name = "lottery_event_id", nullable = false, updatable = false)
     private UUID lotteryEventId;
@@ -96,8 +99,16 @@ public class PaymentEntity {
             UUID orderId, UUID lotteryEventId, UUID userId, UUID tenantId,
             Integer quantity, BigDecimal amount, String currency
     ) {
+        this(orderId, lotteryEventId, userId, tenantId, quantity, amount, currency, 1);
+    }
+
+    public PaymentEntity(
+            UUID orderId, UUID lotteryEventId, UUID userId, UUID tenantId,
+            Integer quantity, BigDecimal amount, String currency, Integer attemptNumber
+    ) {
         this.id = UUID.randomUUID();
         this.orderId = orderId;
+        this.attemptNumber = attemptNumber;
         this.lotteryEventId = lotteryEventId;
         this.userId = userId;
         this.tenantId = tenantId;
@@ -115,6 +126,10 @@ public class PaymentEntity {
 
     public UUID getOrderId() {
         return orderId;
+    }
+
+    public Integer getAttemptNumber() {
+        return attemptNumber;
     }
 
     public UUID getLotteryEventId() {

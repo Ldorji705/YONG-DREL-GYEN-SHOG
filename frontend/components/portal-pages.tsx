@@ -1,19 +1,29 @@
 import Link from 'next/link'
-import { ArrowRight, CalendarDays, CheckCircle2, CircleDollarSign, ClipboardCheck, LayoutDashboard, ListChecks, Search, ShieldCheck, Ticket, Trophy, Users } from 'lucide-react'
-import { PageFrame } from '@/components/platform-shell'
+import { ArrowRight, ClipboardCheck, Search, ShieldCheck, Ticket, Trophy, Users } from 'lucide-react'
+import { PortalLayout } from '@/components/portal-layout'
+import { DrawCalendarWidget, RecentActivityWidget, StudentStats } from '@/components/student-dashboard-widgets'
+import { OrganizerDashboardStats } from '@/components/organizer-dashboard-widgets'
 import { mockNotice } from '@/lib/events'
+import { organizerRoutes, studentRoutes } from '@/lib/portal-nav'
 
-const organizerLinks = [
-  { href: '/organizer/dashboard', label: 'Overview', icon: LayoutDashboard },
-  { href: '/organizer/events', label: 'Events', icon: CalendarDays },
-  { href: '/organizer/payments', label: 'Payments', icon: ClipboardCheck },
-  { href: '/organizer/draws', label: 'Draw management', icon: ListChecks },
-  { href: '/organizer/winners', label: 'Winners', icon: Trophy },
-]
-
-export function StudentDashboard() {
-  const stats = [{ label: 'Active reservations', value: '—', icon: Ticket }, { label: 'Awaiting payment review', value: '—', icon: CircleDollarSign }, { label: 'Confirmed tickets', value: '—', icon: CheckCircle2 }, { label: 'Upcoming draws', value: '—', icon: CalendarDays }]
-  return <PageFrame><main className="portal-content"><div className="portal-heading"><div><p className="portal-eyebrow">STUDENT PORTAL</p><h1>Welcome to your dashboard<span>.</span></h1><p>Your lottery activity, tickets, and draw dates in one place.</p></div><Link href="/lotteries" className="gold-link">Explore lotteries <ArrowRight size={15}/></Link></div><div className="demo-flag"><i/> Preview mode · Student activity data is not connected</div><div className="stats-grid">{stats.map(item => <article className="stat-card" key={item.label}><span><item.icon size={19}/></span><p>{item.label}</p><strong>{item.value}</strong><small>Connect the student API to load your account data.</small></article>)}</div><div className="portal-columns"><section className="portal-panel"><div className="panel-heading"><div><span className="portal-eyebrow">YOUR PARTICIPATION</span><h2>Recent activity</h2></div><div><Link href="/student/orders">My orders</Link> · <Link href="/student/tickets">My tickets <ArrowRight size={14}/></Link></div></div><div className="empty-panel"><Ticket/><h3>No ticket activity to show</h3><p>When you reserve and complete a payment review, your ticket activity will appear here.</p><Link href="/lotteries">Explore current lotteries</Link></div></section><section className="portal-panel"><div className="panel-heading"><div><span className="portal-eyebrow">COMING UP</span><h2>Draw calendar</h2></div></div><div className="empty-panel compact"><CalendarDays/><h3>No upcoming draws</h3><p>Published draw schedules will appear here.</p><Link href="/results">View published results</Link></div></section></div><p className="mock-data-note"><i/>{mockNotice}</p></main></PageFrame>
+export function StudentDashboard({ organizerAccessRequired = false }: { organizerAccessRequired?: boolean }) {
+  return <PortalLayout role="student" eyebrow="STUDENT PORTAL" title="Welcome to your dashboard" description="Your lottery activity, tickets, and draw dates in one place.">
+    <main className="portal-content">
+      {organizerAccessRequired && <aside className="notice-card portal-access-notice" role="status" data-cy="organizer-access-notice">
+        <ShieldCheck aria-hidden="true"/>
+        <div><strong>Organizer approval required</strong>
+          <p>Pending organizer applications need approval before organizer access is available. If you applied, sign in through the organizer portal to check your application status.</p>
+          <Link href="/organizer/login">Check organizer application</Link>
+        </div>
+      </aside>}
+      <div className="portal-content-actions"><Link href={studentRoutes.lotteries} className="gold-link">Explore lotteries <ArrowRight size={15}/></Link></div>
+      <StudentStats/>
+      <div className="portal-columns">
+        <section className="portal-panel"><div className="panel-heading"><div><span className="portal-eyebrow">YOUR PARTICIPATION</span><h2>Recent activity</h2></div><div className="portal-record-links"><Link href={studentRoutes.orders}>My orders</Link><Link href={studentRoutes.tickets}>My tickets <ArrowRight size={14}/></Link></div></div><RecentActivityWidget/></section>
+        <section className="portal-panel"><div className="panel-heading"><div><span className="portal-eyebrow">COMING UP</span><h2>Draw calendar</h2></div></div><DrawCalendarWidget/></section>
+      </div>
+    </main>
+  </PortalLayout>
 }
 
 const sectionCopy: Record<string, { title: string; eyebrow: string; body: string }> = {
@@ -26,5 +36,13 @@ const sectionCopy: Record<string, { title: string; eyebrow: string; body: string
 
 export function OrganizerPortal({ section }: { section: string }) {
   const current = sectionCopy[section] ?? sectionCopy.dashboard
-  return <PageFrame><main className="portal-content organizer-layout"><aside className="organizer-sidebar"><p className="portal-eyebrow">ORGANIZER SPACE</p><nav aria-label="Organizer navigation">{organizerLinks.map(item => <Link className={section === item.href.split('/').pop() ? 'selected' : ''} href={item.href} key={item.href}><item.icon size={17}/>{item.label}</Link>)}</nav><div className="organizer-help"><ShieldCheck/><strong>Manual review</strong><p>Payments are never automatically approved.</p></div></aside><section className="organizer-main"><div className="portal-heading"><div><p className="portal-eyebrow">{current.eyebrow}</p><h1>{current.title}<span>.</span></h1><p>{current.body}</p></div><div className="demo-flag"><i/> Preview mode</div></div><div className="organizer-stat-row"><div><Users/><span><small>Active events</small><strong>—</strong></span></div><div><ClipboardCheck/><span><small>Payment proofs awaiting review</small><strong>—</strong></span></div><div><Ticket/><span><small>Confirmed tickets</small><strong>—</strong></span></div></div><section className="portal-panel organizer-panel"><div className="panel-heading"><div><span className="portal-eyebrow">{current.eyebrow}</span><h2>{section === 'payments' ? 'Review status' : section === 'events' ? 'Your events' : section === 'draws' ? 'Draw schedule' : section === 'winners' ? 'Winner records' : 'Recent activity'}</h2></div></div><div className="empty-panel"><Search/><h3>No live organizer records</h3><p>Connect a documented organizer service to load real events and participant records. No payment review or draw action can be completed in preview mode.</p><Link href="/lotteries">Preview public lotteries</Link></div></section>{section === 'payments' && <div className="policy-note"><ShieldCheck/><p>Before approving a payment, the organizer must personally verify the transfer. This preview intentionally has no approval action and cannot approve any payment.</p></div>}<p className="mock-data-note"><i/>{mockNotice}</p></section></main></PageFrame>
+  const dashboard = section === 'dashboard'
+  return <PortalLayout role="organizer" activeSection={section} eyebrow={current.eyebrow} title={current.title} description={current.body}>
+        {!dashboard && <div className="organizer-toolbar"><div className="demo-flag"><i/> Preview mode</div></div>}
+        {dashboard ? <OrganizerDashboardStats/> :
+          <div className="organizer-stat-row"><div><Users/><span><small>Active events</small><strong>—</strong></span></div><div><ClipboardCheck/><span><small>Payment proofs awaiting review</small><strong>—</strong></span></div><div><Ticket/><span><small>Confirmed tickets</small><strong>—</strong></span></div></div>}
+        <section className="portal-panel organizer-panel"><div className="panel-heading"><div><span className="portal-eyebrow">{current.eyebrow}</span><h2>{section === 'payments' ? 'Review status' : section === 'events' ? 'Your events' : section === 'draws' ? 'Draw schedule' : section === 'winners' ? 'Winner records' : 'Recent activity'}</h2></div></div><div className="empty-panel"><Search/><h3>{dashboard ? 'Your organizer overview' : 'No live organizer records'}</h3><p>{dashboard ? 'The counts above use your events and tenant-scoped orders.' : 'Connect a documented organizer service to load real events and participant records. No payment review or draw action can be completed in preview mode.'}</p>{!dashboard && <Link href={organizerRoutes.events}>Manage your events</Link>}</div></section>
+        {section === 'payments' && <div className="policy-note"><ShieldCheck/><p>Before approving a payment, the organizer must personally verify the transfer. This preview intentionally has no approval action and cannot approve any payment.</p></div>}
+        {!dashboard && <p className="mock-data-note"><i/>{mockNotice}</p>}
+  </PortalLayout>
 }

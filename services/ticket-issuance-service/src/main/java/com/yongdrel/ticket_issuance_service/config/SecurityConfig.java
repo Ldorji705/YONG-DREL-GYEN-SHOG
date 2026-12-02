@@ -4,11 +4,13 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import jakarta.servlet.DispatcherType;
 
 @Configuration
+@EnableWebSecurity
 public class SecurityConfig {
 
     @Bean
@@ -40,8 +42,12 @@ public class SecurityConfig {
                 .requestMatchers(
                 HttpMethod.GET,
                 "/internal/tickets/eligible",
-                "/internal/tickets/draw-candidates"
+                "/internal/tickets/draw-candidates",
+                "/internal/tickets/user-events",
+                "/internal/tickets/numbers"
         ).permitAll()
+
+        .requestMatchers(HttpMethod.PUT, "/internal/tickets/draw-metadata").permitAll()
 
 .anyRequest().denyAll()
 )

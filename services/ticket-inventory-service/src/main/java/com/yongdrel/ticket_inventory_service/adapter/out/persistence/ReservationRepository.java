@@ -22,12 +22,12 @@ public interface ReservationRepository extends JpaRepository<ReservationEntity, 
 
     @Query("""
             select r.id from ReservationEntity r
-            where r.status = :status and r.expiresAt <= :deadline
+            where r.status = :status and r.reviewHold = false and r.expiresAt <= :deadline
             order by r.expiresAt, r.id
             """)
     List<UUID> findExpiryCandidates(@Param("status") ReservationStatus status,
             @Param("deadline") Instant deadline, Pageable page);
 
-    List<ReservationEntity> findTop100ByStatusAndExpiresAtLessThanEqualOrderByExpiresAtAsc(
+    List<ReservationEntity> findTop100ByStatusAndReviewHoldFalseAndExpiresAtLessThanEqualOrderByExpiresAtAsc(
             ReservationStatus status, Instant time);
 }

@@ -38,6 +38,28 @@ public class EventServiceAdapter {
             LocalDateTime endDate
     ) {}
 
+    @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
+    public record Capacity(UUID eventId, Integer capacity) {}
+
+    /** The event's maximum number of tickets (used to pad ticket numbers). */
+    public int getCapacity(UUID eventId) {
+        try {
+            Capacity capacity = client.get()
+                    .uri("/internal/events/{id}/capacity", eventId)
+                    .retrieve()
+                    .body(Capacity.class);
+            if (capacity == null || !eventId.equals(capacity.eventId())
+                    || capacity.capacity() == null || capacity.capacity() < 1) {
+                throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Invalid Event Service capacity response");
+            }
+            return capacity.capacity();
+        } catch (ResponseStatusException exception) {
+            throw exception;
+        } catch (RestClientException exception) {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Unable to retrieve event capacity", exception);
+        }
+    }
+
     public EventInfo getEvent(UUID eventId) {
 
         try {

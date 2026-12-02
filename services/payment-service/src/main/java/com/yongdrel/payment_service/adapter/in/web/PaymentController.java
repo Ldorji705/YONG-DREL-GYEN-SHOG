@@ -17,6 +17,7 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -70,6 +71,17 @@ public class PaymentController {
             @AuthenticationPrincipal Jwt jwt
     ) {
         return paymentService.getPaymentByOrder(
+                orderId,
+                authenticatedUserId(jwt)
+        );
+    }
+
+    @GetMapping("/order/{orderId}/history")
+    public List<PaymentResponse> getPaymentHistoryByOrder(
+            @PathVariable UUID orderId,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        return paymentService.getPaymentHistoryByOrder(
                 orderId,
                 authenticatedUserId(jwt)
         );

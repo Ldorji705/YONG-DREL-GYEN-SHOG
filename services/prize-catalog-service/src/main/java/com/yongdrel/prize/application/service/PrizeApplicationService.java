@@ -25,8 +25,9 @@ public class PrizeApplicationService {
         return repository.save(prize);
     }
 
-    public List<PrizeEntity> findAll() {
-        return repository.findAll();
+    /** Each organizer sees only the prizes they created. */
+    public List<PrizeEntity> findByCreator(String userId) {
+        return repository.findByCreatedByOrderByCreatedAtAsc(userId);
     }
 
     public PrizeEntity findById(UUID id) {

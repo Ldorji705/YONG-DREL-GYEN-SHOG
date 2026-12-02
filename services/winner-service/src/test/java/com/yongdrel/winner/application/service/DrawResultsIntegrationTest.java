@@ -108,7 +108,8 @@ class DrawResultsIntegrationTest {
                 .andExpect(jsonPath("$[0].ticketId").value(ticket.toString()))
                 .andExpect(jsonPath("$[0].eventId").value(event.toString()))
                 .andExpect(jsonPath("$[0].prizeId").value(prize.toString()))
-                .andExpect(jsonPath("$[0].prizeTier").value(1));
+                .andExpect(jsonPath("$[0].prizeTier").value(1))
+                .andExpect(jsonPath("$[0].verifiedAt").isNotEmpty());
         mvc.perform(get("/api/winners/me").header("Authorization", "Bearer " + token(UUID.randomUUID())))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
     }
@@ -128,6 +129,25 @@ class DrawResultsIntegrationTest {
             threads.shutdownNow();
         }
         assertEquals(1, winners.findByEventId(event).size());
+    }
+
+    @Test
+    void winnerStaysHiddenUntilRevealTime() throws Exception {
+        UUID draw = UUID.randomUUID(), event = UUID.randomUUID(), buyer = UUID.randomUUID(), ticket = UUID.randomUUID();
+        service.record(draw, event, Instant.now().plusSeconds(300),
+                List.of(new Result(ticket, buyer, UUID.randomUUID(), 1)));
+        var mvc = MockMvcBuilders.webAppContextSetup(web).addFilters(security).build();
+        mvc.perform(get("/api/winners/me").header("Authorization", "Bearer " + token(buyer)))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get("/api/winners/published"))
+                .andExpect(jsonPath("$[?(@.drawId == '%s')]".formatted(draw)).isEmpty());
+
+        UUID revealedDraw = UUID.randomUUID();
+        service.record(revealedDraw, UUID.randomUUID(), Instant.now().minusSeconds(1),
+                List.of(new Result(UUID.randomUUID(), buyer, UUID.randomUUID(), 1)));
+        mvc.perform(get("/api/winners/me").header("Authorization", "Bearer " + token(buyer)))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].drawId").value(revealedDraw.toString()));
     }
 
     private static String token(UUID buyer) throws Exception {

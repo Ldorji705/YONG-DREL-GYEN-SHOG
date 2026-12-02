@@ -4,6 +4,8 @@ import com.yongdrel.order_service.adapter.out.persistence.OrderEntity;
 import com.yongdrel.order_service.adapter.out.payment.PaymentReviewIntentClient;
 import com.yongdrel.order_service.adapter.out.persistence.OrderRepository;
 import com.yongdrel.order_service.adapter.out.persistence.OutboxRepository;
+import com.yongdrel.order_service.application.port.EventCatalogPort;
+import com.yongdrel.order_service.application.port.EventCatalogPort.EventDetails;
 import com.yongdrel.order_service.application.port.InventoryPaymentPort;
 import com.yongdrel.order_service.application.port.PaymentTrustPort;
 import com.yongdrel.order_service.application.port.TicketInventoryPort;
@@ -16,6 +18,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.SimpleTransactionStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
@@ -34,6 +37,7 @@ class OrderApplicationServiceTest {
     @Mock PaymentTrustPort payments;
     @Mock InventoryPaymentPort inventoryPayment;
     @Mock PaymentReviewIntentClient paymentReviewIntent;
+    @Mock EventCatalogPort eventCatalog;
     @Mock PlatformTransactionManager transactions;
 
     private final UUID buyer = UUID.randomUUID();
@@ -44,7 +48,8 @@ class OrderApplicationServiceTest {
 
     @BeforeEach
     void setUp() {
-        service = new OrderApplicationService(orders, outbox, inventory, payments, inventoryPayment, paymentReviewIntent, transactions);
+        service = new OrderApplicationService(orders, outbox, inventory, payments, inventoryPayment,
+                paymentReviewIntent, eventCatalog, transactions);
     }
 
     @Test
@@ -79,6 +84,38 @@ class OrderApplicationServiceTest {
         assertStatus(HttpStatus.CONFLICT, () -> service.create(buyer, reservationId));
         assertStatus(HttpStatus.NOT_FOUND, () -> service.create(buyer, reservationId));
         verifyNoInteractions(outbox, transactions);
+    }
+
+    @Test
+    void createPersistsTrustedEventTitleAndReservationExpiry() {
+        Instant expiresAt = Instant.now().plusSeconds(120);
+        when(inventory.reservationForBuyer(reservationId, buyer))
+                .thenReturn(reservation(reservationId, buyer, "RESERVED", expiresAt, BigDecimal.TEN));
+        when(eventCatalog.event(event)).thenReturn(new EventDetails(event, tenant, "Trusted title"));
+        when(transactions.getTransaction(any())).thenReturn(new SimpleTransactionStatus());
+        when(orders.saveAndFlush(any(OrderEntity.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        OrderEntity created = service.create(buyer, reservationId);
+
+        assertEquals(2, created.getQuantity());
+        assertEquals(BigDecimal.TEN, created.getAmount());
+        assertEquals("BTN", created.getCurrency());
+        assertEquals("Trusted title", created.getEventTitle());
+        assertEquals(expiresAt, created.getExpiresAt());
+        verify(eventCatalog).event(event);
+    }
+
+    @Test
+    void tenantSummaryCountsConfirmedQuantityAndAwaitingVerificationOrders() {
+        when(orders.sumQuantityByTenantIdAndStatus(tenant, OrderStatus.CONFIRMED)).thenReturn(7L);
+        when(orders.countByTenantIdAndStatus(tenant, OrderStatus.AWAITING_VERIFICATION)).thenReturn(2L);
+
+        var summary = service.tenantSummary(tenant);
+
+        assertEquals(new OrderApplicationService.TenantSummary(7, 2), summary);
+        verify(orders).sumQuantityByTenantIdAndStatus(tenant, OrderStatus.CONFIRMED);
+        verify(orders).countByTenantIdAndStatus(tenant, OrderStatus.AWAITING_VERIFICATION);
     }
 
     @Test
@@ -153,6 +190,14 @@ class OrderApplicationServiceTest {
 
     private Reservation reservation(UUID id, UUID owner, String status, Instant expiry, BigDecimal amount) {
         return new Reservation(id, event, tenant, owner, 2, amount, "BTN", status, expiry);
+    }
+
+    @Test
+    void ordersUnderOrganizerReviewNeverTimeOut() {
+        Instant now = Instant.now();
+        service.expired(now);
+        verify(orders).findTop100ByStatusInAndCreatedAtBeforeOrderByCreatedAtAsc(
+                java.util.List.of(OrderStatus.AWAITING_PAYMENT), now.minusSeconds(900));
     }
 
     private static void assertStatus(HttpStatus expected, Runnable invocation) {

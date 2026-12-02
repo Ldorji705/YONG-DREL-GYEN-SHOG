@@ -6,7 +6,11 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
 import org.springframework.security.web.server.SecurityWebFilterChain;
-import org.springframework.security.oauth2.server.resource.authentication.JwtReactiveAuthenticationManager;
+import org.springframework.security.authentication.AbstractAuthenticationToken;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.ReactiveJwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusReactiveJwtDecoder;
@@ -15,12 +19,15 @@ import org.springframework.security.oauth2.core.DelegatingOAuth2TokenValidator;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
+import reactor.core.publisher.Mono;
 
 import java.nio.charset.StandardCharsets;
 import java.security.KeyFactory;
 import java.security.interfaces.RSAPublicKey;
 import java.security.spec.X509EncodedKeySpec;
 import java.util.Base64;
+import java.util.ArrayList;
+import java.util.List;
 
 @Configuration
 public class GatewaySecurityConfig {
@@ -42,10 +49,12 @@ public class GatewaySecurityConfig {
                                 "/actuator/health", "/api/events/published", "/api/events/published/*",
                                 "/api/winners/published"
                         ).permitAll()
+                        .pathMatchers("/api/admin/organizer-requests",
+                                "/api/admin/organizer-requests/**").hasRole("ADMIN")
                         .anyExchange().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 ->
-                        oauth2.jwt(jwt -> {})
+                        oauth2.jwt(jwt -> jwt.jwtAuthenticationConverter(this::convertJwt))
                 )
                 .build();
     }
@@ -93,6 +102,15 @@ public class GatewaySecurityConfig {
         );
 
         return decoder;
+    }
+
+    Mono<AbstractAuthenticationToken> convertJwt(Jwt jwt) {
+        List<GrantedAuthority> authorities = new ArrayList<>();
+        String role = jwt.getClaimAsString("role");
+        if (List.of("USER", "ORGANIZER", "ADMIN").contains(role)) {
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + role));
+        }
+        return Mono.just(new JwtAuthenticationToken(jwt, authorities, jwt.getSubject()));
     }
 }
 

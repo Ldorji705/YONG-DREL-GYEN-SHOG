@@ -23,7 +23,8 @@ export async function reviewPayment(orderId: string, _: string, data: FormData) 
     revalidatePath(`/organizer/payments/${orderId}`)
     return decision === 'reject-proof' ? 'Proof rejected. Reject the payment separately to record a reason and update the order.' : 'Review saved. Check the current payment status.'
   } catch (error) {
-    if (error instanceof WorkflowError && [409, 410, 422].includes(error.status)) return 'The current proof, order, handoff, or reservation is ineligible for this decision.'
+    if (error instanceof WorkflowError && error.status === 410) return 'The ticket hold for this order expired before it was reviewed, so it can’t be approved. Reject the payment with a reason so the student can order again.'
+    if (error instanceof WorkflowError && [409, 422].includes(error.status)) return 'The current proof, order, handoff, or reservation is ineligible for this decision.'
     return 'The review could not be verified. Refresh the current status before retrying.'
   }
 }

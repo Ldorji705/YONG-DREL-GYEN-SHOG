@@ -172,7 +172,9 @@ public class ManualPaymentVerificationService {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Trusted order transition unavailable");
         }
         payment.markRejected(organizerId, reason.trim());
-        return PaymentResponse.from(paymentRepository.save(payment));
+        PaymentEntity rejected = paymentRepository.save(payment);
+        notifyAfterCommit(com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher.Type.REJECTED, rejected);
+        return PaymentResponse.from(rejected);
     }
 
     private void requireReviewDeliveredForRejection(PaymentEntity payment) {
@@ -208,7 +210,7 @@ public class ManualPaymentVerificationService {
     }
 
     public PaymentResponse readForOrganizer(UUID orderId, UUID organizerId) {
-        PaymentEntity payment = paymentRepository.findByOrderId(orderId)
+        PaymentEntity payment = paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found"));
         authorizeOwnership(payment, organizerId, null);
         return PaymentResponse.from(payment);
@@ -267,6 +269,8 @@ public class ManualPaymentVerificationService {
     }
 
     void createConfirmationOutbox(PaymentEntity payment) {
+        // Both approval paths create the confirmation outbox inside the approval transaction.
+        notifyAfterCommit(com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher.Type.APPROVED, payment);
         PaymentConfirmationEvent event = new PaymentConfirmationEvent(
                 UUID.randomUUID(),
                 payment.getId(),
@@ -294,4 +298,16 @@ public class ManualPaymentVerificationService {
     private ResponseStatusException conflict(String message) {
         return new ResponseStatusException(HttpStatus.CONFLICT, message);
     }
+    private com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher notifications;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setNotifications(com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher notifications) {
+        this.notifications = notifications;
+    }
+
+    private void notifyAfterCommit(com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher.Type type,
+            PaymentEntity payment) {
+        if (notifications != null) notifications.afterCommit(type, payment);
+    }
+
 }

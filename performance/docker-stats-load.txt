@@ -1,0 +1,360 @@
+=== 2026-12-02 20:23:23 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 14.20%    282MiB / 360MiB       78.34%
+infrastructure-ticket-issuance-service-1      0.43%     351.6MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.35%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.16%     357.5MiB / 360MiB     99.31%
+infrastructure-winner-service-1               0.15%     293.8MiB / 360MiB     81.61%
+infrastructure-email-template-service-1       0.13%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.14%     356.1MiB / 360MiB     98.92%
+infrastructure-event-service-1                0.19%     343.2MiB / 360MiB     95.34%
+infrastructure-api-gateway-1                  1.71%     219.4MiB / 448MiB     48.97%
+infrastructure-tenant-service-1               0.12%     272.6MiB / 360MiB     75.73%
+infrastructure-payment-proof-service-1        0.15%     303.7MiB / 360MiB     84.37%
+infrastructure-prize-catalog-service-1        0.21%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     0.23%     358.9MiB / 360MiB     99.70%
+infrastructure-payment-service-1              0.63%     357.6MiB / 360MiB     99.34%
+infrastructure-config-server-1                0.15%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.39%     361.1MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                1.30%     728MiB / 10.69GiB     6.65%
+infrastructure-audit-log-service-1            0.18%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.31%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.15%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.17%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.30%     305.1MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.18%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.18%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.56%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             0.66%     172.6MiB / 10.69GiB   1.58%
+
+=== 2026-12-02 20:23:55 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 70.94%    284.1MiB / 360MiB     78.92%
+infrastructure-ticket-issuance-service-1      0.19%     351.6MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.11%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.79%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.14%     293.9MiB / 360MiB     81.63%
+infrastructure-email-template-service-1       0.07%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.09%     356.1MiB / 360MiB     98.92%
+infrastructure-event-service-1                5.09%     344.1MiB / 360MiB     95.59%
+infrastructure-api-gateway-1                  5.98%     219.7MiB / 448MiB     49.03%
+infrastructure-tenant-service-1               0.14%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.15%     303.7MiB / 360MiB     84.37%
+infrastructure-prize-catalog-service-1        0.28%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     5.16%     352MiB / 360MiB       97.77%
+infrastructure-payment-service-1              0.15%     357.6MiB / 360MiB     99.34%
+infrastructure-config-server-1                0.07%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.17%     361.1MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                2.92%     728.1MiB / 10.69GiB   6.65%
+infrastructure-audit-log-service-1            0.19%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.16%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.13%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.12%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.15%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.10%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.09%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.28%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             0.40%     171.8MiB / 10.69GiB   1.57%
+
+=== 2026-12-02 20:24:28 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 114.90%   289.5MiB / 360MiB     80.42%
+infrastructure-ticket-issuance-service-1      0.37%     351.6MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.14%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.09%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.08%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.07%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.10%     356.1MiB / 360MiB     98.92%
+infrastructure-event-service-1                5.97%     345.1MiB / 360MiB     95.87%
+infrastructure-api-gateway-1                  6.20%     219.8MiB / 448MiB     49.07%
+infrastructure-tenant-service-1               0.12%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.10%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.09%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     9.16%     359.6MiB / 360MiB     99.88%
+infrastructure-payment-service-1              0.50%     357.6MiB / 360MiB     99.34%
+infrastructure-config-server-1                0.08%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.28%     361.1MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                3.66%     728.1MiB / 10.69GiB   6.65%
+infrastructure-audit-log-service-1            0.08%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.08%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.10%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.41%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.11%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.08%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.09%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.26%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             0.15%     171.7MiB / 10.69GiB   1.57%
+
+=== 2026-12-02 20:25:00 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 69.51%    295.9MiB / 360MiB     82.19%
+infrastructure-ticket-issuance-service-1      0.09%     351.6MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.11%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.21%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.05%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.06%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.07%     356.1MiB / 360MiB     98.92%
+infrastructure-event-service-1                5.24%     345.4MiB / 360MiB     95.94%
+infrastructure-api-gateway-1                  6.23%     219.8MiB / 448MiB     49.07%
+infrastructure-tenant-service-1               0.06%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.07%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.08%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     6.20%     359.7MiB / 360MiB     99.93%
+infrastructure-payment-service-1              0.11%     357.6MiB / 360MiB     99.34%
+infrastructure-config-server-1                0.06%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.11%     361.2MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                3.51%     728.7MiB / 10.69GiB   6.66%
+infrastructure-audit-log-service-1            0.07%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.07%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.06%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.06%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.07%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.09%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.08%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.25%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             0.44%     172MiB / 10.69GiB     1.57%
+
+=== 2026-12-02 20:25:32 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 67.76%    296.3MiB / 360MiB     82.30%
+infrastructure-ticket-issuance-service-1      0.08%     351.6MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.15%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.10%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.06%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.05%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.08%     356.1MiB / 360MiB     98.92%
+infrastructure-event-service-1                6.72%     345.4MiB / 360MiB     95.95%
+infrastructure-api-gateway-1                  7.68%     220.1MiB / 448MiB     49.13%
+infrastructure-tenant-service-1               0.08%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.06%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.09%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     7.30%     359.6MiB / 360MiB     99.89%
+infrastructure-payment-service-1              0.11%     357.6MiB / 360MiB     99.34%
+infrastructure-config-server-1                0.05%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.15%     361.3MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                3.39%     729MiB / 10.69GiB     6.66%
+infrastructure-audit-log-service-1            0.07%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.09%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.08%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.06%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.14%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.08%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.09%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.27%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             0.24%     171.9MiB / 10.69GiB   1.57%
+
+=== 2026-12-02 20:26:04 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 92.20%    296.4MiB / 360MiB     82.34%
+infrastructure-ticket-issuance-service-1      0.10%     351.6MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.07%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.19%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.05%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.11%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.09%     356.1MiB / 360MiB     98.92%
+infrastructure-event-service-1                5.24%     345.4MiB / 360MiB     95.95%
+infrastructure-api-gateway-1                  6.40%     219.9MiB / 448MiB     49.07%
+infrastructure-tenant-service-1               0.06%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.07%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.09%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     5.47%     359.4MiB / 360MiB     99.84%
+infrastructure-payment-service-1              0.08%     357.6MiB / 360MiB     99.34%
+infrastructure-config-server-1                0.07%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.19%     361.3MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                4.93%     729.2MiB / 10.69GiB   6.66%
+infrastructure-audit-log-service-1            0.09%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.07%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.08%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.13%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.09%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.10%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.08%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.23%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             0.62%     172.1MiB / 10.69GiB   1.57%
+
+=== 2026-12-02 20:26:37 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 166.16%   296.5MiB / 360MiB     82.35%
+infrastructure-ticket-issuance-service-1      2.73%     351.7MiB / 360MiB     97.70%
+infrastructure-notification-service-1         0.36%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.29%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               1.16%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.23%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.69%     356.1MiB / 360MiB     98.92%
+infrastructure-event-service-1                7.43%     345.4MiB / 360MiB     95.95%
+infrastructure-api-gateway-1                  23.01%    220.1MiB / 448MiB     49.13%
+infrastructure-tenant-service-1               0.49%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.21%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.34%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     27.01%    359.4MiB / 360MiB     99.82%
+infrastructure-payment-service-1              2.13%     357.6MiB / 360MiB     99.35%
+infrastructure-config-server-1                0.18%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             4.65%     361.4MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      9.69%     71.79MiB / 10.69GiB   0.66%
+yongdrel-mysql                                14.38%    729.4MiB / 10.69GiB   6.67%
+infrastructure-audit-log-service-1            0.43%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.60%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           1.28%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.35%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.87%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               7.65%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   2.25%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.90%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             6.31%     172.3MiB / 10.69GiB   1.57%
+
+=== 2026-12-02 20:27:09 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 85.97%    296.5MiB / 360MiB     82.36%
+infrastructure-ticket-issuance-service-1      0.12%     351.7MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.08%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.16%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.15%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.07%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.07%     356.1MiB / 360MiB     98.92%
+infrastructure-event-service-1                6.56%     345.4MiB / 360MiB     95.95%
+infrastructure-api-gateway-1                  8.55%     219.9MiB / 448MiB     49.08%
+infrastructure-tenant-service-1               0.06%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.07%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.10%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     5.47%     359.3MiB / 360MiB     99.82%
+infrastructure-payment-service-1              0.10%     357.6MiB / 360MiB     99.35%
+infrastructure-config-server-1                0.07%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.18%     361.5MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                3.58%     730.2MiB / 10.69GiB   6.67%
+infrastructure-audit-log-service-1            0.07%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.09%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.09%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.07%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.15%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.10%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.30%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.27%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             0.22%     172.2MiB / 10.69GiB   1.57%
+
+=== 2026-12-02 20:27:41 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 81.69%    296.5MiB / 360MiB     82.35%
+infrastructure-ticket-issuance-service-1      0.11%     351.7MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.12%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.10%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.08%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.07%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.09%     356.2MiB / 360MiB     98.95%
+infrastructure-event-service-1                4.40%     345.4MiB / 360MiB     95.96%
+infrastructure-api-gateway-1                  5.21%     220.4MiB / 448MiB     49.20%
+infrastructure-tenant-service-1               0.09%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.14%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.21%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     4.17%     359.6MiB / 360MiB     99.89%
+infrastructure-payment-service-1              0.14%     357.6MiB / 360MiB     99.35%
+infrastructure-config-server-1                0.07%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.12%     361.5MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                3.03%     730.4MiB / 10.69GiB   6.67%
+infrastructure-audit-log-service-1            0.08%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.08%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.05%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.14%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.08%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.14%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.12%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.25%     15.79MiB / 10.69GiB   0.14%
+yongdrel-rabbitmq                             0.41%     172.6MiB / 10.69GiB   1.58%
+
+=== 2026-12-02 20:28:13 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 50.78%    296.5MiB / 360MiB     82.36%
+infrastructure-ticket-issuance-service-1      0.10%     351.7MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.07%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.09%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.07%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.06%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.06%     356.2MiB / 360MiB     98.93%
+infrastructure-event-service-1                5.07%     345.7MiB / 360MiB     96.03%
+infrastructure-api-gateway-1                  5.77%     220.8MiB / 448MiB     49.29%
+infrastructure-tenant-service-1               0.09%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.06%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.09%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     4.56%     359.6MiB / 360MiB     99.90%
+infrastructure-payment-service-1              0.32%     357.7MiB / 360MiB     99.36%
+infrastructure-config-server-1                0.07%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.11%     361.6MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                3.04%     730.6MiB / 10.69GiB   6.68%
+infrastructure-audit-log-service-1            2.52%     288.2MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            2.31%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.15%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.08%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.08%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.06%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.08%     289.3MiB / 320MiB     90.42%
+yongdrel-redis                                0.23%     15.8MiB / 10.69GiB    0.14%
+yongdrel-rabbitmq                             0.13%     172.3MiB / 10.69GiB   1.57%
+
+=== 2026-12-02 20:28:46 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 67.23%    296.5MiB / 360MiB     82.36%
+infrastructure-ticket-issuance-service-1      0.09%     351.7MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.07%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.11%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.08%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.06%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.10%     356.2MiB / 360MiB     98.93%
+infrastructure-event-service-1                5.03%     345.5MiB / 360MiB     95.97%
+infrastructure-api-gateway-1                  4.84%     221.5MiB / 448MiB     49.44%
+infrastructure-tenant-service-1               0.08%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.10%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.08%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     4.99%     359.8MiB / 360MiB     99.94%
+infrastructure-payment-service-1              0.12%     357.7MiB / 360MiB     99.35%
+infrastructure-config-server-1                0.08%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.12%     361.6MiB / 10.69GiB   3.30%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                4.45%     730.8MiB / 10.69GiB   6.68%
+infrastructure-audit-log-service-1            0.08%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.08%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.08%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.08%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.08%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.08%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.10%     289.4MiB / 320MiB     90.42%
+yongdrel-redis                                0.24%     15.8MiB / 10.69GiB    0.14%
+yongdrel-rabbitmq                             0.19%     172MiB / 10.69GiB     1.57%
+
+=== 2026-12-02 20:29:18 ===
+NAME                                          CPU %     MEM USAGE / LIMIT     MEM %
+infrastructure-auth-service-1                 59.30%    296.5MiB / 360MiB     82.36%
+infrastructure-ticket-issuance-service-1      0.15%     351.7MiB / 360MiB     97.68%
+infrastructure-notification-service-1         0.10%     286.3MiB / 320MiB     89.47%
+infrastructure-lottery-draw-service-1         0.12%     357.5MiB / 360MiB     99.32%
+infrastructure-winner-service-1               0.07%     293.8MiB / 360MiB     81.62%
+infrastructure-email-template-service-1       0.06%     169.6MiB / 256MiB     66.25%
+infrastructure-order-service-1                0.07%     356.2MiB / 360MiB     98.93%
+infrastructure-event-service-1                4.42%     345.5MiB / 360MiB     95.98%
+infrastructure-api-gateway-1                  6.47%     221.3MiB / 448MiB     49.40%
+infrastructure-tenant-service-1               0.09%     272.6MiB / 360MiB     75.72%
+infrastructure-payment-proof-service-1        0.06%     303.8MiB / 360MiB     84.38%
+infrastructure-prize-catalog-service-1        0.08%     306.5MiB / 360MiB     85.14%
+infrastructure-ticket-inventory-service-1     3.83%     359.6MiB / 360MiB     99.90%
+infrastructure-payment-service-1              0.19%     357.7MiB / 360MiB     99.35%
+infrastructure-config-server-1                0.08%     175.7MiB / 360MiB     48.81%
+infrastructure-service-template-1             0.22%     361.7MiB / 10.69GiB   3.31%
+infrastructure-mailpit-1                      0.00%     71.75MiB / 10.69GiB   0.66%
+yongdrel-mysql                                2.82%     731.2MiB / 10.69GiB   6.68%
+infrastructure-audit-log-service-1            0.10%     288.1MiB / 320MiB     90.05%
+infrastructure-reporting-service-1            0.07%     288.2MiB / 320MiB     90.06%
+infrastructure-fraud-risk-service-1           0.07%     284.5MiB / 320MiB     88.92%
+infrastructure-prize-claim-service-1          0.33%     299.6MiB / 320MiB     93.64%
+infrastructure-refund-service-1               0.12%     305.2MiB / 320MiB     95.36%
+infrastructure-wallet-service-1               0.07%     315.3MiB / 320MiB     98.53%
+infrastructure-transaction-ledger-service-1   0.08%     289.4MiB / 320MiB     90.42%
+yongdrel-redis                                0.25%     15.8MiB / 10.69GiB    0.14%
+yongdrel-rabbitmq                             0.17%     172.2MiB / 10.69GiB   1.57%
+

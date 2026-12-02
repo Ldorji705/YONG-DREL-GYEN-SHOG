@@ -1,0 +1,18 @@
+plan copy: 50 users, 20 s ramp-up, 80 s duration, infinite loops, View Results Tree disabled
+WARNING: package sun.awt.X11 not in java.desktop
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using results/plan-higher.jmx
+Starting standalone test @ 2026 Dec 2 21:15:37 BTT (1796224537856)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +   1168 in 00:00:22 =   52.8/s Avg:     9 Min:     2 Max:   148 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary +   2899 in 00:00:30 =   95.9/s Avg:    15 Min:     2 Max:    64 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   4067 in 00:00:52 =   77.7/s Avg:    13 Min:     2 Max:   148 Err:     0 (0.00%)
+summary +   2649 in 00:00:27 =   96.4/s Avg:    24 Min:     2 Max:   146 Err:     0 (0.00%) Active: 0 Started: 50 Finished: 50
+summary =   6716 in 00:01:20 =   84.2/s Avg:    17 Min:     2 Max:   148 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Dec 2 21:16:57 BTT (1796224617687)
+... end of run
+done: reports/higher/index.html

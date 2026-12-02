@@ -1,0 +1,3 @@
+ALTER TABLE orders
+    ADD COLUMN event_title VARCHAR(150) NULL,
+    ADD COLUMN expires_at TIMESTAMP(6) NULL;

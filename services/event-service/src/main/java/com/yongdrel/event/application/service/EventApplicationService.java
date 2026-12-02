@@ -223,6 +223,30 @@ public class EventApplicationService {
 
         requireOwner(event, userId);
 
+        if (event.status == EventStatus.COMPLETED
+                || event.status == EventStatus.CANCELLED) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Completed or cancelled events cannot be edited"
+            );
+        }
+
+        if (request.status() == EventStatus.COMPLETED) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Use the complete action to complete an event"
+            );
+        }
+
+        if (request.status() == EventStatus.DRAFT
+                && event.status != EventStatus.DRAFT
+                && event.reservedTickets > 0) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "An event with reserved tickets cannot return to draft"
+            );
+        }
+
         if (request.maxTickets() < event.reservedTickets) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
@@ -236,11 +260,11 @@ public class EventApplicationService {
     }
 
     // =========================
-    // DELETE EVENT
+    // COMPLETE EVENT (events are never deleted)
     // =========================
 
     @Transactional
-    public void delete(UUID id, String userId) {
+    public EventEntity complete(UUID id, String userId) {
 
         EventEntity event = repository
                 .findByIdForUpdate(id)
@@ -253,14 +277,33 @@ public class EventApplicationService {
 
         requireOwner(event, userId);
 
-        if (event.reservedTickets > 0) {
+        if (event.status != EventStatus.ACTIVE
+                && event.status != EventStatus.SCHEDULED) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
-                    "Cannot delete an event with reserved tickets"
+                    "Only scheduled or active events can be completed"
             );
         }
 
-        repository.delete(event);
+        java.time.LocalDateTime now = java.time.LocalDateTime.now(
+                java.time.Clock.systemUTC()
+        );
+
+        if (event.startDate.isAfter(now)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Ticket sales have not started yet"
+            );
+        }
+
+        // Completing closes ticket sales now, so the draw can run on a fixed ticket set.
+        if (event.endDate.isAfter(now)) {
+            event.endDate = now;
+        }
+
+        event.status = EventStatus.COMPLETED;
+
+        return repository.save(event);
     }
 
     // =========================

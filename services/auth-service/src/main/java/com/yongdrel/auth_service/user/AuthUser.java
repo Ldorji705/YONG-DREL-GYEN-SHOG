@@ -31,6 +31,17 @@ public class AuthUser {
     @Column(nullable = false, length = 20)
     private UserRole role = UserRole.USER;
 
+    @Column(name = "full_name", length = 150)
+    private String fullName;
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName == null || fullName.isBlank() ? null : fullName.trim();
+    }
+
     public UUID getId() {
         return id;
     }

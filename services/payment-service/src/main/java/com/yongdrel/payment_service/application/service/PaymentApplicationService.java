@@ -26,6 +26,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.UUID;
@@ -54,6 +55,12 @@ public class PaymentApplicationService {
         attachmentTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
+    private static boolean isRetryable(PaymentStatus status) {
+        return status == PaymentStatus.FAILED
+                || status == PaymentStatus.CANCELLED
+                || status == PaymentStatus.REJECTED;
+    }
+
     public PaymentResponse initiatePayment(
             UUID orderId,
             UUID authenticatedUserId
@@ -66,23 +73,49 @@ public class PaymentApplicationService {
         }
 
         Optional<PaymentEntity> existing =
-                paymentRepository.findByOrderId(orderId);
+                paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId);
 
         if (existing.isPresent()) {
             PaymentEntity payment = existing.get();
-
-            if (!payment.getUserId().equals(authenticatedUserId)) {
-                throw new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Order not found"
-                );
+            requireBuyer(payment, authenticatedUserId);
+            if (!isRetryable(payment.getStatus())) {
+                return PaymentResponse.from(payment);
             }
-
-            return PaymentResponse.from(payment);
         }
 
-        TrustedOrder order = orderServicePort.getOrder(orderId);
+        TrustedOrder order = trustedAwaitingOrder(orderId, authenticatedUserId);
+        if (existing.isPresent() && !matchesOrder(existing.get(), order)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment order information conflicts");
+        }
 
+        PaymentEntity payment = new PaymentEntity(
+                order.orderId(),
+                order.lotteryEventId(),
+                order.userId(), order.tenantId(),
+                order.quantity(),
+                order.amount(),
+                order.currency(),
+                paymentRepository.findMaxAttemptNumberByOrderId(orderId) + 1
+        );
+
+        try {
+            return PaymentResponse.from(paymentRepository.saveAndFlush(payment));
+        } catch (DataIntegrityViolationException ex) {
+            if (!violated(ex, "uk_payment_order_attempt")) {
+                throw ex;
+            }
+            PaymentEntity winner = paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId)
+                    .orElseThrow(() -> ex);
+            requireBuyer(winner, authenticatedUserId);
+            if (!matchesOrder(winner, order)) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment order information conflicts");
+            }
+            return PaymentResponse.from(winner);
+        }
+    }
+
+    private TrustedOrder trustedAwaitingOrder(UUID orderId, UUID authenticatedUserId) {
+        TrustedOrder order = orderServicePort.getOrder(orderId);
         if (order == null
                 || order.orderId() == null
                 || !orderId.equals(order.orderId())
@@ -126,29 +159,7 @@ public class PaymentApplicationService {
                     "Invalid order pricing or quantity"
             );
         }
-
-        PaymentEntity payment = new PaymentEntity(
-                order.orderId(),
-                order.lotteryEventId(),
-                order.userId(), order.tenantId(),
-                order.quantity(),
-                order.amount(),
-                order.currency()
-        );
-
-        try {
-            return PaymentResponse.from(paymentRepository.saveAndFlush(payment));
-        } catch (DataIntegrityViolationException ex) {
-            if (!violated(ex, "uk_payment_order")) {
-                throw ex;
-            }
-            PaymentEntity winner = paymentRepository.findByOrderId(orderId).orElseThrow(() -> ex);
-            requireBuyer(winner, authenticatedUserId);
-            if (!matchesOrder(winner, order)) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "Payment order information conflicts");
-            }
-            return PaymentResponse.from(winner);
-        }
+        return order;
     }
 
     @Transactional(readOnly = true)
@@ -177,20 +188,24 @@ public class PaymentApplicationService {
             UUID orderId,
             UUID authenticatedUserId
     ) {
-        PaymentEntity payment = paymentRepository.findByOrderId(orderId)
+        PaymentEntity payment = paymentRepository.findFirstByOrderIdAndUserIdOrderByAttemptNumberDesc(
+                        orderId, authenticatedUserId)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Payment not found"
                 ));
 
-        if (!payment.getUserId().equals(authenticatedUserId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND,
-                    "Payment not found"
-            );
-        }
-
         return PaymentResponse.from(payment);
+    }
+
+    @Transactional(readOnly = true)
+    public List<PaymentResponse> getPaymentHistoryByOrder(UUID orderId, UUID authenticatedUserId) {
+        List<PaymentEntity> attempts = paymentRepository
+                .findAllByOrderIdAndUserIdOrderByAttemptNumberAsc(orderId, authenticatedUserId);
+        if (attempts.isEmpty()) {
+            throw paymentNotFound();
+        }
+        return attempts.stream().map(PaymentResponse::from).toList();
     }
 
     public PaymentResponse submitPaymentProof(UUID paymentId, UUID authenticatedUserId, UUID paymentProofId) {
@@ -226,6 +241,7 @@ public class PaymentApplicationService {
                     }
                     locked.markPendingVerification(paymentProofId);
                     handoffs.saveAndFlush(new PaymentReviewHandoff(locked, paymentProofId, Instant.now()));
+                    notifyAfterCommit(com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher.Type.PROOF_SUBMITTED, locked);
                 }
                 return PaymentResponse.from(locked);
             });
@@ -289,4 +305,16 @@ public class PaymentApplicationService {
     private static ResponseStatusException paymentNotFound() {
         return new ResponseStatusException(HttpStatus.NOT_FOUND, "Payment not found");
     }
+    private com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher notifications;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    void setNotifications(com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher notifications) {
+        this.notifications = notifications;
+    }
+
+    private void notifyAfterCommit(com.yongdrel.payment_service.messaging.notification.PaymentNotificationPublisher.Type type,
+            PaymentEntity payment) {
+        if (notifications != null) notifications.afterCommit(type, payment);
+    }
+
 }

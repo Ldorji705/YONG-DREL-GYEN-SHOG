@@ -22,7 +22,6 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.web.server.ResponseStatusException;
-
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -100,36 +99,8 @@ class AuthServiceTest {
     }
 
     @Test
-    void provisionOrganizer_shouldPromoteExistingUser() {
-        when(repository.findByEmail("sonam@example.com"))
-                .thenReturn(Optional.of(testUser));
-
-        authService.provisionOrganizer("SONAM@example.com");
-
-        assertEquals(UserRole.ORGANIZER, testUser.getRole());
-        verify(repository).save(testUser);
-    }
-
-    @Test
-    void provisionOrganizer_shouldRejectUnknownUser() {
-        when(repository.findByEmail("unknown@example.com"))
-                .thenReturn(Optional.empty());
-
-        ResponseStatusException exception = assertThrows(
-                ResponseStatusException.class,
-                () -> authService.provisionOrganizer("unknown@example.com")
-        );
-
-        assertEquals(HttpStatus.NOT_FOUND, exception.getStatusCode());
-        verify(repository, never()).save(any());
-    }
-
-    @Test
-    void provisionOrganizer_shouldRejectInvalidRoleValuesAtTheModelBoundary() {
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> UserRole.valueOf("ADMIN")
-        );
+    void adminRole_isSupportedForExplicitBootstrap() {
+        assertEquals(UserRole.ADMIN, UserRole.valueOf("ADMIN"));
     }
 
     @Test

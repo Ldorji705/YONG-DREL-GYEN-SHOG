@@ -1,11 +1,39 @@
-import Link from 'next/link'
-import { PageFrame } from '@/components/platform-shell'
-import { gateway, type Order } from '@/lib/api/workflow'
+import { PortalLayout } from '@/components/portal-layout'
+import { StudentOrdersError, StudentOrdersList, type StudentOrderCard } from '@/components/student-orders-list'
+import { gateway, WorkflowError, type Order, type Payment, type PublishedEvent } from '@/lib/api/workflow'
+
+export const metadata = { title: 'My orders | Yongdrel Gyenshog' }
 
 export default async function Orders() {
   const orders = await gateway<Order[]>('/api/orders/me', {}, 'USER').catch(() => null)
-  return <PageFrame><main className="portal-content"><h1>My orders</h1><section className="portal-panel">
-    {!orders ? <p role="alert">Orders are temporarily unavailable.</p> : orders.length ? <ul>{orders.map(order =>
-      <li key={order.id}><Link href={`/student/orders/${order.id}`} className="text-link">{order.id} · {order.status}</Link></li>)}</ul> : <p>No orders yet.</p>}
-  </section></main></PageFrame>
+
+  let orderCards: StudentOrderCard[] = []
+  if (orders) {
+    const [events, paymentResults] = await Promise.all([
+      gateway<PublishedEvent[]>('/api/events/published').catch(() => []),
+      Promise.all(orders.map(async order => {
+        try {
+          return await gateway<Payment[]>(`/api/payments/order/${order.id}/history`, {}, 'USER')
+        } catch (error) {
+          if (error instanceof WorkflowError && error.status === 404) return []
+          return undefined
+        }
+      })),
+    ])
+    const eventTitles = new Map(events.map(event => [event.id, event.title]))
+    orderCards = orders.map((order, index) => ({
+      order,
+      eventTitle: order.eventTitle ?? eventTitles.get(order.eventId) ?? null,
+      payments: paymentResults[index] ?? [],
+      paymentUnavailable: paymentResults[index] === undefined,
+    }))
+  }
+
+  return <PortalLayout role="student" eyebrow="STUDENT PORTAL" title="My orders" description="Review your lottery orders and payment status.">
+    <main className="portal-content">
+      {!orders
+        ? <StudentOrdersError/>
+        : <StudentOrdersList orders={orderCards}/>}
+    </main>
+  </PortalLayout>
 }

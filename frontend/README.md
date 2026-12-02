@@ -13,17 +13,23 @@ npm ci
 APP_ORIGIN=http://localhost:3000 API_GATEWAY_URL=http://localhost:8080 npm run dev
 ```
 
-Open `http://localhost:3000/register` and register a development account, then sign in at `/login`. Public registration creates a student account. Successful login returns to the homepage. Use an existing organizer account to verify access to the organizer dashboard. The public registration form's name, password confirmation, and terms checkbox are UI fields. The Auth Service accepts and stores account information based on email and password only.
+Open `http://localhost:3000/register` and register a development account, then sign in at `/login`. Public registration creates a student account. Successful login routes by the verified JWT role. Use an approved organizer account at `/organizer/login` to verify organizer access. The public registration form's name, password confirmation, and terms checkbox are UI fields. The Auth Service accepts and stores account information based on email and password only.
 
 Next.js sends auth requests to the Gateway server-side, so browser CORS configuration is unnecessary. See `.env.example` for server-only configuration. Match `APP_ORIGIN` to the browser origin, including its port. For deployment use an HTTPS origin, a reachable Gateway URL, and either a mounted RSA public key or the PEM in `AUTH_JWT_PUBLIC_KEY`. Restart Next.js after changing the key. The default local key path points to the repository's Gateway public key.
 
-## Smoke checks
+## Dashboard visual and session checklist
 
-- Open `/student/dashboard` and `/organizer/dashboard` before signing in. Both redirect to `/login`.
-- Submit an invalid password, then valid student credentials. The first attempt shows an error and the second opens the homepage. Browse to Lotteries and Results and verify Log out stays visible.
-- From the student session, open `/organizer/dashboard`. It redirects to the student dashboard.
-- Select **Log out**, then reopen the student dashboard. It redirects to sign-in.
-- Sign in with an existing organizer account and verify access to the organizer dashboard.
+Run the app with the Development commands above. There is no frontend test runner configured; verify these behaviors manually:
+
+1. Sign in at `/login` as a student: the verified USER session opens `/student/dashboard`; refresh and confirm it stays there.
+2. Sign in at `/organizer/login` as an approved organizer: it opens `/organizer/dashboard`; refresh and confirm it stays there.
+3. Open `/organizer/events`, refresh, and confirm the nested route remains. Repeat on `/student/orders`.
+4. With an expired or invalid session, open a nested portal route; confirm it goes to that portal’s sign-in, then after valid login returns to the original path.
+5. From a student session open `/organizer/dashboard`, then from an organizer session open `/student/dashboard`; each redirects to its role’s dashboard. The student redirect includes a generic approval/access notice; organizer login reports the actual pending or rejected status.
+6. While signed out, open either dashboard and confirm it sends you to the matching sign-in page. Log in and confirm the original dashboard path is restored.
+7. From the student dashboard, click Home, Explore lotteries, How it works, and Results; confirm each lands on the matching home section.
+8. Confirm the organizer navbar contains only the logo and Log out, with organizer navigation in the sidebar. At phone width, confirm the sidebar becomes a keyboard-accessible menu.
+9. At phone width, verify both dashboards fit the viewport and their cards remain readable.
 
 Verify the code with `npx tsc --noEmit` and `npm run build -- --webpack`.
 
@@ -31,7 +37,7 @@ Verify the code with `npx tsc --noEmit` and `npm run build -- --webpack`.
 
 The home and lottery listing pages read `GET /api/events/published`. Draft and cancelled events are excluded. Organizer event, payment review, and draw screens are linked from the organizer dashboard. Students can reserve an active lottery, view their orders, and start payment to see the backend amount. Uploading a proof schedules the Order review handoff. Accepting a proof and approving a payment are separate actions. Approval requires the organizer to verify receipt independently and attest to it.
 
-My tickets and My winnings use the signed-in account’s records. Results shows published winning ticket and prize IDs. Sign in to view a draw’s fairness evidence. Dashboard counters and organizer winner management are still previews. The public Event and Payment APIs do not return organizer account details, and proof submission has no transaction-reference field.
+My tickets and My winnings use the signed-in account’s records. Winning students can submit an idempotent prize claim from My winnings and view its status. Claim review, approval, and fulfillment remain admin-only and have no frontend screen. Results shows published winning ticket and prize IDs. Sign in to view a draw’s fairness evidence. Dashboard counters and organizer winner management are still previews. The public Event and Payment APIs do not return organizer account details, and proof submission has no transaction-reference field.
 
 ### Development backend rollout
 
@@ -61,57 +67,58 @@ The CST campus background uses the supplied aerial image with CSS overlays.
 
 Use `/organizer/register` to submit an application and `/organizer/login` to check its status. The registration transaction creates a standard user and a pending application. After approval, sign in again to receive an organizer session. Open **Events** from the organizer dashboard to set up your organization in Tenant Service if you have none. The registration form collects organization details for the administrator’s review. Tenant ownership is established separately through the authenticated Tenant Service endpoint.
 
-### Apply the Auth migration and deploy
+### Review organizer applications
 
-From the repository root, build Auth and Gateway before changing the development database:
+The administrator area is `/admin` (or `/admin/organizers`); sign in at `/admin/login` with an account whose `ADMIN` role was issued by Auth Service. The frontend verifies the signed JWT and stores it in the existing HTTP-only session cookie. Review requests go through the Gateway with that JWT, and both the Gateway and Auth Service enforce the ADMIN role. The old organizer provisioning-key endpoint has been removed.
+
+For a local first-admin bootstrap, run these commands from the repository root (not `frontend`). The Auth and Gateway Dockerfiles copy already-built Maven JARs, so package both before rebuilding; otherwise the running images may not contain the migration configuration or admin route. Start MySQL and RabbitMQ, then start Auth Service so Flyway applies the schema migration. Bootstrap is one-shot and refuses to overwrite an existing account or create a second administrator. The Python prompt reads from the terminal in bash and zsh without putting the password in shell history:
 
 ```sh
 mvn -f services/auth-service/pom.xml -DskipTests package
 mvn -f api-gateway/pom.xml -DskipTests package
-docker compose --env-file infrastructure/.env -f infrastructure/compose.yml config --quiet
 docker compose --env-file infrastructure/.env -f infrastructure/compose.yml build auth-service api-gateway
-docker exec -i yongdrel-mysql sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" exec mysql -uroot yongdrel_auth' \
-  < services/auth-service/src/main/resources/db/migration/manual/V3__create_organizer_applications.sql
-docker compose --env-file infrastructure/.env -f infrastructure/compose.yml up -d --no-deps --no-build auth-service
-docker compose --env-file infrastructure/.env -f infrastructure/compose.yml up -d --no-deps --no-build api-gateway
+docker compose --env-file infrastructure/.env -f infrastructure/compose.yml up -d mysql rabbitmq config-server
+docker compose --env-file infrastructure/.env -f infrastructure/compose.yml up -d --no-deps auth-service api-gateway
+python3 -c '
+import getpass
+import os
+import subprocess
+
+environment = os.environ.copy()
+environment["ADMIN_BOOTSTRAP_EMAIL"] = input("First admin email: ").strip()
+environment["ADMIN_BOOTSTRAP_PASSWORD"] = getpass.getpass(
+    "First admin password (12-72 UTF-8 bytes): "
+)
+subprocess.run([
+    "docker", "compose", "--env-file", "infrastructure/.env",
+    "-f", "infrastructure/compose.yml", "run", "--rm", "--no-deps",
+    "-e", "ADMIN_BOOTSTRAP_EMAIL", "-e", "ADMIN_BOOTSTRAP_PASSWORD",
+    "auth-service", "--spring.main.web-application-type=none",
+    "--app.admin.bootstrap.enabled=true",
+    "--app.organizer.outbox.enabled=false",
+], env=environment, check=True)
+'
 ```
 
-The V3 script follows the Auth Service's existing manual migration convention and creates one table. Existing Auth users keep their roles. The administrator must set `ORGANIZER_PROVISIONING_ENABLED=true` and configure a strong, authorized `ORGANIZER_PROVISIONING_KEY` in gitignored `infrastructure/.env` before recreating Auth if review should be available. The review endpoints are internal to Auth and are absent from Gateway routing.
+Flyway applies `V4__secure_organizer_request_review.sql` when Auth Service starts; do not apply it manually. It adds request UUIDs, reviewer/rejection fields, append-only decision audit storage, and the approval outbox. Bootstrap reads credentials only from the two environment variables passed to the one-shot container and does not print them. Use an email not already registered as an account.
 
-From a trusted operator terminal on the development host, list applications and optionally submit a decision. The key is entered with echo disabled and remains in the Python process. Check the applicant’s identity and organization before approving.
+End-to-end organizer onboarding:
 
 ```sh
-python3 - <<'PY'
-import getpass, json
-from urllib.request import Request, build_opener, HTTPRedirectHandler
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):
-        return None
-
-base = 'http://127.0.0.1:8085/internal/admin/organizers/applications'
-headers = {'X-Admin-Provisioning-Key': getpass.getpass('Admin provisioning key: ')}
-client = build_opener(NoRedirect())
-with client.open(Request(base, headers=headers), timeout=8) as response:
-    print(json.dumps(json.load(response), indent=2))
-with open('/dev/tty') as tty:
-    print('Applicant email (empty to exit): ', end='', flush=True)
-    email = tty.readline().strip()
-    if email:
-        print('Type approve or reject: ', end='', flush=True)
-        decision = tty.readline().strip()
-if email and decision in ('approve', 'reject'):
-    payload = json.dumps({'email': email, 'approved': decision == 'approve'}).encode()
-    with client.open(Request(base + '/decision', data=payload,
-                    headers={**headers, 'Content-Type': 'application/json'}, method='POST'), timeout=8) as response:
-        print('Decision HTTP', response.status)
-PY
+cd frontend
+APP_ORIGIN=http://localhost:3000 API_GATEWAY_URL=http://localhost:8080 npm run dev
 ```
+
+1. Open `http://localhost:3000/organizer/register` and submit an organizer application.
+2. Open `http://localhost:3000/admin/login`, sign in as the bootstrapped administrator, choose **Pending**, then approve the request.
+3. Sign in at `http://localhost:3000/organizer/login` with the applicant credentials. Open **Events**, set up the tenant if needed, then create an event.
+
+Approval events are durable and retried through the Auth outbox. Notification Service currently has no concrete `NotificationDeliveryPort` adapter, so it can consume and render the approval event but cannot send real email until that adapter is supplied and configured.
 
 ### Publish an event and add its bank QR
 
 1. After application approval, sign in at `/organizer/login`. Open **Events** and set up the organization if needed.
-2. Create a dedicated test event with a BTN price and ticket capacity. Set the UTC start before now and the end in the future. Choose **Publish as active**.
+2. Create a dedicated test event with a BTN price and ticket capacity. Enter the start and end in your browser’s local timezone; the form converts them to UTC. For an active event, set the start before now and the end in the future.
 3. Open the published event in **Your events** and upload a PNG or JPEG bank QR. The upload supports one image per event, up to 512 KB and 1024 × 1024 pixels. Check the payee carefully before saving because replacement is unavailable.
 4. Open `/lotteries` in another browser session and verify that the event appears. For a checkout test, sign in as a student, start payment on that student's order, and confirm the QR is visible without transferring money.
 

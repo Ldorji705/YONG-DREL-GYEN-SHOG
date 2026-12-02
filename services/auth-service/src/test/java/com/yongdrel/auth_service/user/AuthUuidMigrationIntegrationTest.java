@@ -204,6 +204,8 @@ class AuthUuidMigrationIntegrationTest {
     }
 
     private UUID insertNewUserThroughMigratedSchema() throws Exception {
+        // Later active migrations run after the manual UUID upgrade in real deployments.
+        executeScript("/db/migration/active/V5__add_user_full_name.sql");
         Properties properties = new Properties();
         properties.put("hibernate.connection.url", mysql.getJdbcUrl());
         properties.put("hibernate.connection.username", mysql.getUsername());

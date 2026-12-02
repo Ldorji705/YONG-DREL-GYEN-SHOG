@@ -53,6 +53,20 @@ public class HttpInventoryPaymentAdapter implements InventoryPaymentPort {
     }
 
     @Override
+    public void holdForReview(UUID reservationId, UUID tenantId) {
+        try {
+            client.post().uri("/internal/ticket-inventory/reservations/{id}/review-hold", reservationId)
+                    .header("X-Internal-API-Key", key)
+                    .header("X-Tenant-Id", tenantId.toString())
+                    .retrieve().toBodilessEntity();
+        } catch (HttpClientErrorException.Gone ex) {
+            throw new ResponseStatusException(HttpStatus.GONE, "Reservation expired or was released");
+        } catch (RestClientException ex) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Inventory review hold is unavailable");
+        }
+    }
+
+    @Override
     public void release(UUID reservationId, UUID tenantId) {
         client.post().uri("/internal/ticket-inventory/reservations/{id}/release", reservationId)
                 .header("X-Internal-API-Key", key)

@@ -31,14 +31,48 @@ export function jsonRequest(body: object, method = 'POST'): RequestInit {
   return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }
 }
 
-export type Order = { id: string; eventId: string; reservationId: string; status: string; createdAt: string }
-export type Payment = {
-  id: string; orderId: string; status: string; amount: number; currency: string; paymentProofId: string | null
+export type Order = {
+  id: string
+  eventId: string
+  reservationId: string
+  status: string
+  createdAt: string
+  quantity?: number
+  amount?: number | null
+  totalAmount?: number | null
+  currency?: string | null
+  eventTitle?: string | null
+  expiresAt?: string | null
 }
-export type Ticket = { id: string; ticketNumber: string; eventId: string; orderId: string; status: string; issuedAt: string }
-export type Winner = { id: string; drawId: string; eventId: string; ticketId: string; prizeId: string; prizeTier: number | null }
+export type Payment = {
+  id: string; orderId: string; status: string; amount: number; currency: string
+  paymentProofId: string | null; rejectionReason?: string | null; createdAt?: string; confirmedAt?: string | null
+}
+export type PaymentHistory = Payment[]
+export type Ticket = {
+  id: string; ticketNumber: string; eventId: string; orderId: string; status: string; issuedAt: string
+  drawId?: string | null; drawDate?: string | null; drawStatus?: string | null
+}
+export type Winner = {
+  id: string; drawId: string; eventId: string; ticketId: string; prizeId: string
+  prizeTier: number | null; verifiedAt?: string
+}
+export type PublishedEvent = {
+  id: string; title: string; status: string; startDate: string; endDate: string
+  ticketPrice: number | null; currency: string | null
+}
+export type DrawSchedule = {
+  drawId: string; eventId: string; scheduledAt: string | null; completedAt: string | null; status: string
+  /** When the winners become public (5 minutes after the draw runs); null until it has run. */
+  revealAt: string | null
+}
+export type DrawRevealResult = {
+  drawId: string; eventId: string; status: string; scheduledAt: string | null; revealAt: string | null
+  revealed: boolean
+  winners: { prizeTier: number; ticketId: string; ticketNumber: string | null; prizeId: string }[]
+}
 export type Draw = {
   id: string; eventId: string; status: string; eligibleTicketCount: number
   winners: { ticketId: string; prizeId: string; selectionOrder: number }[]
 }
-export type Evidence = { seedCommitment: string; revealedSeed: string; ticketSnapshotHash: string; algorithmVersion: string; winnerIds: string[] }
+export type Evidence = { seedCommitment: string; revealedSeed: string; ticketSnapshotHash: string; ticketIds: string[]; algorithmVersion: string; winnerIds: string[] }

@@ -1,0 +1,227 @@
+
+> my-project@0.1.0 cy:run
+> env -u ELECTRON_RUN_AS_NODE cypress run --browser electron
+
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.3.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v26.7.0 (/opt/homebrew/Cellar/node/26.7.0/bin/node)                            │
+  │ Specs:          5 found (access-control.cy.js, draw-verification.cy.js, events.cy.js, login.cy │
+  │                 .js, reserve-ticket.cy.js)                                                     │
+  │ Searched:       cypress/e2e/**/*.cy.js                                                         │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  access-control.cy.js                                                            (1 of 5)
+
+
+  Access control
+    ✓ sends a logged-out user to the login page, remembering where they wanted to go (3771ms)
+    ✓ does not let a student open an organizer page (3552ms)
+    ✓ does not let a student open an admin page (2176ms)
+
+
+  3 passing (10s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  3                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     9 seconds                                                                        │
+  │ Spec Ran:     access-control.cy.js                                                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/access-contro    (2560x1524)
+     l.cy.js/access-logged-out-redirect.png                                                         
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/access-contro    (2560x2310)
+     l.cy.js/access-student-blocked-organizer.png                                                   
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/access-contro    (2560x1966)
+     l.cy.js/access-student-blocked-admin.png                                                       
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  draw-verification.cy.js                                                         (2 of 5)
+
+
+  Draw verification
+    ✓ shows that a completed draw passed every fairness check (2492ms)
+    ✓ asks a logged-out visitor to sign in before showing the evidence (837ms)
+
+
+  2 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     draw-verification.cy.js                                                          │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/draw-verifica    (2560x2782)
+     tion.cy.js/draw-verification-passed.png                                                        
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/draw-verifica    (2560x1594)
+     tion.cy.js/draw-verification-signed-out.png                                                    
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  events.cy.js                                                                    (3 of 5)
+
+
+  Lottery events
+    ✓ lists the test event on the lotteries page (2614ms)
+    ✓ opens the test event and shows its details and ticket availability (1535ms)
+
+
+  2 passing (4s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        2                                                                                │
+  │ Passing:      2                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     events.cy.js                                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/events.cy.js/    (2560x1872)
+     events-list-test-event.png                                                                     
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/events.cy.js/    (2560x2410)
+     event-details-availability.png                                                                 
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  login.cy.js                                                                     (4 of 5)
+
+
+  Student login
+    ✓ logs in with valid details and opens the student dashboard (2478ms)
+    ✓ shows an error and stays on the login page when the password is wrong (2987ms)
+    ✓ shows validation messages when email and password are empty (2057ms)
+
+
+  3 passing (8s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        3                                                                                │
+  │ Passing:      3                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  3                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     7 seconds                                                                        │
+  │ Spec Ran:     login.cy.js                                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/login.cy.js/l    (2560x1966)
+     ogin-success-dashboard.png                                                                     
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/login.cy.js/l    (2560x1640)
+     ogin-wrong-password.png                                                                        
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/login.cy.js/l    (2560x1630)
+     ogin-empty-fields.png                                                                          
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  reserve-ticket.cy.js                                                            (5 of 5)
+
+
+  Ticket reservation
+    ✓ reserves a ticket and shows the order confirmation (2555ms)
+
+
+  1 passing (3s)
+
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     2 seconds                                                                        │
+  │ Spec Ran:     reserve-ticket.cy.js                                                             │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/sonamdorji/YONG-DREL-GYEN-SHOG/frontend/cypress/screenshots/reserve-ticke    (2560x2410)
+     t.cy.js/reservation-confirmed.png                                                              
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  access-control.cy.js                     00:09        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  draw-verification.cy.js                  00:03        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  events.cy.js                             00:04        2        2        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  login.cy.js                              00:07        3        3        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  reserve-ticket.cy.js                     00:02        1        1        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:27       11       11        -        -        -  
+

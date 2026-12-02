@@ -43,7 +43,9 @@ public class InternalEventController {
             UUID tenantId,
             LocalDateTime startDate,
             BigDecimal ticketPrice,
-            String currency
+            String currency,
+            String title,
+            String organizerId
     ) {}
 
     @GetMapping("/{id}")
@@ -74,7 +76,9 @@ public class InternalEventController {
                 event.tenantId,
                 event.startDate,
                 event.ticketPrice,
-                event.currency
+                event.currency,
+                event.title,
+                event.createdBy
         );
     }
 

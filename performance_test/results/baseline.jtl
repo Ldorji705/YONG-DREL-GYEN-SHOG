@@ -1,0 +1,748 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796224339204,142,POST Login,200,OK,Thread Group: students 1-1,text,true,,1101,268,1,1,http://localhost:8080/api/auth/login,141,0,7
+1796224339858,33,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,2,2,http://localhost:8080/api/events/published,33,0,0
+1796224340166,120,POST Login,200,OK,Thread Group: students 1-2,text,true,,1101,268,2,2,http://localhost:8080/api/auth/login,120,0,1
+1796224340401,11,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,2,2,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224340790,16,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,3,3,http://localhost:8080/api/events/published,16,0,0
+1796224340918,72,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,3,3,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,71,0,0
+1796224341160,93,POST Login,200,OK,Thread Group: students 1-3,text,true,,1101,268,3,3,http://localhost:8080/api/auth/login,92,0,1
+1796224341313,6,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,3,3,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,6,0,0
+1796224341495,37,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,3,3,http://localhost:8080/api/ticket-inventory/reservations,37,0,0
+1796224339356,153,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,3,3,null,152,2023,0
+1796224341755,15,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,4,4,http://localhost:8080/api/events/published,15,0,0
+1796224341824,22,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,4,4,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,22,0,0
+1796224342038,18,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,4,4,http://localhost:8080/api/events/published,18,0,0
+1796224342274,5,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,4,4,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,5,0,0
+1796224342164,118,POST Login,200,OK,Thread Group: students 1-4,text,true,,1107,268,4,4,http://localhost:8080/api/auth/login,118,0,1
+1796224342353,15,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,4,4,http://localhost:8080/api/ticket-inventory/reservations,14,0,0
+1796224340287,59,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,4,4,null,58,2024,0
+1796224342562,10,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,4,4,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,10,0,0
+1796224342787,11,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224342783,19,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224342876,12,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224343078,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224343164,117,POST Login,200,OK,Thread Group: students 1-5,text,true,,1101,268,5,5,http://localhost:8080/api/auth/login,117,0,0
+1796224343304,6,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,5,0,0
+1796224343305,10,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,10,0,0
+1796224341254,49,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,49,2013,0
+1796224343391,6,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,6,0,0
+1796224343604,26,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224341532,74,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,74,2024,0
+1796224343783,13,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224343821,13,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224343811,30,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,30,0,0
+1796224343900,13,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,13,0,0
+1796224344136,14,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224344303,15,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224344339,7,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,7,0,0
+1796224344347,11,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,11,0,0
+1796224342283,58,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,57,2018,0
+1796224344418,11,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,11,0,0
+1796224342370,42,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3640,3951,5,5,null,42,2018,0
+1796224344653,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224344821,17,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224344852,15,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,15,0,0
+1796224344861,8,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224344934,11,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224345172,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224345341,25,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,25,0,0
+1796224343282,70,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3640,3951,5,5,null,70,2014,0
+1796224345370,8,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224345370,15,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,15,0,0
+1796224343316,50,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3639,3951,5,5,null,50,2019,0
+1796224345449,10,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,10,0,0
+1796224345698,24,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224343630,71,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,71,2021,0
+1796224345870,14,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224345880,15,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,15,0,0
+1796224345886,9,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224345964,19,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224346227,17,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,17,0,0
+1796224346391,14,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224346402,13,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224346399,24,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224344359,55,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,55,2010,0
+1796224346486,16,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,16,0,0
+1796224344430,56,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,56,2017,0
+1796224346749,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224346912,18,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224346921,14,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,14,0,0
+1796224346929,8,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224347004,23,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,23,0,0
+1796224347266,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224347441,12,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224347432,26,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224345367,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,72,2019,0
+1796224347437,24,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224345385,60,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3639,3951,5,5,null,59,2016,0
+1796224347533,12,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224347788,26,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224345722,76,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,75,2016,0
+1796224347962,12,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224347964,10,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224347959,19,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224348047,18,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224348316,12,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224348480,14,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224348480,14,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224348480,26,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224346424,65,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3639,3951,5,5,null,65,2017,0
+1796224348571,24,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224346503,77,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,76,2015,0
+1796224348829,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224348998,17,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224348999,16,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224349011,10,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224349098,13,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224349346,18,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224349525,11,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224349518,23,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224347461,64,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,64,2017,0
+1796224349519,25,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,25,0,0
+1796224347458,67,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,67,2020,0
+1796224349618,13,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224349869,22,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224347815,65,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3639,3951,5,5,null,65,2013,0
+1796224350047,10,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224350046,11,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224350039,20,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224350136,18,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224350397,14,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224350561,12,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224350565,10,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,10,0,0
+1796224350560,24,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224348507,65,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,65,2013,0
+1796224350657,22,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224348595,66,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,66,2019,0
+1796224350917,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224351077,18,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224351078,17,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224351086,12,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224351183,15,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224351432,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224351603,4,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,4,0,0
+1796224351598,11,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,11,0,0
+1796224349541,51,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,51,2017,0
+1796224351599,12,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,12,0,0
+1796224349544,50,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,50,2017,0
+1796224351703,7,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,7,0,0
+1796224351954,25,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,25,0,0
+1796224349892,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3639,3951,5,5,null,72,2016,0
+1796224352114,12,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224352115,11,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224352112,22,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,22,0,0
+1796224352211,15,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,15,0,0
+1796224352485,17,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,17,0,0
+1796224352630,15,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224352632,13,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224352635,21,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224350584,59,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,59,2013,0
+1796224352732,19,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,19,0,0
+1796224350679,56,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3640,3951,5,5,null,55,2016,0
+1796224353007,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224353145,20,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224353150,16,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224353162,9,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224353256,13,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224353526,19,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224353675,11,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224353669,21,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224351611,64,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3639,3951,5,5,null,63,2015,0
+1796224353667,26,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224351609,70,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,69,2015,0
+1796224353775,14,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224354049,23,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224351980,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,72,2020,0
+1796224354198,10,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224354194,14,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224354192,19,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224354294,19,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224354577,14,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224354714,11,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224354712,13,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224354716,21,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224352656,60,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,60,2021,0
+1796224354818,22,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224352751,68,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,67,2021,0
+1796224355095,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224355230,16,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224355227,19,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224355241,10,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224355345,17,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,17,0,0
+1796224355609,11,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,11,0,0
+1796224355754,7,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,7,0,0
+1796224355747,19,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,19,0,0
+1796224353694,59,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,59,2013,0
+1796224355751,18,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,18,0,0
+1796224353691,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3640,3951,5,5,null,61,2017,0
+1796224355869,11,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224356125,24,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224354072,62,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3639,3951,5,5,null,62,2016,0
+1796224356269,6,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,6,0,0
+1796224356266,10,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,10,0,0
+1796224356274,5,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,5,0,0
+1796224356382,15,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,15,0,0
+1796224356652,10,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224356778,13,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224356785,11,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224356777,25,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,501,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,25,0,0
+1796224354738,52,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3631,3951,5,5,null,52,2012,0
+1796224356901,24,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224354841,67,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,67,2017,0
+1796224357165,14,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224357294,11,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,11,0,0
+1796224357299,9,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,9,0,0
+1796224357307,8,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224357428,11,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224357679,11,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,11,0,0
+1796224357819,11,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224357809,24,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224355766,54,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,53,2013,0
+1796224357814,23,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224355769,48,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3639,3951,5,5,null,47,2020,0
+1796224357945,11,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224358196,24,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224356150,59,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,59,2011,0
+1796224358338,13,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224358336,20,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224358342,18,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,18,0,0
+1796224358462,17,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224358726,13,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224358857,11,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224358862,11,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224358862,19,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,19,0,0
+1796224356802,58,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,58,2021,0
+1796224358983,22,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224356925,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3639,3951,5,5,null,61,2019,0
+1796224359245,12,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224359374,25,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,25,0,0
+1796224359386,15,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,15,0,0
+1796224359379,23,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,23,0,0
+1796224359511,12,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224359761,18,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224359903,12,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224359903,23,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224357833,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,72,2022,0
+1796224359907,22,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224357837,74,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,74,2018,0
+1796224360029,11,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224360281,23,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224358220,66,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,66,2019,0
+1796224360420,19,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224360428,11,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224360434,10,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224360546,14,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,14,0,0
+1796224360810,15,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224360945,12,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224360944,13,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224360944,24,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224358881,70,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3639,3951,5,5,null,70,2017,0
+1796224361066,23,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224359005,60,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,60,2024,0
+1796224361326,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224361461,18,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224361460,19,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224361471,10,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224361593,13,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224361845,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224361982,13,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224361984,21,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224359929,62,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,62,2014,0
+1796224361982,26,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224359927,68,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3639,3951,5,5,null,68,2013,0
+1796224362108,28,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,28,0,0
+1796224362368,32,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796224360305,80,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,78,2015,0
+1796224362506,13,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224362501,20,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224362513,11,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224362641,16,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224362902,13,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224363020,14,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224363027,11,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224363027,22,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224360968,65,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,65,2016,0
+1796224363163,24,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224361089,81,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,81,2018,0
+1796224363420,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224363539,22,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,21,0,0
+1796224363543,18,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224363550,11,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224363691,12,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224363935,18,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224364065,14,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224364065,23,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224362005,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,71,2011,0
+1796224364066,25,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,25,0,0
+1796224362008,65,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,64,2019,0
+1796224364208,13,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224364458,15,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,15,0,0
+1796224362400,59,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,58,2014,0
+1796224364585,9,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,9,0,0
+1796224364592,5,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,5,0,0
+1796224364594,4,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,4,0,0
+1796224364722,18,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224364977,12,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224365102,11,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224365102,11,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224365100,23,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224363049,57,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,57,2017,0
+1796224365245,23,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224363188,66,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3639,3951,5,5,null,66,2014,0
+1796224365494,12,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224365615,18,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224365626,9,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224365614,23,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,23,0,0
+1796224365769,14,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224366008,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224366140,12,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224366136,24,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224364092,57,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,57,2011,0
+1796224366142,21,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224364089,60,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3640,3951,5,5,null,60,2015,0
+1796224366288,13,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224366532,20,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,20,0,0
+1796224364473,64,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,64,2015,0
+1796224366658,11,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,11,0,0
+1796224366666,4,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,4,0,0
+1796224366664,6,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,6,0,0
+1796224366803,18,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224367058,13,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224367172,12,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224367173,11,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224367172,23,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224365123,55,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,55,2017,0
+1796224367322,24,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224365268,69,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,67,2009,0
+1796224367577,12,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224367687,20,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224367689,18,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224367699,8,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224367847,12,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224368093,16,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224368213,13,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224368213,23,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224366164,59,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3639,3951,5,5,null,59,2014,0
+1796224368213,27,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,27,0,0
+1796224366160,62,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3639,3951,5,5,null,62,2019,0
+1796224368364,13,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224368615,24,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224366552,65,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,65,2022,0
+1796224368729,18,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224368741,10,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224368747,10,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224368882,19,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224369145,14,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224369253,11,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224369262,10,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,10,0,0
+1796224369252,22,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224367195,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,60,2017,0
+1796224369404,23,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224367346,67,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,66,2013,0
+1796224369662,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224369768,20,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224369779,9,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224369778,14,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,14,0,0
+1796224369932,13,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224370179,18,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224370289,14,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224370292,21,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224368237,62,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,62,2013,0
+1796224370295,21,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224368241,55,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,54,2019,0
+1796224370450,12,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224370703,23,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224368640,68,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3639,3951,5,5,null,68,2018,0
+1796224370806,18,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224370816,10,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224370821,9,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224370967,18,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224371232,7,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,7,0,0
+1796224371332,8,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224371332,8,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224371330,16,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,16,0,0
+1796224369275,57,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3639,3951,5,5,null,57,2014,0
+1796224371491,21,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224369427,64,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,64,2022,0
+1796224371744,14,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224371841,16,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224371840,17,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224371850,10,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224372016,17,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,17,0,0
+1796224372262,18,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224372362,14,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224372362,23,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224370316,56,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,56,2013,0
+1796224372362,26,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224370313,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,61,2014,0
+1796224372539,13,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224372781,20,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,20,0,0
+1796224370727,59,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,59,2015,0
+1796224372879,8,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,8,0,0
+1796224372886,6,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,6,0,0
+1796224372891,4,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,4,0,0
+1796224373058,17,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224373306,13,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224373393,15,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224373400,14,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224373393,33,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,33,0,0
+1796224371347,65,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,65,2014,0
+1796224373580,23,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224371513,70,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,69,2020,0
+1796224373822,10,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,10,0,0
+1796224373913,14,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,14,0,0
+1796224373920,9,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,9,0,0
+1796224373930,5,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,5,0,0
+1796224374107,11,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224374337,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224374437,13,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224374432,29,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,29,0,0
+1796224372385,64,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,64,2012,0
+1796224374433,30,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,30,0,0
+1796224372388,57,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3639,3951,5,5,null,57,2018,0
+1796224374624,8,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224374865,71,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,71,0,0
+1796224372801,114,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,114,2021,0
+1796224374951,7,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,7,0,0
+1796224374965,3,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,3,0,0
+1796224374964,4,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,4,0,0
+1796224375133,10,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,10,0,0
+1796224375441,13,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224375474,10,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,10,0,0
+1796224375474,10,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,10,0,0
+1796224375464,23,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224373426,48,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,48,2013,0
+1796224375649,23,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224373603,52,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3639,3951,5,5,null,52,2017,0
+1796224375956,12,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224375988,72,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,72,0,0
+1796224375986,79,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,79,0,0
+1796224375985,84,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,84,0,0
+1796224376176,23,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,23,0,0
+1796224376472,19,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224376564,13,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224376570,22,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224374461,114,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,114,2017,0
+1796224376574,21,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224374463,119,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,119,2014,0
+1796224376703,12,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224376996,102,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,102,0,0
+1796224374936,146,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,146,2016,0
+1796224377078,35,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,35,0,0
+1796224377095,18,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,18,0,0
+1796224377098,15,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,15,0,0
+1796224377220,20,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224377601,12,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224377615,12,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224377619,9,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,9,0,0
+1796224377617,24,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224375488,144,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,144,2009,0
+1796224377742,27,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,27,0,0
+1796224375672,82,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3639,3951,5,5,null,82,2015,0
+1796224378117,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224378133,12,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,12,0,0
+1796224378129,16,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224378145,8,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224378275,16,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,16,0,0
+1796224378634,17,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224378658,8,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224378651,15,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,15,0,0
+1796224376596,51,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,51,2020,0
+1796224378649,21,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224376593,67,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,67,2010,0
+1796224378792,13,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224379153,30,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,30,0,0
+1796224377098,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,72,2013,0
+1796224379171,18,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,18,0,0
+1796224379174,15,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,15,0,0
+1796224379171,19,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224379309,17,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224379692,11,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224379689,13,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224379693,11,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224379692,21,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224377641,56,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,56,2016,0
+1796224379829,26,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224377769,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,72,2014,0
+1796224380208,16,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,16,0,0
+1796224380204,23,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,23,0,0
+1796224380206,21,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,21,0,0
+1796224380217,12,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224380359,14,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224380733,16,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,16,0,0
+1796224380735,26,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,26,0,0
+1796224380731,31,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,31,0,0
+1796224378670,78,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,78,2014,0
+1796224380732,32,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796224378667,84,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3639,3951,5,5,null,84,2013,0
+1796224380878,14,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224381267,12,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224381269,10,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224381254,30,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,30,0,0
+1796224381264,24,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224379183,79,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,79,2026,0
+1796224381396,18,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224381783,8,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224381783,8,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224381793,6,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,6,0,0
+1796224381786,14,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,14,0,0
+1796224379713,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,72,2015,0
+1796224381920,15,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,15,0,0
+1796224379855,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,61,2019,0
+1796224382292,16,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224382296,13,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,13,0,0
+1796224382305,8,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224382305,8,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224382441,12,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224382828,130,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,130,0,0
+1796224382954,27,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,27,0,0
+1796224382827,156,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,156,0,0
+1796224382814,170,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,170,0,0
+1796224380765,201,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,201,2018,0
+1796224382827,163,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,163,0,0
+1796224380762,199,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3639,3951,5,5,null,199,2029,0
+1796224383464,17,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224383485,10,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224383485,13,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,13,0,0
+1796224383495,6,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,6,0,0
+1796224383483,19,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,19,0,0
+1796224381288,189,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,189,2025,0
+1796224383981,26,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224381800,181,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,181,2026,0
+1796224383999,12,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224384003,8,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224384007,7,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,7,0,0
+1796224384000,18,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,18,0,0
+1796224381935,70,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,70,2013,0
+1796224384512,11,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224384512,17,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224384512,18,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224384520,12,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224384523,11,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224385029,14,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224385040,12,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224385035,17,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224385034,22,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224382990,53,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,53,2013,0
+1796224385035,23,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224382984,63,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,63,2011,0
+1796224385544,17,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224385559,8,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224385557,10,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224385557,15,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,15,0,0
+1796224385557,17,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,17,0,0
+1796224383502,53,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,53,2019,0
+1796224386069,9,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,9,0,0
+1796224386070,9,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,9,0,0
+1796224386062,26,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224384007,68,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3640,3951,5,5,null,68,2013,0
+1796224386078,10,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224386077,17,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,17,0,0
+1796224384018,55,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3639,3951,5,5,null,54,2021,0
+1796224386584,22,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,22,0,0
+1796224386584,22,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,22,0,0
+1796224386593,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224386593,13,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224386600,10,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224387111,15,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224387111,15,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224387111,18,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224387111,24,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224385058,63,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,63,2014,0
+1796224387111,26,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224385056,67,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,67,2014,0
+1796224387628,10,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,10,0,0
+1796224387627,12,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,12,0,0
+1796224387637,8,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224387640,9,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224387633,17,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,17,0,0
+1796224385574,58,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,58,2018,0
+1796224388151,14,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224388151,14,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224388154,12,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224388144,26,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224386094,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3640,3951,5,5,null,61,2016,0
+1796224388144,32,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796224386088,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,72,2016,0
+1796224388671,17,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,17,0,0
+1796224388676,13,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224388671,20,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224388671,21,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,21,0,0
+1796224388681,12,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224389194,14,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224389193,15,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224389193,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224389195,23,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224387135,66,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,65,2017,0
+1796224389193,28,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,28,0,0
+1796224387137,69,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,69,2015,0
+1796224389714,18,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224389713,19,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224389722,10,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224389720,12,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224389719,21,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224387650,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,72,2018,0
+1796224390237,6,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,6,0,0
+1796224390236,7,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,7,0,0
+1796224390236,12,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,12,0,0
+1796224388171,59,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,59,2018,0
+1796224390233,18,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,18,0,0
+1796224388176,62,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3640,3951,5,5,null,62,2013,0
+1796224390246,5,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,5,0,0
+1796224390756,12,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224390754,14,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224390756,12,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224390748,24,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,24,0,0
+1796224390748,24,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,24,0,0
+1796224391269,8,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224391273,7,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,7,0,0
+1796224391273,16,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224391277,14,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,14,0,0
+1796224389218,57,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3639,3951,5,5,null,57,2016,0
+1796224391276,17,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,17,0,0
+1796224389221,57,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3639,3951,5,5,null,57,2015,0
+1796224391781,25,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,25,0,0
+1796224391794,12,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224391792,14,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224391779,28,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,28,0,0
+1796224391795,39,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,39,0,0
+1796224389741,72,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,72,2021,0
+1796224392311,7,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,7,0,0
+1796224392311,7,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,7,0,0
+1796224392308,21,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,0
+1796224390248,71,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,71,2011,0
+1796224392308,24,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224390251,68,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,68,2013,0
+1796224392337,4,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,4,0,0
+1796224392819,17,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224392821,15,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,15,0,0
+1796224392837,7,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,7,0,0
+1796224392835,9,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224392844,8,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,8,0,0
+1796224393350,13,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224393350,13,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224393341,27,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,27,0,0
+1796224391291,65,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,65,2013,0
+1796224393358,13,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,13,0,0
+1796224393341,30,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,30,0,0
+1796224391293,64,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,64,2015,0
+1796224393867,19,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224393873,13,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224393875,11,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224393866,20,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224393874,22,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,22,0,0
+1796224391834,47,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3639,3951,5,5,null,47,2015,0
+1796224394389,14,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224394391,13,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224394401,11,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224394389,26,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224392330,68,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,68,2017,0
+1796224394390,28,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,28,0,0
+1796224392332,67,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3639,3951,5,5,null,67,2019,0
+1796224394908,20,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224394906,22,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,22,0,0
+1796224394913,15,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224394919,11,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224394916,14,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,14,0,0
+1796224395434,15,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224395436,15,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224395432,21,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,21,0,0
+1796224395434,24,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224393372,69,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,69,2017,0
+1796224395434,28,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,28,0,0
+1796224393369,76,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,75,2017,0
+1796224395962,13,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224395963,12,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224395954,22,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,22,0,0
+1796224395954,22,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,22,0,0
+1796224395954,27,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,27,0,0
+1796224393896,74,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3634,3951,5,5,null,74,2011,0
+1796224396476,9,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,9,0,0
+1796224396478,7,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,7,0,0
+1796224396482,5,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,5,0,0
+1796224396478,13,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,13,0,0
+1796224394418,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,61,2012,0
+1796224396478,15,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,510,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,15,0,0
+1796224394415,66,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3640,3951,5,5,null,66,2012,0
+1796224396992,14,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224396992,13,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224396994,11,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224396989,19,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224396990,18,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224397509,12,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224397507,14,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224397509,19,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224397508,24,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224395458,63,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,63,2011,0
+1796224397513,23,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224395462,62,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,62,2012,0
+1796224398026,19,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224398025,21,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,21,0,0
+1796224398033,13,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,13,0,0
+1796224398042,9,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224398030,23,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224395981,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3639,3951,5,5,null,61,2011,0
+1796224398554,11,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224398551,14,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224398554,11,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224398549,23,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224396491,69,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3639,3951,5,5,null,69,2012,0
+1796224398549,26,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224396493,70,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,70,2012,0
+1796224399067,17,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,17,0,0
+1796224399067,19,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224399070,16,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,16,0,0
+1796224399077,10,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224399075,11,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224399589,14,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224399588,15,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224399587,23,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,23,0,5
+1796224399588,25,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,25,0,0
+1796224397536,61,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,61,2016,0
+1796224399588,28,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,28,0,0
+1796224397532,74,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,74,2010,0
+1796224400107,18,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,18,0,0
+1796224400108,17,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,17,0,0
+1796224400116,10,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224400121,8,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224400112,20,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,20,0,0
+1796224398053,71,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3639,3951,5,5,null,71,2008,5
+1796224400631,11,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224400627,15,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224400637,10,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,10,0,0
+1796224400627,24,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,1
+1796224398575,66,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,66,2010,1
+1796224400628,26,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,26,0,0
+1796224398572,69,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3634,3951,5,5,null,69,2013,0
+1796224401148,12,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,12,0,0
+1796224401143,19,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224401151,11,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,11,0,0
+1796224401148,15,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,15,0,0
+1796224401158,8,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224401668,11,GET View event,200,OK,Thread Group: students 1-4,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,11,0,0
+1796224401665,14,GET View event,200,OK,Thread Group: students 1-2,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,14,0,0
+1796224401661,20,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224401666,21,POST Reserve ticket,201,Created,Thread Group: students 1-3,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,21,0,1
+1796224399616,55,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3634,3951,5,5,null,55,2017,1
+1796224401666,24,POST Reserve ticket,201,Created,Thread Group: students 1-5,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224399614,68,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3634,3951,5,5,null,68,2008,0
+1796224402182,19,GET Ticket availability,200,OK,Thread Group: students 1-2,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,0
+1796224402182,19,GET Ticket availability,200,OK,Thread Group: students 1-4,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,19,0,1
+1796224402193,9,GET List lottery events,200,OK,Thread Group: students 1-5,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0
+1796224402190,12,GET List lottery events,200,OK,Thread Group: students 1-3,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224402185,20,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,20,0,0
+1796224400132,62,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3639,3951,5,5,null,62,2011,0
+1796224402703,15,GET View event,200,OK,Thread Group: students 1-5,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224402703,15,GET View event,200,OK,Thread Group: students 1-3,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,15,0,0
+1796224402711,13,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,12,0,0
+1796224402703,24,POST Reserve ticket,201,Created,Thread Group: students 1-4,text,true,,509,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796224400654,62,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-4,,true,,3639,3951,5,5,null,62,2011,1
+1796224402707,23,POST Reserve ticket,201,Created,Thread Group: students 1-2,text,true,,504,1121,5,5,http://localhost:8080/api/ticket-inventory/reservations,23,0,0
+1796224400651,67,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-2,,true,,3634,3951,5,5,null,67,2012,0
+1796224403226,13,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,5,5,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,13,0,0
+1796224403220,20,GET Ticket availability,200,OK,Thread Group: students 1-3,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224403220,20,GET Ticket availability,200,OK,Thread Group: students 1-5,text,true,,363,969,5,5,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,20,0,0
+1796224401688,47,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-3,,true,,3130,2830,5,5,null,47,1505,0
+1796224401690,44,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-5,,true,,3130,2830,5,5,null,44,1506,0
+1796224403233,8,GET List lottery events,200,OK,Thread Group: students 1-2,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,8,0,0
+1796224403232,9,GET List lottery events,200,OK,Thread Group: students 1-4,text,true,,2206,912,5,5,http://localhost:8080/api/events/published,9,0,0

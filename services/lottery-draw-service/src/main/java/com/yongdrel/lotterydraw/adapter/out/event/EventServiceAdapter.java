@@ -33,7 +33,47 @@ public class EventServiceAdapter implements EventEligibilityPort {
             UUID eventId,
             String authenticatedUserId,
             String accessToken) {
+        JsonNode event = getOwnedEvent(eventId, authenticatedUserId, accessToken);
 
+        if (event.path("status").isMissingNode() || event.path("endDate").isMissingNode()) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "Event Service returned incomplete event data"
+            );
+        }
+
+        if (!"COMPLETED".equals(event.path("status").asText())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Event must be COMPLETED before drawing"
+            );
+        }
+
+        LocalDateTime endDate;
+        try {
+            endDate = LocalDateTime.parse(event.path("endDate").asText());
+        } catch (RuntimeException exception) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_GATEWAY,
+                    "Event Service returned an invalid end date",
+                    exception
+            );
+        }
+
+        if (endDate.isAfter(LocalDateTime.now(eventZone))) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Event has not ended yet"
+            );
+        }
+    }
+
+    @Override
+    public void verifyEventOwner(UUID eventId, String authenticatedUserId, String accessToken) {
+        getOwnedEvent(eventId, authenticatedUserId, accessToken);
+    }
+
+    private JsonNode getOwnedEvent(UUID eventId, String authenticatedUserId, String accessToken) {
         if (accessToken == null || accessToken.isBlank()) {
             throw new ResponseStatusException(
                     HttpStatus.UNAUTHORIZED,
@@ -81,10 +121,8 @@ public class EventServiceAdapter implements EventEligibilityPort {
             );
         }
 
-        if (event == null || !eventId.toString().equals(event.path("id").asText()) ||
-                event.path("status").isMissingNode() ||
-                event.path("createdBy").isMissingNode() ||
-                event.path("endDate").isMissingNode()) {
+        if (event == null || !eventId.toString().equals(event.path("id").asText())
+                || event.path("createdBy").isMissingNode()) {
 
             throw new ResponseStatusException(
                     HttpStatus.BAD_GATEWAY,
@@ -100,33 +138,6 @@ public class EventServiceAdapter implements EventEligibilityPort {
                     "Only the event owner can execute its draw"
             );
         }
-
-        if (!"COMPLETED".equals(event.path("status").asText())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Event must be COMPLETED before drawing"
-            );
-        }
-
-        LocalDateTime endDate;
-
-        try {
-            endDate = LocalDateTime.parse(
-                    event.path("endDate").asText()
-            );
-        } catch (RuntimeException exception) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_GATEWAY,
-                    "Event Service returned an invalid end date",
-                    exception
-            );
-        }
-
-        if (endDate.isAfter(LocalDateTime.now(eventZone))) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Event has not ended yet"
-            );
-        }
+        return event;
     }
 }

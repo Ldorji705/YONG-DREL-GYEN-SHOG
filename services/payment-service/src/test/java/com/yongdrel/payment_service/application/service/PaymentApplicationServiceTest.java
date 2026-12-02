@@ -19,6 +19,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -65,7 +66,7 @@ class PaymentApplicationServiceTest {
     @Test
     void shouldInitiatePaymentSuccessfully() {
 
-        when(paymentRepository.findByOrderId(orderId))
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId))
                 .thenReturn(Optional.empty());
 
         when(orderServicePort.getOrder(orderId))
@@ -95,7 +96,7 @@ class PaymentApplicationServiceTest {
                 new BigDecimal("200.00"), "BTN"
         );
 
-        when(paymentRepository.findByOrderId(orderId))
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId))
                 .thenReturn(Optional.of(existing));
 
         PaymentResponse response =
@@ -110,6 +111,70 @@ class PaymentApplicationServiceTest {
     }
 
     @Test
+    void shouldCreateNextAttemptAfterRejectionWhenTrustedOrderStillAwaitsPayment() {
+        PaymentEntity rejected = new PaymentEntity(orderId, eventId, userId,
+                validOrder.tenantId(), 2, new BigDecimal("200.00"), "BTN");
+        rejected.markPendingVerification(UUID.randomUUID());
+        rejected.markRejected(UUID.randomUUID(), "Proof unclear");
+
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId))
+                .thenReturn(Optional.of(rejected));
+        when(orderServicePort.getOrder(orderId)).thenReturn(validOrder);
+        when(paymentRepository.findMaxAttemptNumberByOrderId(orderId)).thenReturn(1);
+        when(paymentRepository.saveAndFlush(any(PaymentEntity.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        PaymentResponse response = paymentService.initiatePayment(orderId, userId);
+
+        assertEquals(PaymentStatus.PENDING, response.status());
+        assertNull(response.rejectionReason());
+        var saved = org.mockito.ArgumentCaptor.forClass(PaymentEntity.class);
+        verify(paymentRepository).saveAndFlush(saved.capture());
+        assertEquals(2, saved.getValue().getAttemptNumber());
+        verify(orderServicePort).getOrder(orderId);
+    }
+
+    @Test
+    void shouldNotRetryTerminalAttemptWhenTrustedOrderNoLongerAwaitsPayment() {
+        PaymentEntity rejected = new PaymentEntity(orderId, eventId, userId,
+                validOrder.tenantId(), 2, new BigDecimal("200.00"), "BTN");
+        rejected.markPendingVerification(UUID.randomUUID());
+        rejected.markRejected(UUID.randomUUID(), "Proof unclear");
+        TrustedOrder completed = new TrustedOrder(orderId, eventId, userId, 2,
+                new BigDecimal("200.00"), "BTN", "COMPLETED", validOrder.tenantId());
+
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId))
+                .thenReturn(Optional.of(rejected));
+        when(orderServicePort.getOrder(orderId)).thenReturn(completed);
+
+        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
+                () -> paymentService.initiatePayment(orderId, userId));
+
+        assertEquals(HttpStatus.CONFLICT, exception.getStatusCode());
+        verify(paymentRepository, never()).saveAndFlush(any(PaymentEntity.class));
+    }
+
+    @Test
+    void shouldReturnHistoryOnlyForAuthenticatedBuyerInAttemptOrder() {
+        PaymentEntity first = new PaymentEntity(orderId, eventId, userId,
+                validOrder.tenantId(), 2, new BigDecimal("200.00"), "BTN", 1);
+        first.markPendingVerification(UUID.randomUUID());
+        first.markRejected(UUID.randomUUID(), "Proof unclear");
+        PaymentEntity second = new PaymentEntity(orderId, eventId, userId,
+                validOrder.tenantId(), 2, new BigDecimal("200.00"), "BTN", 2);
+        when(paymentRepository.findAllByOrderIdAndUserIdOrderByAttemptNumberAsc(orderId, userId))
+                .thenReturn(List.of(first, second));
+
+        List<PaymentResponse> history = paymentService.getPaymentHistoryByOrder(orderId, userId);
+
+        assertEquals(List.of(first.getId(), second.getId()),
+                history.stream().map(PaymentResponse::id).toList());
+        assertEquals("Proof unclear", history.get(0).rejectionReason());
+        assertNull(history.get(1).rejectionReason());
+        verify(paymentRepository).findAllByOrderIdAndUserIdOrderByAttemptNumberAsc(orderId, userId);
+    }
+
+    @Test
     void shouldRejectPaymentForAnotherUser() {
 
         TrustedOrder anotherUsersOrder = new TrustedOrder(
@@ -118,7 +183,7 @@ class PaymentApplicationServiceTest {
                 "PENDING_PAYMENT", UUID.randomUUID()
         );
 
-        when(paymentRepository.findByOrderId(orderId))
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId))
                 .thenReturn(Optional.empty());
 
         when(orderServicePort.getOrder(orderId))
@@ -145,7 +210,7 @@ class PaymentApplicationServiceTest {
                 "COMPLETED", UUID.randomUUID()
         );
 
-        when(paymentRepository.findByOrderId(orderId))
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId))
                 .thenReturn(Optional.empty());
 
         when(orderServicePort.getOrder(orderId))
@@ -172,7 +237,7 @@ class PaymentApplicationServiceTest {
                 "PENDING_PAYMENT", UUID.randomUUID()
         );
 
-        when(paymentRepository.findByOrderId(orderId))
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId))
                 .thenReturn(Optional.empty());
 
         when(orderServicePort.getOrder(orderId))
@@ -199,7 +264,7 @@ class PaymentApplicationServiceTest {
                 "PENDING_PAYMENT", UUID.randomUUID()
         );
 
-        when(paymentRepository.findByOrderId(orderId))
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(orderId))
                 .thenReturn(Optional.empty());
 
         when(orderServicePort.getOrder(orderId))

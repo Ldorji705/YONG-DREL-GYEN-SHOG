@@ -12,7 +12,10 @@ public record TicketResponse(
         UUID orderId,
         UUID userId,
         String status,
-        Instant issuedAt
+        Instant issuedAt,
+        UUID drawId,
+        Instant drawDate,
+        String drawStatus
 ) {
     public static TicketResponse from(TicketEntity ticket) {
         return new TicketResponse(
@@ -22,7 +25,10 @@ public record TicketResponse(
                 ticket.getOrderId(),
                 ticket.getUserId(),
                 ticket.getStatus().name(),
-                ticket.getIssuedAt()
+                ticket.getIssuedAt(),
+                ticket.getDrawId(),
+                ticket.getDrawDate(),
+                ticket.getDrawStatus()
         );
     }
 }

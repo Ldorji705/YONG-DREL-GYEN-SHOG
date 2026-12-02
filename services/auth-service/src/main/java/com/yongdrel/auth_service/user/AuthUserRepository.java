@@ -12,4 +12,6 @@ public interface AuthUserRepository
     Optional<AuthUser> findByEmail(String email);
 
     boolean existsByEmail(String email);
+
+    boolean existsByRole(UserRole role);
 }

@@ -188,6 +188,20 @@ public class TicketInventoryApplicationService {
         releaseIfReserved(reservation);
     }
 
+    /** Keeps the tickets held while the organizer reviews submitted payment proof. Idempotent. */
+    @Transactional
+    public void holdForReview(UUID id, UUID tenantId) {
+        ReservationEntity reservation = lockReservation(id);
+        requireTenant(reservation, tenantId);
+        if (reservation.getStatus() == ReservationStatus.CONFIRMED) {
+            return;
+        }
+        if (reservation.getStatus() != ReservationStatus.RESERVED || expireIfDue(reservation)) {
+            throw new ResponseStatusException(HttpStatus.GONE, "Reservation expired");
+        }
+        reservation.holdForReview();
+    }
+
     @Transactional
     public void releaseForBuyer(UUID id, UUID buyerId) {
         ReservationEntity reservation = lockReservation(id);
@@ -237,12 +251,12 @@ public class TicketInventoryApplicationService {
 
     @Transactional(readOnly = true)
     public List<ReservationEntity> expired(Instant before) {
-        return reservations.findTop100ByStatusAndExpiresAtLessThanEqualOrderByExpiresAtAsc(
+        return reservations.findTop100ByStatusAndReviewHoldFalseAndExpiresAtLessThanEqualOrderByExpiresAtAsc(
                 ReservationStatus.RESERVED, before);
     }
 
     private boolean expireIfDue(ReservationEntity reservation) {
-        if (!deadlineReached(reservation.getExpiresAt(), Instant.now())) {
+        if (reservation.isReviewHold() || !deadlineReached(reservation.getExpiresAt(), Instant.now())) {
             return false;
         }
         returnCapacity(reservation);

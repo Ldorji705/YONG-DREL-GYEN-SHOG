@@ -23,6 +23,7 @@ public class ReservationEntity {
     @Column(nullable=false) private Instant expiresAt;
     @Column(nullable=false) private Instant createdAt;
     @Column private UUID paymentId;
+    @Column(name="review_hold", nullable=false) private boolean reviewHold;
     protected ReservationEntity() {}
     public ReservationEntity(UUID tenantId, UUID eventId, UUID userId, int quantity, String key, Instant expiresAt) {
         this(tenantId, eventId, userId, quantity, key, expiresAt, null, null, null);
@@ -41,5 +42,8 @@ public class ReservationEntity {
     public UUID getUserId(){return userId;} public int getQuantity(){return quantity;} public String getIdempotencyKey(){return idempotencyKey;}
     public ReservationStatus getStatus(){return status;} public Instant getExpiresAt(){return expiresAt;} public UUID getPaymentId(){return paymentId;}
     public void confirm(UUID payment){paymentId=payment; status=ReservationStatus.CONFIRMED;}
+    public boolean isReviewHold(){return reviewHold;}
+    /** Payment proof is under organizer review: the hold no longer expires until confirmed or released. */
+    public void holdForReview(){reviewHold=true;}
     public void release(){status=ReservationStatus.RELEASED;} public void expire(){status=ReservationStatus.EXPIRED;}
 }

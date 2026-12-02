@@ -11,9 +11,10 @@ import com.yongdrel.ticket_issuance_service.domain.model.TicketStatus;
 @Table(
     name = "tickets",
     uniqueConstraints = {
+        // Numbers are sequential per event (YG-001 exists once in each event).
         @UniqueConstraint(
-            name = "uk_ticket_number",
-            columnNames = "ticket_number"
+            name = "uk_event_ticket_number",
+            columnNames = {"event_id", "ticket_number"}
         ),
         @UniqueConstraint(
             name = "uk_order_ticket_index",
@@ -26,7 +27,7 @@ public class TicketEntity {
     @Id
     private UUID id;
 
-    @Column(name = "ticket_number", nullable = false, unique = true)
+    @Column(name = "ticket_number", nullable = false)
     private String ticketNumber;
 
     @Column(name = "event_id", nullable = false)
@@ -47,6 +48,15 @@ public class TicketEntity {
 
     @Column(name = "issued_at", nullable = false)
     private Instant issuedAt;
+
+    @Column(name = "draw_id")
+    private UUID drawId;
+
+    @Column(name = "draw_date")
+    private Instant drawDate;
+
+    @Column(name = "draw_status", length = 32)
+    private String drawStatus;
 
     public TicketEntity() {
     }
@@ -114,4 +124,11 @@ public class TicketEntity {
     public void setIssuedAt(Instant issuedAt) {
         this.issuedAt = issuedAt;
     }
+
+    public UUID getDrawId() { return drawId; }
+    public void setDrawId(UUID drawId) { this.drawId = drawId; }
+    public Instant getDrawDate() { return drawDate; }
+    public void setDrawDate(Instant drawDate) { this.drawDate = drawDate; }
+    public String getDrawStatus() { return drawStatus; }
+    public void setDrawStatus(String drawStatus) { this.drawStatus = drawStatus; }
 }

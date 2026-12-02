@@ -27,6 +27,14 @@ public class DrawResultsService {
 
     @Transactional
     public void record(UUID drawId, UUID eventId, List<Result> results) {
+        record(drawId, eventId, null, results);
+    }
+
+    @Transactional
+    public void record(UUID drawId, UUID eventId, java.time.Instant revealAt, List<Result> results) {
+        // The verified time doubles as the public reveal time: results and claims open from then on.
+        java.time.LocalDateTime verifiedAt = java.time.LocalDateTime.ofInstant(
+                revealAt == null ? java.time.Instant.now() : revealAt, java.time.ZoneOffset.UTC);
         var tickets = new HashSet<UUID>();
         var tiers = new HashSet<Integer>();
         for (Result result : results) {
@@ -36,15 +44,17 @@ public class DrawResultsService {
             }
         }
 
+        // A winner chosen by the sealed, replayable draw is verified when it is recorded:
+        // the draw evidence is the verification, so no separate admin step is needed to claim.
         for (Result result : results.stream().sorted(Comparator.comparingInt(Result::prizeTier)).toList()) {
             jdbc.update("""
-                    INSERT INTO winners (id, draw_id, event_id, ticket_id, user_id, prize_id, prize_tier)
+                    INSERT INTO winners (id, draw_id, event_id, ticket_id, user_id, prize_id, prize_tier, verified_at)
                     VALUES (UNHEX(REPLACE(?, '-', '')), ?, UNHEX(REPLACE(?, '-', '')), ?, ?,
-                            UNHEX(REPLACE(?, '-', '')), ?)
+                            UNHEX(REPLACE(?, '-', '')), ?, ?)
                     ON DUPLICATE KEY UPDATE id = id
                     """, UUID.randomUUID().toString(), drawId.toString(), eventId.toString(),
                     result.ticketId().toString(), result.userId().toString(), result.prizeId().toString(),
-                    result.prizeTier());
+                    result.prizeTier(), verifiedAt);
             var stored = winners.findForDrawResult(drawId.toString(), result.ticketId().toString())
                     .orElseThrow(DrawResultsService::conflict);
             if (!eventId.equals(stored.getEventId()) || !result.userId().toString().equals(stored.getUserId())

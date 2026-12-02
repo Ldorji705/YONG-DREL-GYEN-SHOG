@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -16,6 +17,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import java.util.List;
 
 @Configuration
+@EnableWebSecurity
 public class SecurityConfig {
 
     @Bean
@@ -44,8 +46,25 @@ public class SecurityConfig {
                 ).hasRole("ORGANIZER")
 
                 .requestMatchers(
+                    org.springframework.http.HttpMethod.POST,
+                    "/api/draws/schedules"
+                ).hasRole("ORGANIZER")
+
+                .requestMatchers(
                     org.springframework.http.HttpMethod.GET,
-                    "/api/draws/*/verification-evidence"
+                    "/api/draws/me"
+                ).hasRole("USER")
+
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.GET,
+                    "/api/draws/organizer/me",
+                    "/api/draws/organizer/winners"
+                ).hasRole("ORGANIZER")
+
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.GET,
+                    "/api/draws/*/verification-evidence",
+                    "/api/draws/*/reveal"
                 ).permitAll()
 
                 .requestMatchers(

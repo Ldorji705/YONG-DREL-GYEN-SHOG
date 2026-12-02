@@ -14,14 +14,18 @@ import java.util.UUID;
 @Component
 public class NotificationTemplateRenderer {
     private final RestClient client;
+    private final String apiKey;
 
     public NotificationTemplateRenderer(
             RestClient.Builder builder,
-            @Value("${app.services.email-template-url}") String functionUrl) {
-        if (functionUrl == null || functionUrl.isBlank()) {
-            throw new IllegalStateException("Email template function URL is required");
+            @Value("${app.services.email-template-url}") String functionUrl,
+            @Value("${app.internal.email-template-api-key:}") String apiKey) {
+        if (functionUrl == null || functionUrl.isBlank()
+                || apiKey == null || apiKey.isBlank()) {
+            throw new IllegalStateException("Email template URL and internal API key are required");
         }
         client = builder.baseUrl(functionUrl).build();
+        this.apiKey = apiKey;
     }
 
     public RenderedEmail render(
@@ -33,8 +37,13 @@ public class NotificationTemplateRenderer {
         }
         try {
             EmailTemplateResponse response = client.post()
+                    .uri("/internal/functions/email-template/render")
+                    .header("X-Internal-API-Key", apiKey)
                     .body(new EmailTemplateRequest(
-                            template.name(), recipientId.toString(), "en", variables))
+                            template.name(),
+                            variables.getOrDefault("recipientName", recipientId.toString()),
+                            "en",
+                            variables))
                     .retrieve()
                     .body(EmailTemplateResponse.class);
             if (response == null) {

@@ -7,6 +7,8 @@ import com.yongdrel.order_service.adapter.out.persistence.OrderRepository;
 import com.yongdrel.order_service.adapter.out.persistence.OutboxEventEntity;
 import com.yongdrel.order_service.adapter.out.persistence.OutboxRepository;
 import com.yongdrel.order_service.application.port.InventoryPaymentPort;
+import com.yongdrel.order_service.application.port.EventCatalogPort;
+import com.yongdrel.order_service.application.port.EventCatalogPort.EventDetails;
 import com.yongdrel.order_service.application.port.PaymentTrustPort;
 import com.yongdrel.order_service.application.port.TicketInventoryPort;
 import com.yongdrel.order_service.application.port.TicketInventoryPort.Reservation;
@@ -34,17 +36,20 @@ public class OrderApplicationService {
     private final TicketInventoryPort inventory;
     private final PaymentTrustPort payments;
     private final InventoryPaymentPort inventoryPayment;
+    private final EventCatalogPort eventCatalog;
     private final PaymentReviewIntentClient paymentReviewIntent;
     private final TransactionTemplate writeTransaction;
 
     public OrderApplicationService(OrderRepository orders, OutboxRepository outbox, TicketInventoryPort inventory,
             PaymentTrustPort payments, InventoryPaymentPort inventoryPayment,
-            PaymentReviewIntentClient paymentReviewIntent, PlatformTransactionManager transactionManager) {
+            PaymentReviewIntentClient paymentReviewIntent, EventCatalogPort eventCatalog,
+            PlatformTransactionManager transactionManager) {
         this.orders = orders;
         this.outbox = outbox;
         this.inventory = inventory;
         this.payments = payments;
         this.inventoryPayment = inventoryPayment;
+        this.eventCatalog = eventCatalog;
         this.paymentReviewIntent = paymentReviewIntent;
         writeTransaction = new TransactionTemplate(transactionManager);
         writeTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
@@ -61,13 +66,19 @@ public class OrderApplicationService {
 
         Reservation reservation = inventory.reservationForBuyer(reservationId, buyerId);
         validateReservation(reservation, reservationId, buyerId);
+        EventDetails event = eventCatalog.event(reservation.eventId());
+        if (event == null || !reservation.eventId().equals(event.eventId())
+                || !reservation.tenantId().equals(event.tenantId())
+                || event.title() == null || event.title().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Trusted event details unavailable");
+        }
 
         try {
             return writeTransaction.execute(transaction -> {
                 requireUnexpired(reservation);
                 OrderEntity created = orders.saveAndFlush(new OrderEntity(buyerId, reservation.tenantId(),
                         reservation.eventId(), reservationId, reservation.quantity(),
-                        reservation.amount(), reservation.currency()));
+                        reservation.amount(), reservation.currency(), event.title(), reservation.expiresAt()));
                 requireUnexpired(reservation);
                 event(created, "ORDER_CREATED");
                 return created;
@@ -154,6 +165,8 @@ public class OrderApplicationService {
         requireReviewEligible(order);
 
         paymentReviewIntent.requireCommittedIntent(id, paymentId, proofId, buyerId, tenantId);
+        // Keep the tickets held until the organizer approves or rejects; idempotent on retries.
+        inventoryPayment.holdForReview(order.getReservationId(), tenantId);
 
         writeTransaction.executeWithoutResult(transaction -> {
             OrderEntity locked = requireTenant(requireBuyer(lockOrder(id), buyerId), tenantId);
@@ -246,9 +259,18 @@ public class OrderApplicationService {
     }
 
     @Transactional(readOnly = true)
+    public TenantSummary tenantSummary(UUID tenantId) {
+        long confirmedTicketCount = orders.sumQuantityByTenantIdAndStatus(tenantId, OrderStatus.CONFIRMED);
+        long paymentProofsAwaitingReview =
+                orders.countByTenantIdAndStatus(tenantId, OrderStatus.AWAITING_VERIFICATION);
+        return new TenantSummary(confirmedTicketCount, paymentProofsAwaitingReview);
+    }
+
+    @Transactional(readOnly = true)
     public List<OrderEntity> expired(Instant before) {
         return orders.findTop100ByStatusInAndCreatedAtBeforeOrderByCreatedAtAsc(
-                List.of(OrderStatus.AWAITING_PAYMENT, OrderStatus.AWAITING_VERIFICATION), before.minusSeconds(900));
+                // Orders under organizer review never time out; they end by approval or rejection.
+                List.of(OrderStatus.AWAITING_PAYMENT), before.minusSeconds(900));
     }
 
     @Transactional(readOnly = true)
@@ -302,4 +324,6 @@ public class OrderApplicationService {
         outbox.save(new OutboxEventEntity(order.getId(), type,
                 "{\"orderId\":\"" + order.getId() + "\",\"status\":\"" + order.getStatus() + "\"}"));
     }
+
+    public record TenantSummary(long confirmedTicketCount, long paymentProofsAwaitingReview) {}
 }

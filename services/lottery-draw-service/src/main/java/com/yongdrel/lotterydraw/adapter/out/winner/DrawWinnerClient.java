@@ -58,7 +58,7 @@ public class DrawWinnerClient {
     }
 
     public void publish(DrawEntity draw) {
-        var request = new DrawResults(draw.getId(), draw.getEventId(), draw.getWinners().stream()
+        var request = new DrawResults(draw.getId(), draw.getEventId(), draw.getRevealAt(), draw.getWinners().stream()
                 .map(w -> new Winner(w.getTicketId(), w.getUserId(), w.getPrizeId(), w.getSelectionOrder())).toList());
         try {
             var response = winners.post().uri("/internal/winners/draw-results")
@@ -76,6 +76,6 @@ public class DrawWinnerClient {
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     private record Prize(UUID id, String createdBy, String status, int quantity) {}
-    private record DrawResults(UUID drawId, UUID eventId, List<Winner> winners) {}
+    private record DrawResults(UUID drawId, UUID eventId, java.time.Instant revealAt, List<Winner> winners) {}
     private record Winner(UUID ticketId, UUID userId, UUID prizeId, int prizeTier) {}
 }

@@ -32,8 +32,8 @@ public class PrizeController {
     }
 
     @GetMapping
-    public List<PrizeEntity> list() {
-        return service.findAll();
+    public List<PrizeEntity> list(@AuthenticationPrincipal Jwt jwt) {
+        return service.findByCreator(jwt.getSubject());
     }
 
     @GetMapping("/{id}")

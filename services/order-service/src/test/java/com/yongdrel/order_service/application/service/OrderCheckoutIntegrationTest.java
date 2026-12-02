@@ -10,6 +10,8 @@ import com.yongdrel.order_service.adapter.out.persistence.OrderEntity;
 import com.yongdrel.order_service.adapter.out.persistence.OrderRepository;
 import com.yongdrel.order_service.adapter.out.persistence.OutboxRepository;
 import com.yongdrel.order_service.adapter.out.tenant.TenantOwnershipClient;
+import com.yongdrel.order_service.application.port.EventCatalogPort;
+import com.yongdrel.order_service.application.port.EventCatalogPort.EventDetails;
 import com.yongdrel.order_service.application.port.InventoryPaymentPort;
 import com.yongdrel.order_service.application.port.TicketInventoryPort;
 import com.yongdrel.order_service.domain.model.OrderStatus;
@@ -76,6 +78,7 @@ class OrderCheckoutIntegrationTest {
     @Autowired WebApplicationContext context;
     @Autowired FilterChainProxy security;
     @MockitoBean TicketInventoryPort inventory;
+    @MockitoBean EventCatalogPort eventCatalog;
     @MockitoBean TenantOwnershipClient tenantOwnership;
     @MockitoBean PaymentReviewIntentClient paymentReviews;
     @MockitoBean InventoryPaymentPort inventoryPayment;
@@ -106,7 +109,9 @@ class OrderCheckoutIntegrationTest {
 
     @Test
     void signedBuyerWithoutTenantCreatesOrderAndPaymentReceivesTrustedPricing() throws Exception {
-        when(inventory.reservationForBuyer(reservation, buyer)).thenReturn(trustedReservation());
+        Reservation trustedReservation = trustedReservation();
+        when(inventory.reservationForBuyer(reservation, buyer)).thenReturn(trustedReservation);
+        when(eventCatalog.event(event)).thenReturn(new EventDetails(event, tenant, "Trusted event title"));
         var mvc = MockMvcBuilders.webAppContextSetup(context).addFilters(security).build();
         String buyerToken = token(buyer, "USER");
         long before = outbox.count();
@@ -115,16 +120,23 @@ class OrderCheckoutIntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"reservationId\":\"" + reservation + "\"}"))
                 .andExpect(status().isCreated()).andExpect(jsonPath("$.tenantId").value(tenant.toString()))
-                .andExpect(jsonPath("$.status").value("AWAITING_PAYMENT"));
+                .andExpect(jsonPath("$.status").value("AWAITING_PAYMENT"))
+                .andExpect(jsonPath("$.quantity").value(2)).andExpect(jsonPath("$.totalAmount").value(25.75))
+                .andExpect(jsonPath("$.currency").value("BTN"))
+                .andExpect(jsonPath("$.eventTitle").value("Trusted event title"))
+                .andExpect(jsonPath("$.expiresAt").isNotEmpty());
         var order = orders.findByReservationId(reservation).orElseThrow();
         assertEquals(event, order.getEventId());
         assertEquals(2, order.getQuantity());
         assertEquals(new BigDecimal("25.75"), order.getAmount());
+        assertEquals("Trusted event title", order.getEventTitle());
+        assertEquals(trustedReservation.expiresAt(), order.getExpiresAt());
         assertEquals(before + 1, outbox.count());
 
         mvc.perform(get("/api/orders/me").header("Authorization", "Bearer " + buyerToken))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].id").value(order.getId().toString()));
-        mvc.perform(get("/api/orders/me").header("Authorization", "Bearer " + token(UUID.randomUUID(), "USER")))
+        mvc.perform(get("/api/orders/me").param("userId", buyer.toString())
+                        .header("Authorization", "Bearer " + token(UUID.randomUUID(), "USER")))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
 
         mvc.perform(get("/internal/orders/{id}/payment-details", order.getId())
@@ -159,21 +171,43 @@ class OrderCheckoutIntegrationTest {
                         .header("Authorization", "Bearer " + buyerToken))
                 .andExpect(status().isForbidden());
         verifyNoInteractions(tenantOwnership);
+
+        order.submitProof("proof-reference");
+        order.confirm();
+        orders.saveAndFlush(order);
+        var awaitingReview = new OrderEntity(UUID.randomUUID(), tenant, event, UUID.randomUUID(),
+                3, new BigDecimal("12.00"), "BTN");
+        awaitingReview.beginPaymentReview(UUID.randomUUID(), UUID.randomUUID());
+        orders.saveAndFlush(awaitingReview);
+
         UUID organizer = UUID.randomUUID();
         String organizerToken = token(organizer, "ORGANIZER");
         mvc.perform(get("/api/orders/tenant").param("tenantId", tenant.toString())
                         .header("Authorization", "Bearer " + organizerToken))
                 .andExpect(status().isOk()).andExpect(jsonPath("$[0].id").value(order.getId().toString()));
         verify(tenantOwnership).requireOwnership(tenant, organizer, organizerToken);
+        mvc.perform(get("/api/orders/tenant/summary").param("tenantId", tenant.toString())
+                        .header("Authorization", "Bearer " + organizerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.confirmedTicketCount").value(2))
+                .andExpect(jsonPath("$.paymentProofsAwaitingReview").value(1));
+        mvc.perform(get("/api/orders/tenant/summary").param("tenantId", tenant.toString())
+                        .header("Authorization", "Bearer " + buyerToken))
+                .andExpect(status().isForbidden());
+
         doThrow(new ResponseStatusException(HttpStatus.FORBIDDEN))
                 .when(tenantOwnership).requireOwnership(tenant, organizer, organizerToken);
         mvc.perform(get("/api/orders/tenant").param("tenantId", tenant.toString())
+                        .header("Authorization", "Bearer " + organizerToken))
+                .andExpect(status().isForbidden());
+        mvc.perform(get("/api/orders/tenant/summary").param("tenantId", tenant.toString())
                         .header("Authorization", "Bearer " + organizerToken))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     void concurrentCreatesShareOneOrderAndOneOutboxEntry() throws Exception {
+        when(eventCatalog.event(event)).thenReturn(new EventDetails(event, tenant, "Trusted event title"));
         var bothLookedUp = new CyclicBarrier(2);
         when(inventory.reservationForBuyer(reservation, buyer)).thenAnswer(invocation -> {
             bothLookedUp.await(8, TimeUnit.SECONDS);
@@ -242,7 +276,8 @@ class OrderCheckoutIntegrationTest {
                         .header("X-Internal-API-Key", "isolated-payment-order-client"))
                 .andExpect(status().isForbidden());
         assertEquals(before + 1, outbox.count());
-        verifyNoInteractions(inventoryPayment);
+        verify(inventoryPayment, times(1)).holdForReview(reservation, tenant);
+        verifyNoMoreInteractions(inventoryPayment);
     }
 
     @Test
@@ -291,7 +326,8 @@ class OrderCheckoutIntegrationTest {
         }
         assertEquals(OrderStatus.AWAITING_VERIFICATION, orders.findById(order.getId()).orElseThrow().getStatus());
         assertEquals(before + 1, outbox.count());
-        verifyNoInteractions(inventoryPayment);
+        verify(inventoryPayment, atLeastOnce()).holdForReview(reservation, tenant);
+        verifyNoMoreInteractions(inventoryPayment);
     }
 
     private static String reviewBody(UUID payment, UUID proof, UUID buyer, UUID tenant) {

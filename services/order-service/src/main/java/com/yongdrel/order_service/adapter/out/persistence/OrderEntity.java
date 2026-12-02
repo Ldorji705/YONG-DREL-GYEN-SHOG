@@ -10,15 +10,19 @@ public class OrderEntity {
  @Enumerated(EnumType.STRING) @Column(nullable=false) private OrderStatus status;
  @Column(nullable=false) private Instant createdAt; @Column(nullable=false) private Instant updatedAt;
  @Column private String paymentProofReference;
+ @Column(name="event_title", length=150) private String eventTitle;
+ @Column(name="expires_at") private Instant expiresAt;
  @Column(name = "review_payment_id") private UUID reviewPaymentId;
  @Column(name = "review_proof_id") private UUID reviewProofId;
  protected OrderEntity(){}
  public OrderEntity(UUID userId,UUID tenantId,UUID eventId,UUID reservationId){this(userId,tenantId,eventId,reservationId,0,null,null);}
  public OrderEntity(UUID userId,UUID tenantId,UUID eventId,UUID reservationId,java.math.BigDecimal amount,String currency){this(userId,tenantId,eventId,reservationId,0,amount,currency);}
  public OrderEntity(UUID userId,UUID tenantId,UUID eventId,UUID reservationId,int quantity,java.math.BigDecimal amount,String currency){id=UUID.randomUUID();this.userId=userId;this.tenantId=tenantId;this.eventId=eventId;this.reservationId=reservationId;this.quantity=quantity;this.amount=amount;this.currency=currency;status=OrderStatus.AWAITING_PAYMENT;createdAt=Instant.now();updatedAt=createdAt;}
+ public OrderEntity(UUID userId,UUID tenantId,UUID eventId,UUID reservationId,int quantity,java.math.BigDecimal amount,String currency,String eventTitle,Instant expiresAt){this(userId,tenantId,eventId,reservationId,quantity,amount,currency);this.eventTitle=eventTitle;this.expiresAt=expiresAt;}
  public UUID getId(){return id;} public UUID getUserId(){return userId;} public UUID getTenantId(){return tenantId;} public UUID getEventId(){return eventId;} public UUID getReservationId(){return reservationId;} public OrderStatus getStatus(){return status;} public String getPaymentProofReference(){return paymentProofReference;} public Instant getCreatedAt(){return createdAt;}
  public java.math.BigDecimal getAmount(){return amount;} public String getCurrency(){return currency;}
  public int getQuantity(){return quantity;}
+ public String getEventTitle(){return eventTitle;} public Instant getExpiresAt(){return expiresAt;}
  public void submitProof(String reference){transition(OrderStatus.AWAITING_VERIFICATION);paymentProofReference=reference;}
  public UUID getReviewPaymentId(){return reviewPaymentId;}
  public UUID getReviewProofId(){return reviewProofId;}

@@ -2,6 +2,7 @@ package com.yongdrel.lotterydraw.adapter.out.ticket;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.yongdrel.lotterydraw.application.port.EligibleTicketPort;
+import com.yongdrel.lotterydraw.application.port.EligibleTicketPort.DrawMetadata;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -70,6 +71,56 @@ public class TicketServiceAdapter implements EligibleTicketPort {
         }
     }
 
+    @Override
+    public List<UUID> getUserEventIds(UUID userId) {
+        requireTicketKey();
+        try {
+            UUID[] eventIds = tickets.get()
+                    .uri(uri -> uri.path("/internal/tickets/user-events")
+                            .queryParam("userId", userId).build())
+                    .header("X-Internal-API-Key", ticketKey).retrieve().body(UUID[].class);
+            return eventIds == null ? List.of() : List.of(eventIds);
+        } catch (RestClientException ex) {
+            throw unavailable("Ticket Service request failed");
+        }
+    }
+
+    @Override
+    public Map<UUID, String> getTicketNumbers(Collection<UUID> ticketIds) {
+        if (ticketIds.isEmpty() || ticketKey.isBlank()) return Map.of();
+        try {
+            TicketNumber[] numbers = tickets.get()
+                    .uri(uri -> uri.path("/internal/tickets/numbers").queryParam("ids", ticketIds.toArray()).build())
+                    .header("X-Internal-API-Key", ticketKey).retrieve().body(TicketNumber[].class);
+            Map<UUID, String> result = new HashMap<>();
+            if (numbers != null) {
+                for (TicketNumber number : numbers) {
+                    if (number != null && number.ticketId() != null && number.ticketNumber() != null) {
+                        result.put(number.ticketId(), number.ticketNumber());
+                    }
+                }
+            }
+            return result;
+        } catch (RestClientException ex) {
+            return Map.of();
+        }
+    }
+
+    @Override
+    public void updateDrawMetadata(DrawMetadata metadata) {
+        requireTicketKey();
+        try {
+            tickets.put().uri("/internal/tickets/draw-metadata")
+                    .header("X-Internal-API-Key", ticketKey).body(metadata).retrieve().toBodilessEntity();
+        } catch (RestClientException ex) {
+            throw unavailable("Ticket Service could not update draw metadata");
+        }
+    }
+
+    private void requireTicketKey() {
+        if (ticketKey.isBlank()) throw unavailable("Ticket credential is unavailable");
+    }
+
     private Optional<OrderDetails> findOrder(UUID id) {
         try {
             OrderDetails result = orders.get().uri("/internal/orders/{id}/payment-details", id)
@@ -89,6 +140,8 @@ public class TicketServiceAdapter implements EligibleTicketPort {
 
     private record Candidate(UUID ticketId, UUID orderId, UUID eventId, UUID userId, int ticketIndex) {}
     private record OrderTicketSlot(UUID orderId, int index) {}
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    private record TicketNumber(UUID ticketId, String ticketNumber) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     private record OrderDetails(UUID orderId, UUID eventId, UUID userId, String status, int quantity) {}

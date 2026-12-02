@@ -206,6 +206,62 @@ class TicketInventoryApplicationServiceTest {
         verify(inventories, times(1)).findForUpdate(event);
     }
 
+    @Test
+    void reviewHoldIsSetOnLiveReservations() {
+        ReservationEntity reservation = reservation(event, buyer);
+        when(reservations.findForUpdate(reservation.getId())).thenReturn(Optional.of(reservation));
+
+        service.holdForReview(reservation.getId(), tenant);
+
+        assertTrue(reservation.isReviewHold());
+        assertEquals(ReservationStatus.RESERVED, reservation.getStatus());
+    }
+
+    @Test
+    void reviewHoldIsRefusedOnceTheReservationHasExpired() {
+        ReservationEntity reservation = expiredReservation();
+        InventoryEntity inventory = lockedInventory(tenant);
+        inventory.reserve(1);
+        when(reservations.findForUpdate(reservation.getId())).thenReturn(Optional.of(reservation));
+
+        assertStatus(HttpStatus.GONE, () -> service.holdForReview(reservation.getId(), tenant));
+        assertEquals(ReservationStatus.EXPIRED, reservation.getStatus());
+        assertEquals(0, inventory.getReserved());
+    }
+
+    @Test
+    void heldReservationsSurviveTheirDeadlineAndCanStillBeApproved() {
+        when(transactionManager.getTransaction(any())).thenReturn(new SimpleTransactionStatus());
+        ReservationEntity reservation = expiredReservation();
+        reservation.holdForReview();
+        UUID payment = UUID.randomUUID();
+        when(reservations.findForUpdate(reservation.getId())).thenReturn(Optional.of(reservation));
+
+        service.confirmInternal(reservation.getId(), tenant, payment);
+
+        assertEquals(ReservationStatus.CONFIRMED, reservation.getStatus());
+        assertEquals(payment, reservation.getPaymentId());
+        verifyNoInteractions(inventories);
+    }
+
+    @Test
+    void heldReservationsPastTheirDeadlineCanStillBeRejected() {
+        ReservationEntity reservation = expiredReservation();
+        reservation.holdForReview();
+        InventoryEntity inventory = lockedInventory(tenant);
+        inventory.reserve(1);
+        when(reservations.findForUpdate(reservation.getId())).thenReturn(Optional.of(reservation));
+
+        service.release(reservation.getId(), tenant);
+
+        assertEquals(ReservationStatus.RELEASED, reservation.getStatus());
+        assertEquals(0, inventory.getReserved());
+    }
+
+    private ReservationEntity expiredReservation() {
+        return new ReservationEntity(tenant, event, buyer, 1, "key", Instant.now().minusSeconds(1));
+    }
+
     private void eventInfo(String status, LocalDateTime start, LocalDateTime end) {
         when(ownership.find(event)).thenReturn(Optional.of(new EventInfo(event, status, end, tenant, start, new BigDecimal("12.35"), "BTN")));
     }

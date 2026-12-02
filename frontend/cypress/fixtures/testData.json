@@ -1,0 +1,25 @@
+{
+  "_note": "Dummy data in the LOCAL Docker stack only, created by performance_test/setup_test_data.sh (same accounts and event as the JMeter test).",
+  "student": {
+    "email": "lab6-student-001@perf-test.local",
+    "password": "Lab6-Dummy-Password-2026"
+  },
+  "reservingStudent": {
+    "email": "lab6-student-002@perf-test.local",
+    "password": "Lab6-Dummy-Password-2026"
+  },
+  "wrongPassword": "Wrong-Password-12345",
+  "event": {
+    "title": "Lab6 perf test event",
+    "price": "BTN 10.00",
+    "capacity": 1000000
+  },
+  "messages": {
+    "dashboardTitle": "Welcome to your dashboard",
+    "invalidLogin": "Invalid email or password.",
+    "emailRequired": "Enter a valid email address.",
+    "passwordRequired": "Enter your password.",
+    "organizerApproval": "Organizer approval required",
+    "drawPassed": "Yes. We re-checked this draw and everything matches."
+  }
+}

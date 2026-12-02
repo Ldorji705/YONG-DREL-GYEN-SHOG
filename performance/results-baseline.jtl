@@ -1,0 +1,114 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796221278529,122,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,121,0,8
+1796221279892,40,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,40,0,0
+1796221281066,20,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,20,0,0
+1796221282151,55,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,360,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,55,0,0
+1796221283169,73,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,509,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,73,0,0
+1796221284018,149,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,149,0,0
+1796221285140,16,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,16,0,0
+1796221286185,16,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,16,0,0
+1796221286982,27,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,360,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,27,0,0
+1796221287790,35,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,35,0,0
+1796221289281,119,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1107,293,1,1,http://localhost:8080/api/auth/login,119,0,0
+1796221290676,23,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,22,0,0
+1796221292176,15,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,15,0,0
+1796221293320,34,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,360,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,34,0,0
+1796221294143,38,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,38,0,0
+1796221295272,123,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,123,0,0
+1796221296393,10,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,10,0,0
+1796221297454,23,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,23,0,0
+1796221298572,29,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,360,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,29,0,0
+1796221299440,47,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,509,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,47,0,0
+1796221300680,126,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,125,0,0
+1796221301976,18,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,18,0,0
+1796221302594,16,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,16,0,0
+1796221303352,31,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,360,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,31,0,0
+1796221304032,31,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,31,0,0
+1796221304640,122,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,121,0,0
+1796221305275,17,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,17,0,0
+1796221306327,15,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,15,0,0
+1796221306885,26,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,26,0,0
+1796221308166,32,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796221309115,119,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,119,0,0
+1796221310387,15,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,15,0,0
+1796221311761,14,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,14,0,0
+1796221312701,26,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,26,0,0
+1796221313610,33,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,509,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,33,0,0
+1796221314238,123,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1107,293,1,1,http://localhost:8080/api/auth/login,123,0,0
+1796221315827,16,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,16,0,0
+1796221317226,60,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,60,0,0
+1796221318402,34,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,34,0,0
+1796221319043,34,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,34,0,0
+1796221319831,118,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,118,0,0
+1796221320860,17,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,17,0,0
+1796221321555,17,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,17,0,0
+1796221322168,22,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,22,0,0
+1796221322873,24,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,24,0,0
+1796221323722,123,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,123,0,0
+1796221324975,15,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,15,0,0
+1796221326115,16,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,16,0,0
+1796221327147,30,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,30,0,0
+1796221328503,45,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,509,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,45,0,0
+1796221329269,125,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,124,0,0
+1796221330575,20,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,20,0,0
+1796221331376,15,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,15,0,0
+1796221332228,25,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,25,0,0
+1796221333659,40,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,40,0,0
+1796221334504,117,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,117,0,0
+1796221335980,15,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,15,0,0
+1796221336535,17,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,17,0,0
+1796221337410,27,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,27,0,0
+1796221338559,52,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,52,0,6
+1796221339887,119,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1107,293,1,1,http://localhost:8080/api/auth/login,119,0,0
+1796221340828,14,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,14,0,0
+1796221342042,15,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,15,0,0
+1796221342656,18,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,18,0,0
+1796221344093,32,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,509,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796221345606,126,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,126,0,0
+1796221347022,17,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,17,0,0
+1796221348324,20,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,20,0,0
+1796221348976,47,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,47,0,0
+1796221350427,39,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,39,0,0
+1796221351365,123,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,123,0,0
+1796221352858,18,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,18,0,0
+1796221353918,16,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,16,0,0
+1796221354998,28,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,28,0,0
+1796221355696,32,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796221356298,126,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,125,0,0
+1796221357064,16,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,16,0,0
+1796221358380,15,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,15,0,0
+1796221359039,26,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,26,0,0
+1796221359727,32,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,509,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796221360711,102,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,102,0,0
+1796221361426,17,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,17,0,0
+1796221362414,24,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,24,0,0
+1796221363314,26,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,26,0,0
+1796221364826,36,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,36,0,0
+1796221366062,120,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1107,293,1,1,http://localhost:8080/api/auth/login,119,0,0
+1796221367331,24,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,24,0,0
+1796221368753,17,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,17,0,0
+1796221369600,25,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,25,0,0
+1796221370557,38,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,38,0,0
+1796221371982,109,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,109,0,0
+1796221373059,25,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,25,0,0
+1796221374400,17,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,17,0,0
+1796221375046,37,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,37,0,0
+1796221376390,33,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,509,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796221376951,125,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,125,0,0
+1796221378451,34,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,34,0,0
+1796221379879,17,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,17,0,0
+1796221381331,27,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,27,0,0
+1796221381896,31,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,31,0,0
+1796221382919,134,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,134,0,0
+1796221383698,16,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,16,0,0
+1796221384720,15,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,15,0,0
+1796221385426,23,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,23,0,0
+1796221386873,32,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,504,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,32,0,0
+1796221388152,122,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1101,293,1,1,http://localhost:8080/api/auth/login,122,0,0
+1796221389576,17,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,17,0,0
+1796221390925,16,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,16,0,0
+1796221392187,35,04 Ticket availability,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,361,995,1,1,http://localhost:8080/api/ticket-inventory/events/03e9a202-31ac-4b58-a901-9211f6216294/availability,35,0,0
+1796221393061,35,05 Reserve ticket,201,Created,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,509,1157,1,1,http://localhost:8080/api/ticket-inventory/reservations,34,0,0
+1796221394461,128,01 Login,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,1107,293,1,1,http://localhost:8080/api/auth/login,127,0,0
+1796221395726,27,02 List lottery events,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,2213,938,1,1,http://localhost:8080/api/events/published,27,0,0
+1796221396935,19,03 View event,200,OK,"Scenario 1 - Baseline (1 user, 2 min) 1-1",text,true,,568,975,1,1,http://localhost:8080/api/events/published/03e9a202-31ac-4b58-a901-9211f6216294,19,0,0

@@ -44,6 +44,12 @@ public class OrderController {
         return service.tenant(verifiedTenant(tenantId, jwt)).stream().map(Response::of).toList();
     }
 
+    @GetMapping("/tenant/summary")
+    public OrderApplicationService.TenantSummary tenantSummary(
+            @RequestParam(required = false) UUID tenantId, @AuthenticationPrincipal Jwt jwt) {
+        return service.tenantSummary(verifiedTenant(tenantId, jwt));
+    }
+
     @PostMapping("/{id}/payment-proof")
     public Response submit(@PathVariable UUID id, @Valid @RequestBody ProofRequest request,
             @AuthenticationPrincipal Jwt jwt) {
@@ -85,10 +91,12 @@ public class OrderController {
     public record CreateRequest(@NotNull UUID reservationId) {}
     public record ProofRequest(@NotBlank String proofReference) {}
     public record Response(UUID id, UUID userId, UUID tenantId, UUID eventId, UUID reservationId,
-                           String status, Instant createdAt) {
+                           String status, Instant createdAt, int quantity, java.math.BigDecimal totalAmount,
+                           String currency, String eventTitle, Instant expiresAt) {
         static Response of(OrderEntity order) {
             return new Response(order.getId(), order.getUserId(), order.getTenantId(), order.getEventId(),
-                    order.getReservationId(), order.getStatus().name(), order.getCreatedAt());
+                    order.getReservationId(), order.getStatus().name(), order.getCreatedAt(), order.getQuantity(),
+                    order.getAmount(), order.getCurrency(), order.getEventTitle(), order.getExpiresAt());
         }
     }
 }

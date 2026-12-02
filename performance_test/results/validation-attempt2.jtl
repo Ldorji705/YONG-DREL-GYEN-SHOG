@@ -1,0 +1,7 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796222709305,133,POST Login,200,OK,Thread Group: students 1-1,text,true,,1101,268,1,1,http://localhost:8080/api/auth/login,133,0,7
+1796222709954,31,GET List lottery events,200,OK,Thread Group: students 1-1,text,true,,2206,912,1,1,http://localhost:8080/api/events/published,31,0,0
+1796222710498,10,GET View event,200,OK,Thread Group: students 1-1,text,true,,561,949,1,1,http://localhost:8080/api/events/published/bc90d0b5-5871-46ea-a029-5aa474d35f35,10,0,0
+1796222711011,55,GET Ticket availability,200,OK,Thread Group: students 1-1,text,true,,360,969,1,1,http://localhost:8080/api/ticket-inventory/events/bc90d0b5-5871-46ea-a029-5aa474d35f35/availability,55,0,0
+1796222711573,33,POST Reserve ticket,201,Created,Thread Group: students 1-1,text,true,,504,1121,1,1,http://localhost:8080/api/ticket-inventory/reservations,33,0,0
+1796222709448,129,Ticket Purchase Workflow,200,"Number of samples in transaction : 4, number of failing samples : 0",Thread Group: students 1-1,,true,,3631,3951,1,1,null,129,2030,0

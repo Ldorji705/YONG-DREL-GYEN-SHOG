@@ -15,3 +15,6 @@ each swap.
 Deployment requires Java 17 and a serverless Spring Cloud Function adapter.
 Historical draws without the persisted evidence fields remain
 `INSUFFICIENT_EVIDENCE`.
+
+HTTP adapter: `POST /api/functions/fairness/verify` with the evidence JSON.
+It performs read-only verification and listens on port `8103` by default.

@@ -99,16 +99,27 @@ public class EventController {
         );
     }
 
+    /**
+     * Events are never deleted: their tickets, payments, draws and audit trail must stay
+     * verifiable. Organizers complete (or cancel) an event instead.
+     */
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(
+    public void delete(@PathVariable UUID id) {
+        throw new ResponseStatusException(
+                HttpStatus.METHOD_NOT_ALLOWED,
+                "Events cannot be deleted. Mark the event as completed instead."
+        );
+    }
+
+    @PostMapping("/{id}/complete")
+    public EventEntity complete(
             @PathVariable UUID id,
             @AuthenticationPrincipal Jwt jwt) {
 
         EventEntity existing = service.findById(id);
         verifyEventOwnership(existing, jwt);
 
-        service.delete(id, jwt.getSubject());
+        return service.complete(id, jwt.getSubject());
     }
 
     private void verifyEventOwnership(EventEntity event, Jwt jwt) {

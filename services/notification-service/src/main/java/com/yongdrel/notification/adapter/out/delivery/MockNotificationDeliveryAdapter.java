@@ -11,7 +11,9 @@ import org.springframework.stereotype.Component;
 import java.util.Objects;
 import java.util.UUID;
 
+/** Used when real mail is switched off (app.mail.enabled=false): logs instead of sending. */
 @Component
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "app.mail.enabled", havingValue = "false", matchIfMissing = true)
 public class MockNotificationDeliveryAdapter
         implements NotificationDeliveryPort {
 

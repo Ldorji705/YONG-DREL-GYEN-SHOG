@@ -155,6 +155,9 @@ class LotteryDrawApplicationServiceTest {
                 if (!"isolated-winner".equals(key)) { send(exchange, 401, null); return; }
                 f.published = exchange.getRequestBody().readAllBytes();
                 send(exchange, f.publishStatus.get(), null);
+            } else if (path.equals("/internal/tickets/draw-metadata")) {
+                if (!"isolated-ticket".equals(key)) { send(exchange, 401, null); return; }
+                send(exchange, 204, null);
             } else {
                 send(exchange, 404, null);
             }

@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { appOrigin, cookieOptions, sessionCookie, verifySession } from '@/lib/auth/session'
+import { appOrigin, cookieOptions, dashboard, returnPathForRole, sessionCookie, verifySession } from '@/lib/auth/session'
 
 const credentials = z.object({ email: z.email(), password: z.string().min(1) })
+const studentRegistration = credentials.extend({ fullName: z.string().trim().min(1).max(150).optional() })
 const application = credentials.extend({
   fullName: z.string().trim().min(1).max(150),
   organizationName: z.string().trim().min(1).max(150),
@@ -31,18 +32,19 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (request.headers.get('origin') !== origin) return json({ message: 'Invalid request origin.' }, 403)
 
   if (action === 'logout') {
-    const response = NextResponse.redirect(new URL('/login', origin), 303)
+    const response = NextResponse.redirect(new URL('/#home', origin), 303)
     response.headers.set('Cache-Control', 'no-store')
     response.cookies.set(sessionCookie, '', { ...cookieOptions(), maxAge: 0 })
     return response
   }
   const organizerLogin = action === 'organizer-login'
+  const adminLogin = action === 'admin-login'
   const organizerRegistration = action === 'organizer-applications'
-  const login = action === 'login' || organizerLogin
+  const login = action === 'login' || organizerLogin || adminLogin
   const register = action === 'register' || organizerRegistration
   if (!login && !register) return json({ message: 'Unknown authentication action.' }, 404)
 
-  const data = (organizerRegistration ? application : credentials).safeParse(await request.json().catch(() => null))
+  const data = (organizerRegistration ? application : action === 'register' ? studentRegistration : credentials).safeParse(await request.json().catch(() => null))
   if (!data.success) return json({ message: 'Check the information you entered.' }, 400)
   const { password } = data.data
   if (register && (password.length < 12 || Buffer.byteLength(password) > 72)) {
@@ -50,8 +52,10 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   }
 
   try {
+    const returnTo = new URL(request.url).searchParams.get('returnTo')
     const base = process.env.API_GATEWAY_URL ?? 'http://localhost:8080'
-    const upstream = await fetch(new URL('/api/auth/' + action, base), {
+    const upstreamAction = adminLogin ? 'login' : action
+    const upstream = await fetch(new URL('/api/auth/' + upstreamAction, base), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data.data),
@@ -78,7 +82,13 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         const ttl = session && Math.min(result.data.expiresIn, session.expiresAt - Math.ceil(Date.now() / 1000))
         if (session && ttl && ttl > 0) {
           if (organizerLogin && session.role !== 'ORGANIZER') return json({ message: 'Organizer access is required.' }, 403)
-          const response = json({ redirectTo: organizerLogin ? '/organizer/dashboard' : '/' })
+          if (adminLogin && session.role !== 'ADMIN') return json({ message: 'Administrator access is required.' }, 403)
+          const redirectTo = organizerLogin
+            ? returnPathForRole(returnTo, session.role)
+            : adminLogin
+              ? dashboard(session.role)
+              : returnPathForRole(returnTo, session.role)
+          const response = json({ redirectTo })
           response.cookies.set(sessionCookie, result.data.accessToken, { ...cookieOptions(), maxAge: ttl })
           return response
         }

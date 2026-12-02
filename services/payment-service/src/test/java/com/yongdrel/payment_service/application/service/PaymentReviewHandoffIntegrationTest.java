@@ -119,7 +119,8 @@ class PaymentReviewHandoffIntegrationTest {
     void cleanSpringStartupAppliesBaselineThenHandoffBeforeHibernateValidation() {
         var db = new JdbcTemplate(dataSource);
         assertEquals(List.of("B2__create_payment_baseline.sql", "V3__create_payment_review_handoff.sql",
-                "V4__create_manual_payment_approval.sql"),
+                "V4__create_manual_payment_approval.sql", "V5__create_event_payment_qr.sql",
+                "V6__allow_payment_attempt_history.sql"),
                 db.queryForList("SELECT script FROM flyway_schema_history WHERE version IS NOT NULL "
                         + "AND success = 1 ORDER BY installed_rank", String.class));
         new PaymentFlywayConfig().paymentMigrationStrategy(false).migrate(fixtureFlyway(dataSource));
@@ -158,9 +159,9 @@ class PaymentReviewHandoffIntegrationTest {
         strategy.migrate(flyway);
         new PaymentFlywayConfig().paymentMigrationStrategy(false).migrate(flyway);
 
-        assertEquals(List.of("BASELINE", "SQL", "SQL"), db.queryForList(
+        assertEquals(List.of("BASELINE", "SQL", "SQL", "SQL", "SQL"), db.queryForList(
                 "SELECT type FROM flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank", String.class));
-        assertEquals(List.of("2", "3", "4"), db.queryForList(
+        assertEquals(List.of("2", "3", "4", "5", "6"), db.queryForList(
                 "SELECT version FROM flyway_schema_history WHERE version IS NOT NULL ORDER BY installed_rank", String.class));
         assertEquals(originalPayments, db.queryForList("SELECT HEX(id), HEX(order_id), HEX(user_id), amount, status, "
                 + "created_at, updated_at, tenant_id FROM payments"));
@@ -224,14 +225,92 @@ class PaymentReviewHandoffIntegrationTest {
         mvc.perform(post("/api/payments").contentType(MediaType.APPLICATION_JSON).content(body)
                         .header("Authorization", "Bearer " + token(buyer)))
                 .andExpect(status().isOk());
-        var saved = payments.findByOrderId(order).orElseThrow();
+        var saved = payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow();
         assertEquals(tenant, saved.getTenantId());
         assertEquals(new BigDecimal("20.00"), saved.getAmount());
         mvc.perform(post("/api/payments").contentType(MediaType.APPLICATION_JSON).content(body)
                         .header("Authorization", "Bearer " + token(UUID.randomUUID())))
                 .andExpect(status().isNotFound());
         assertEquals(0, handoffs.count());
-        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findByOrderId(order).orElseThrow().getId())));
+        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow().getId())));
+    }
+
+    @Test
+    void qrUploadReviewAndBuyerQrRoutesReachTheirControllersInsteadOfDenyAll() throws Exception {
+        var mvc = MockMvcBuilders.webAppContextSetup(web).addFilters(security).build();
+        when(ownership.ownsEvent(any())).thenReturn(true);
+        String organizer = "Bearer " + token(UUID.randomUUID(), "ORGANIZER");
+        var notAnImage = new org.springframework.mock.web.MockMultipartFile("file", "qr.png", "image/png", new byte[]{1, 2, 3});
+
+        // 400 = the controller ran and rejected the image (previously 403 from denyAll).
+        mvc.perform(multipart("/api/payments/events/" + event + "/payment-qr").file(notAnImage)
+                        .param("tenantId", tenant.toString()).header("Authorization", organizer))
+                .andExpect(status().isBadRequest());
+        mvc.perform(get("/api/payments/review/order/" + UUID.randomUUID()).header("Authorization", organizer))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/api/payments/" + UUID.randomUUID() + "/payment-qr")
+                        .header("Authorization", "Bearer " + token(buyer)))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/api/payments/review/order/" + UUID.randomUUID()))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void paymentAndHistoryReadsAreScopedToTheJwtSubjectAndReturnOldestFirst() throws Exception {
+        UUID proof = UUID.randomUUID();
+        PaymentEntity first = new PaymentEntity(order, event, buyer, tenant, 2,
+                new BigDecimal("20.00"), "BTN", 1);
+        first.markPendingVerification(proof);
+        first.markRejected(UUID.randomUUID(), "Proof does not show the transfer");
+        PaymentEntity second = new PaymentEntity(order, event, buyer, tenant, 2,
+                new BigDecimal("20.00"), "BTN", 2);
+        payments.saveAllAndFlush(List.of(first, second));
+
+        var mvc = MockMvcBuilders.webAppContextSetup(web).addFilters(security).build();
+        String otherUser = token(UUID.randomUUID());
+        mvc.perform(get("/api/payments/{paymentId}", first.getId())
+                        .header("Authorization", "Bearer " + otherUser))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/api/payments/order/{orderId}", order)
+                        .header("Authorization", "Bearer " + otherUser))
+                .andExpect(status().isNotFound());
+        mvc.perform(get("/api/payments/order/{orderId}/history", order)
+                        .header("Authorization", "Bearer " + otherUser))
+                .andExpect(status().isNotFound());
+
+        String owner = token(buyer);
+        mvc.perform(get("/api/payments/order/{orderId}/history", order)
+                        .header("Authorization", "Bearer " + owner))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value(first.getId().toString()))
+                .andExpect(jsonPath("$[0].rejectionReason").value("Proof does not show the transfer"))
+                .andExpect(jsonPath("$[1].id").value(second.getId().toString()))
+                .andExpect(jsonPath("$[1].rejectionReason").value(org.hamcrest.Matchers.nullValue()));
+        mvc.perform(get("/api/payments/order/{orderId}", order)
+                        .header("Authorization", "Bearer " + owner))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(second.getId().toString()))
+                .andExpect(jsonPath("$.rejectionReason").value(org.hamcrest.Matchers.nullValue()));
+    }
+
+    @Test
+    void rejectedAttemptCanBeRetriedOnceAndTheNewPendingAttemptIsIdempotent() {
+        PaymentEntity rejected = new PaymentEntity(order, event, buyer, tenant, 2,
+                new BigDecimal("20.00"), "BTN", 1);
+        rejected.markPendingVerification(UUID.randomUUID());
+        rejected.markRejected(UUID.randomUUID(), "Proof does not show the transfer");
+        payments.saveAndFlush(rejected);
+        when(orders.getOrder(order)).thenReturn(trusted(new BigDecimal("20.00")));
+
+        var firstResponse = service.initiatePayment(order, buyer);
+        var replay = service.initiatePayment(order, buyer);
+
+        assertNotEquals(rejected.getId(), firstResponse.id());
+        assertEquals(firstResponse.id(), replay.id());
+        assertEquals(2, payments.findAllByOrderIdAndUserIdOrderByAttemptNumberAsc(order, buyer).size());
+        assertEquals(2, payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow().getAttemptNumber());
+        verify(orders, times(1)).getOrder(order);
     }
 
     @Test
@@ -296,7 +375,7 @@ class PaymentReviewHandoffIntegrationTest {
         mvc.perform(get(path, legacy.getId()).header("X-Internal-API-Key", "isolated-review-reader"))
                 .andExpect(status().isNotFound());
         assertEquals(1, handoffs.count());
-        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findByOrderId(order).orElseThrow().getId())));
+        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow().getId())));
     }
 
     @Test
@@ -320,7 +399,7 @@ class PaymentReviewHandoffIntegrationTest {
             assertTrue(service.committedReviewIntent(payment.getId()).isPresent());
             leases.finish(replay, null, false, now.plusSeconds(32));
             assertTrue(leases.claim(now.plusSeconds(90)).isEmpty());
-            assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findByOrderId(order).orElseThrow().getId())));
+            assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow().getId())));
         } finally {
             pool.shutdownNow();
         }
@@ -342,7 +421,7 @@ class PaymentReviewHandoffIntegrationTest {
         leases.finish(retry, "ORDER_HTTP_409", false, now.plusSeconds(6));
         assertTrue(leases.claim(now.plusSeconds(600)).isEmpty());
         assertTrue(service.committedReviewIntent(payment.getId()).isEmpty());
-        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findByOrderId(order).orElseThrow().getId())));
+        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow().getId())));
     }
 
     @Test
@@ -355,7 +434,7 @@ class PaymentReviewHandoffIntegrationTest {
         assertEquals(HttpStatus.CONFLICT, assertThrows(ResponseStatusException.class,
                 () -> manual.reject(payment.getId(), organizer, tenant, "test")).getStatusCode());
         assertEquals("PENDING_VERIFICATION", payments.findById(payment.getId()).orElseThrow().getStatus().name());
-        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findByOrderId(order).orElseThrow().getId())));
+        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow().getId())));
     }
 
     @Test
@@ -378,7 +457,7 @@ class PaymentReviewHandoffIntegrationTest {
         }
         verify(orderState).failed(order, tenant);
         verifyNoMoreInteractions(orderState);
-        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findByOrderId(order).orElseThrow().getId())));
+        assertTrue(outbox.findAll().stream().noneMatch(row -> row.getPaymentId().equals(payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow().getId())));
     }
 
     @Test
@@ -491,7 +570,7 @@ class PaymentReviewHandoffIntegrationTest {
         when(orders.getOrder(order)).thenReturn(trusted(new BigDecimal("20.00")));
         service.initiatePayment(order, buyer);
         UUID proof = UUID.randomUUID();
-        var payment = payments.findByOrderId(order).orElseThrow();
+        var payment = payments.findFirstByOrderIdOrderByAttemptNumberDesc(order).orElseThrow();
         when(proofs.validate(new PaymentProofValidationRequest(payment.getId(), order, buyer, proof, tenant)))
                 .thenReturn(new PaymentProofValidationResult(true, true, true, true, true));
         service.submitPaymentProof(payment.getId(), buyer, proof);

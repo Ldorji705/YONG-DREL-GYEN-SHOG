@@ -1,0 +1,7 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796222700659,17,POST Login,401,Unauthorized,Thread Group: students 1-1,,false,Expected HTTP 200,404,300,1,1,http://localhost:8080/api/auth/login,17,0,8
+1796222701183,5,GET List lottery events,401,Unauthorized,Thread Group: students 1-1,,false,Expected HTTP 200,484,204,1,1,http://localhost:8080/api/events/published,5,0,0
+1796222701693,10,GET View event,401,Unauthorized,Thread Group: students 1-1,,false,Expected HTTP 200,484,214,1,1,http://localhost:8080/api/events/published/NOT_FOUND,10,0,0
+1796222702206,3,GET Ticket availability,401,Unauthorized,Thread Group: students 1-1,,false,Expected HTTP 200,484,234,1,1,http://localhost:8080/api/ticket-inventory/events/NOT_FOUND/availability,3,0,0
+1796222702715,3,POST Reserve ticket,401,Unauthorized,Thread Group: students 1-1,,false,Expected HTTP 201,484,385,1,1,http://localhost:8080/api/ticket-inventory/reservations,3,0,0
+1796222700677,21,Ticket Purchase Workflow,,"Number of samples in transaction : 4, number of failing samples : 4",Thread Group: students 1-1,,false,,1936,1037,1,1,null,21,2020,0

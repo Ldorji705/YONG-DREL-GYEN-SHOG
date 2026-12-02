@@ -40,13 +40,20 @@ public class SecurityConfig {
                                         "/api/payments/*/proof",
                                         "/api/payments/*/approve",
                                         "/api/payments/*/manual-approve",
-                                        "/api/payments/*/reject"
+                                        "/api/payments/*/reject",
+                                        // Organizer QR upload; the controller enforces ORGANIZER + event ownership.
+                                        "/api/payments/events/*/payment-qr"
                         ).authenticated()
 
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/payments/*",
-                                "/api/payments/order/*"
+                                "/api/payments/order/*/history",
+                                "/api/payments/order/*",
+                                // Organizer review; the service enforces event ownership.
+                                "/api/payments/review/order/*",
+                                // Buyer QR download; the controller enforces USER + payment ownership.
+                                "/api/payments/*/payment-qr"
                         ).authenticated()
 
                         .requestMatchers("/internal/payments/**").permitAll()

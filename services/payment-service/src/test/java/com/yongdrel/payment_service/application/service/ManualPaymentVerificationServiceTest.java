@@ -75,7 +75,7 @@ class ManualPaymentVerificationServiceTest {
 
     @Test
     void organizerReviewReadChecksOwnershipWithoutVerifyingOrChangingPayment() {
-        when(paymentRepository.findByOrderId(payment.getOrderId())).thenReturn(Optional.of(payment));
+        when(paymentRepository.findFirstByOrderIdOrderByAttemptNumberDesc(payment.getOrderId())).thenReturn(Optional.of(payment));
         assertEquals(proofId, service.readForOrganizer(payment.getOrderId(), organizerId).paymentProofId());
 
         when(ownershipPort.ownsEvent(any())).thenReturn(false);

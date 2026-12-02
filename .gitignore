@@ -45,3 +45,4 @@ failsafe-reports/
 infrastructure/keys/
 *.pem
 *.key
+backup-*.sql

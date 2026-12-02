@@ -33,9 +33,10 @@ public class DrawResultsController {
         if (key == null || provided == null || !MessageDigest.isEqual(key, provided.getBytes(StandardCharsets.UTF_8))) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid draw result credentials");
         }
-        service.record(request.drawId(), request.eventId(), request.winners());
+        service.record(request.drawId(), request.eventId(), request.revealAt(), request.winners());
     }
 
-    public record DrawResults(@NotNull UUID drawId, @NotNull UUID eventId,
+    /** {@code revealAt}: when the winners become public; omitted means immediately. */
+    public record DrawResults(@NotNull UUID drawId, @NotNull UUID eventId, java.time.Instant revealAt,
             @NotEmpty List<@NotNull @Valid Result> winners) {}
 }
